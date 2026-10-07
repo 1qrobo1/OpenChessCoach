@@ -1,0 +1,13 @@
+{
+  "name": "@openchesscoach/core",
+  "private": true,
+  "version": "0.1.0",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "chess.js": "^1.4.0"
+  }
+}

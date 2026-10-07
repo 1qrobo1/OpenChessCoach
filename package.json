@@ -1,0 +1,20 @@
+{
+  "name": "openchesscoach",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Open-source local-first chess review and training workspace.",
+  "workspaces": [
+    "apps/web",
+    "apps/api",
+    "packages/chess-core"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace @openchesscoach/api\" \"npm run dev --workspace @openchesscoach/web\"",
+    "build": "npm run build --workspace @openchesscoach/web",
+    "test": "npm run test --workspaces --if-present",
+    "start": "npm run start --workspace @openchesscoach/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

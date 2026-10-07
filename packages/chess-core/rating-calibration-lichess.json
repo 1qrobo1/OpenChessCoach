@@ -1,0 +1,68 @@
+{
+  "platform": "lichess",
+  "method": "isotonic-fit-12-quantile-knots-linear-interpolation",
+  "knots": [
+    {
+      "input": 812.94,
+      "estimate": 802.5
+    },
+    {
+      "input": 1173.492,
+      "estimate": 1079.944
+    },
+    {
+      "input": 1294.981,
+      "estimate": 1196.076
+    },
+    {
+      "input": 1409.995,
+      "estimate": 1306.699
+    },
+    {
+      "input": 1497.286,
+      "estimate": 1377.233
+    },
+    {
+      "input": 1582.838,
+      "estimate": 1504.111
+    },
+    {
+      "input": 1675.383,
+      "estimate": 1639.529
+    },
+    {
+      "input": 1779.793,
+      "estimate": 1791.46
+    },
+    {
+      "input": 1870.474,
+      "estimate": 1887.53
+    },
+    {
+      "input": 1956.983,
+      "estimate": 1990.826
+    },
+    {
+      "input": 2068.565,
+      "estimate": 2124.647
+    },
+    {
+      "input": 2434.103,
+      "estimate": 2306.167
+    }
+  ],
+  "metadata": {
+    "date": "2026-09-29",
+    "gameCount": 2099,
+    "ratingRange": {
+      "min": 469,
+      "max": 2714
+    },
+    "intervalWidths": {
+      "50pct": 332.6,
+      "80pct": 664.9
+    },
+    "target": "average of both players ratings",
+    "calibrationInput": "average of both RatingNet outputs"
+  }
+}

@@ -1,0 +1,6 @@
+Cburnett chess pieces
+
+The embedded piece artwork in cburnett.css is from the Chessground project,
+created by Colin M. L. Burnett and distributed under CC BY-SA 3.0.
+Source: https://github.com/lichess-org/chessground
+License: https://creativecommons.org/licenses/by-sa/3.0/

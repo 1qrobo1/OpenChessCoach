@@ -1,0 +1,10 @@
+node_modules/
+apps/web/dist/
+.stockfish-extract/
+stockfish-windows.zip
+.env
+*.onnx
+*.pth
+stockfish.exe
+*.tgz
+packages/chess-core/data/

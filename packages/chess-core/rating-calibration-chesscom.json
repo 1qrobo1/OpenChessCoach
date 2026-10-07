@@ -1,0 +1,68 @@
+{
+  "platform": "chess.com",
+  "method": "isotonic-fit-12-quantile-knots-linear-interpolation",
+  "knots": [
+    {
+      "input": 812.334,
+      "estimate": 632.5
+    },
+    {
+      "input": 1302.673,
+      "estimate": 829.997
+    },
+    {
+      "input": 1423.472,
+      "estimate": 969.074
+    },
+    {
+      "input": 1521.229,
+      "estimate": 996.625
+    },
+    {
+      "input": 1654.82,
+      "estimate": 1245.063
+    },
+    {
+      "input": 1802.003,
+      "estimate": 1858.739
+    },
+    {
+      "input": 1907.347,
+      "estimate": 2112.814
+    },
+    {
+      "input": 1983.303,
+      "estimate": 2172.556
+    },
+    {
+      "input": 2051.627,
+      "estimate": 2217.169
+    },
+    {
+      "input": 2119.749,
+      "estimate": 2239.28
+    },
+    {
+      "input": 2192.754,
+      "estimate": 2284.901
+    },
+    {
+      "input": 2381.96,
+      "estimate": 2432.0
+    }
+  ],
+  "metadata": {
+    "date": "2026-09-29",
+    "gameCount": 3128,
+    "ratingRange": {
+      "min": 185,
+      "max": 2796
+    },
+    "intervalWidths": {
+      "50pct": 225.3,
+      "80pct": 524.3
+    },
+    "target": "average of both players ratings",
+    "calibrationInput": "average of both RatingNet outputs"
+  }
+}
