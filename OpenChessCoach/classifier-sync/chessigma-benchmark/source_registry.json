@@ -1,0 +1,232 @@
+{
+  "generated_at": "2026-11-24T03:48:09.790Z",
+  "sources": [
+    {
+      "source_id": "SRC-CHESSIGMA-BENCH",
+      "name": "Chessigma Brilliant Move Benchmark (published answer key)",
+      "route": "A/B - public benchmark + documented label dataset",
+      "url": "https://www.chessigma.com/benchmarks/brilliant",
+      "data_url": "https://www.chessigma.com/benchmarks/brilliant/data",
+      "access": "public, no authentication",
+      "fetched_at": "2026-11-24T03:48:09.790Z",
+      "http_status": 200,
+      "bytes": 276286,
+      "what_it_is": "100 Chess.com games played 2020-2026 (rapid/blitz/bullet, ~450-3200 rated) with the exact ply of the move Chess.com's Game Review stored as Brilliant for each game, published as a single JSON array of {pgn, ply}.",
+      "label_origin": "Chess.com Game Review stored classifications, as reported by Chessigma's published methodology (labels read from stored Game Review data, not re-derived by a third-party detector).",
+      "independence_note": "Second-party publication of first-party Chess.com labels. Chessigma is a competing review tool, so its incentive runs against inflating the answer key: the key is the baseline it measures itself against.",
+      "examples_contributed": 100,
+      "verified_contributed": 100,
+      "licensing": {
+        "label": "Publisher terms not stated as an explicit license",
+        "detail": "The Chessigma benchmark page publishes the JSON without an explicit license tag. The PGN texts are factual game records retrievable from the public Chess.com Published-Data API. The move classifications are Chess.com Game Review labels, which are Chess.com product data.",
+        "redistribution": "unspecified - treat as research use; do not redistribute commercially without written permission"
+      },
+      "limitations": "The wider 671-move collection referenced on the same page is NOT published. Only these 100 are downloadable."
+    },
+    {
+      "source_id": "SRC-CHESSCOM-REVIEW-API",
+      "name": "Chess.com Game Review label endpoint (/callback/analysis/game/live/{id})",
+      "route": "C - direct first-party label retrieval",
+      "url": "https://www.chess.com/callback/analysis/game/live/4544474758",
+      "access": "attempted anonymously; blocked",
+      "fetched_at": "2026-11-24T03:48:09.790Z",
+      "http_status": 401,
+      "response": "{\"message\":\"Access not authorized\"}",
+      "what_it_is": "The endpoint the Chess.com web client uses to fetch stored Game Review data (per-move classifications) for a finished game.",
+      "examples_contributed": 0,
+      "verified_contributed": 0,
+      "licensing": {
+        "label": "Chess.com Published-Data API terms / Chess.com IP",
+        "detail": "Chess.com permits use of its Published-Data API including commercially, provided users are not abused, the service is not disrupted, and Chess.com features/IP are not copied; downstream products must state they are not affiliated with Chess.com.",
+        "redistribution": "PGN factual data: permitted under PubAPI terms. Move-classification labels: Chess.com IP."
+      },
+      "limitations": "Returns 401 for anonymous requests and requires an authenticated session holding access to that review. No credentials were used or requested. This is the single blocker between the collected corpus and 1,000+ verified examples."
+    },
+    {
+      "source_id": "SRC-CHESSCOM-CALLBACK-GAME",
+      "name": "Chess.com web-client game JSON (/callback/live|daily/game/{id})",
+      "route": "C - game identity + metadata recovery",
+      "url": "https://www.chess.com/callback/live/game/4544474758",
+      "access": "public, no authentication",
+      "fetched_at": "2026-11-24T03:48:09.790Z",
+      "http_status": 200,
+      "what_it_is": "Game metadata used by the Chess.com web client: PGN headers, plyCount, time control, ratings, result.",
+      "fields_present": "canSendTrophy, changesPlayersRating, colorOfWinner, id, uuid, initialSetup, isLiveGame, isAnalyzable, isCheckmate, isFinished, isRated, lastMove, moveList, plyCount, ratingChangeWhite, ratingChangeBlack, gameEndReason, resultMessage, endTime, turnColor, type, typeName, pgnHeaders, moveTimestamps, baseTime1, timeIncrement1, timeControl",
+      "examples_contributed": 0,
+      "verified_contributed": 0,
+      "licensing": {
+        "label": "Chess.com Published-Data API terms / Chess.com IP",
+        "detail": "Chess.com permits use of its Published-Data API including commercially, provided users are not abused, the service is not disrupted, and Chess.com features/IP are not copied; downstream products must state they are not affiliated with Chess.com.",
+        "redistribution": "PGN factual data: permitted under PubAPI terms. Move-classification labels: Chess.com IP."
+      },
+      "limitations": "Contains no per-move classifications and no review data of any kind. Useful only to confirm game identity."
+    },
+    {
+      "source_id": "SRC-CHESSCOM-PUBAPI",
+      "name": "Chess.com Published-Data API monthly archives",
+      "route": "C - permitted public PGN corpus for candidate mining",
+      "url": "https://api.chess.com/pub/player/{username}/games/{YYYY}/{MM}",
+      "access": "public, no authentication",
+      "fetched_at": "2026-11-24T03:48:09.790Z",
+      "http_status": 200,
+      "what_it_is": "Officially documented public archive of finished games with full PGN, ratings, time control and result. Some games also carry a game-level \"accuracies\" object when Game Review was run.",
+      "examples_contributed": 0,
+      "verified_contributed": 0,
+      "licensing": {
+        "label": "Chess.com Published-Data API terms / Chess.com IP",
+        "detail": "Chess.com permits use of its Published-Data API including commercially, provided users are not abused, the service is not disrupted, and Chess.com features/IP are not copied; downstream products must state they are not affiliated with Chess.com.",
+        "redistribution": "PGN factual data: permitted under PubAPI terms. Move-classification labels: Chess.com IP."
+      },
+      "limitations": "Game-level accuracy only. There is no per-move classification field, so PubAPI alone can never produce a VERIFIED_CHESSCOM record. Used here exclusively for CANDIDATE discovery."
+    },
+    {
+      "source_id": "SRC-CHESSCOM-PGN-EXPORT",
+      "name": "Chess.com PGN export (game page download / echess download_pgn)",
+      "route": "D - does ordinary export preserve Game Review annotations?",
+      "url": "https://www.chess.com/echess/download_pgn?guid={uuid}",
+      "access": "attempted anonymously",
+      "fetched_at": "2026-11-24T03:48:09.790Z",
+      "http_status": 404,
+      "what_it_is": "Server-side PGN export of a finished game.",
+      "examples_contributed": 0,
+      "verified_contributed": 0,
+      "licensing": {
+        "label": "Chess.com Published-Data API terms / Chess.com IP",
+        "detail": "Chess.com permits use of its Published-Data API including commercially, provided users are not abused, the service is not disrupted, and Chess.com features/IP are not copied; downstream products must state they are not affiliated with Chess.com.",
+        "redistribution": "PGN factual data: permitted under PubAPI terms. Move-classification labels: Chess.com IP."
+      },
+      "limitations": "Blocked anonymously (404 without a session). Independently, the PGN text served by the public API and by the benchmark contains only {[%clk ...]} clock comments - no [%eval] and no classification NAGs - so ordinary export does not carry Brilliant labels even when the game has been reviewed. Confirmed finding: PGN export is NOT a label source."
+    },
+    {
+      "source_id": "SRC-WINTRCAT-KAGGLE",
+      "name": "WintrCat brilliant-moves-search (Kaggle: 22.6M \"brilliant\" moves)",
+      "route": "B - existing dataset (evaluated and excluded)",
+      "url": "https://github.com/WintrCat/brilliant-moves-search",
+      "access": "public",
+      "fetched_at": "2026-11-24T03:48:09.790Z",
+      "what_it_is": "A large corpus of moves scored by the author's own \"brilliancy\" metric over Lichess games.",
+      "examples_contributed": 0,
+      "verified_contributed": 0,
+      "licensing": {
+        "label": "see upstream repository",
+        "detail": "not assessed - excluded before ingestion",
+        "redistribution": "n/a"
+      },
+      "limitations": "EXCLUDED BY DESIGN. These are explicitly not Chess.com Game Review labels (\"I designed the metric and classification for brilliant moves\"), and the corpus is Lichess-sourced. Including them would be false attribution, so they were rejected before ingestion rather than imported as candidates."
+    },
+    {
+      "source_id": "SRC-THIRD-PARTY-DETECTORS",
+      "name": "Third-party Brilliant reimplementations (Brilliancy, Chess Review, whatsthisposition, WintrChess)",
+      "route": "B/E - evaluated and excluded as label sources",
+      "url": "https://brilliancychess.com/",
+      "access": "public",
+      "fetched_at": "2026-11-24T03:48:09.790Z",
+      "what_it_is": "Open-source / free tools that recompute a Chess.com-style Brilliant badge with local Stockfish.",
+      "examples_contributed": 0,
+      "verified_contributed": 0,
+      "licensing": {
+        "label": "varies by project",
+        "detail": "not ingested",
+        "redistribution": "n/a"
+      },
+      "limitations": "EXCLUDED AS EVIDENCE. Brilliancy states plainly: \"chess.com's Brilliant label ... is not published in their public API, so this is a reconstruction of it\". Engine agreement is not a Chess.com classification and can never promote a record above CANDIDATE_ONLY."
+    },
+    {
+      "source_id": "SRC-SHARED-REVIEW-LINKS",
+      "name": "Publicly shared Chess.com Game Review deep links (forums, blogs)",
+      "route": "A - publicly shared Game Review evidence",
+      "url": "https://www.chess.com/forum/",
+      "access": "public, no authentication",
+      "fetched_at": "2026-11-24T03:48:09.790Z",
+      "http_status": 200,
+      "what_it_is": "Chess.com's share button produces analysis URLs that carry the review state: ?tab=review&move=<n>&classification=brilliant. Harvested from forum threads and blog posts where the player states the move was Brilliant, then resolved to a full PGN through the public web-client game JSON plus the Published-Data API.",
+      "examples_contributed": "see manifest.phase2_track",
+      "licensing": {
+        "label": "Chess.com Published-Data API terms / Chess.com IP",
+        "detail": "Chess.com permits use of its Published-Data API including commercially, provided users are not abused, the service is not disrupted, and Chess.com features/IP are not copied; downstream products must state they are not affiliated with Chess.com.",
+        "redistribution": "PGN factual data: permitted under PubAPI terms. Move-classification labels: Chess.com IP."
+      },
+      "limitations": "A query parameter plus a human statement is not a first-party API artifact, so records are capped at A2. Only ~6% of harvested links carry the classification parameter, and most posters share bare game links with no ply, which cannot be used without guessing."
+    },
+    {
+      "source_id": "SRC-CHESSCOM-FORUM-CRAWL",
+      "name": "Resumable crawl of public Chess.com forum threads and member articles",
+      "route": "A - systematic search for publicly shared Game Review links",
+      "url": "https://www.chess.com/forum/",
+      "access": "public HTML, no authentication",
+      "fetched_at": "2026-11-24T03:48:09.790Z",
+      "what_it_is": "Breadth-first crawl of publicly readable Chess.com forum threads (topic slug filtered for brilliant / sacrifice / game-review) plus member-authored articles whose slugs mention brilliancy, harvesting every analysis/game link embedded in the HTML.",
+      "examples_contributed": "see manifest.phase3_track",
+      "licensing": {
+        "label": "Chess.com Published-Data API terms / Chess.com IP",
+        "detail": "Chess.com permits use of its Published-Data API including commercially, provided users are not abused, the service is not disrupted, and Chess.com features/IP are not copied; downstream products must state they are not affiliated with Chess.com.",
+        "redistribution": "PGN factual data: permitted under PubAPI terms. Move-classification labels: Chess.com IP."
+      },
+      "limitations": "Chess.com forum search requires a logged-in session (not attempted), category listings are JS-rendered, and the sitemaps contain no forum threads, so discovery relied on related-thread links. Result: 620 pages yielded 133 unique analysis links, of which only 22 pinned a ply. Most posters share bare game links with no move parameter, which cannot be resolved without guessing."
+    },
+    {
+      "source_id": "SRC-BLOG-RENDERED",
+      "name": "Chess.com member blogs, read through normal browser rendering",
+      "route": "A - investigated public delivery mechanism for JS-rendered pages",
+      "url": "https://www.chess.com/blog/<user>/<slug>",
+      "access": "public page, rendered in a normal browser session; no login",
+      "fetched_at": "2026-11-24T03:48:09.790Z",
+      "what_it_is": "Member-authored blog posts. The HTML shell carries only a ~200-character meta description; the body is fetched and rendered by the page itself, so it is readable anonymously by loading the page in a browser (the same delivery path any visitor uses).",
+      "examples_contributed": 0,
+      "licensing": {
+        "label": "Chess.com Published-Data API terms / Chess.com IP",
+        "detail": "Chess.com permits use of its Published-Data API including commercially, provided users are not abused, the service is not disrupted, and Chess.com features/IP are not copied; downstream products must state they are not affiliated with Chess.com.",
+        "redistribution": "PGN factual data: permitted under PubAPI terms. Move-classification labels: Chess.com IP."
+      },
+      "limitations": "Readable but not usable: the pages examined link /analysis/library/<id> without move= or classification=, the linked public analysis collection exposes movetext but no Game Review label and no game id, and the callback that would return review data requires authorization. No public JSON endpoint for blog bodies was found (nine candidates all 404; /blog/rss?username= returns HTML)."
+    },
+    {
+      "source_id": "SRC-SEARCH-DISCOVERY",
+      "name": "Search-index discovery of pinned share URLs across the public web",
+      "route": "A - targeted search for quoted Game Review URLs",
+      "url": "search queries: \"classification=brilliant\" chess.com analysis",
+      "access": "public search index; no authentication",
+      "fetched_at": "2026-11-24T03:48:09.790Z",
+      "what_it_is": "Query-based discovery rather than breadth-first crawling: searching the literal share-URL parameters surfaced Chess.com forum threads the phase-3 BFS had never reached, whose post bodies contain pinned review links.",
+      "examples_contributed": "see manifest.phase4_track",
+      "licensing": {
+        "label": "Chess.com Published-Data API terms / Chess.com IP",
+        "detail": "Chess.com permits use of its Published-Data API including commercially, provided users are not abused, the service is not disrupted, and Chess.com features/IP are not copied; downstream products must state they are not affiliated with Chess.com.",
+        "redistribution": "PGN factual data: permitted under PubAPI terms. Move-classification labels: Chess.com IP."
+      },
+      "limitations": "Small additional yield (the 45-page targeted pass added 1 previously unseen pinned thread). The real gain in this phase came from fixing extraction of pages already downloaded, not from new discovery: 10 records were recovered from the existing corpus."
+    },
+    {
+      "source_id": "SRC-CONTRIBUTIONS",
+      "name": "Voluntary community contributions",
+      "route": "D - contributor-submitted review evidence",
+      "url": "contributions/",
+      "access": "open submission format; contributor supplies their own evidence",
+      "fetched_at": "2026-11-24T03:48:09.790Z",
+      "what_it_is": "Games submitted by players with the exact brilliant ply and a screenshot or exported review as evidence. Requires no password or account access from the collector.",
+      "examples_contributed": "see manifest.phase4_track.contributions",
+      "verified_contributed": 0,
+      "licensing": {
+        "label": "contributor chooses: CC BY 4.0, CC0 1.0, or research-only",
+        "detail": "see submissions/README.md",
+        "redistribution": "per submission licence field"
+      },
+      "intake": "intake/index.html (drag-and-drop form) + scripts/intake_submit.mjs (replay, dedupe, ID, pending status)",
+      "limitations": "No submissions received yet. This is the only route that scales past 1,000 without credentials or written authorization, because the label evidence is generated on the contributor's own account. Submissions are queued as pending and never merged automatically: a screenshot cannot be machine-verified, so a human must match it to the game and the exact ply."
+    },
+    {
+      "source_id": "SRC-CONTRIB-INTAKE",
+      "name": "Voluntary contributor intake (own Chess.com Game Review screenshots)",
+      "route": "B - contributor-supplied evidence, human-reviewed before merge",
+      "url": "intake/index.html",
+      "access": "open; no account, password, cookie or session is requested or accepted",
+      "fetched_at": "2026-11-24T03:48:09.790Z",
+      "http_status": null,
+      "what_it_is": "A self-contained offline form that replays the contributor PGN in the browser, pins the claimed ply, previews the board position, embeds the screenshot and emits one JSON artifact for review.",
+      "examples_contributed": 0,
+      "verified_contributed": 0,
+      "licensing": "chosen per submission by the contributor (CC BY 4.0 / CC0 1.0 / research-only)",
+      "limitations": "A screenshot proves the badge to a reviewer, not to the pipeline, so approved submissions cap at A2 (blocker B5). Zero contributions have been received, so this source has contributed no records."
+    }
+  ]
+}

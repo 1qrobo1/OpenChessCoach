@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "phase6b.evidence-freeze.v1",
+  "frozenAt": "2026-11-10T20:14:19Z",
+  "status": "planning-only; no collection, tuning, production change, commit, push, or deployment",
+  "policy": "Read-only historical evidence freeze. Listed artifacts must not be modified or used for Phase 6B threshold selection.",
+  "p0": {
+    "id": "P0-current",
+    "path": "packages/chess-core/src/index.js",
+    "sha256": "c274d1026f0852fab53f184140c2ca4d278d8b3c5884229512e68279a3a66e5d",
+    "role": "unchanged production comparator"
+  },
+  "c5": {
+    "id": "C5-precision-filter",
+    "sourcePath": "scripts/phase6a/chessigma-optimize.mjs",
+    "sourceSha256": "26f38c1549b03b3ced1dad9c2214e3849e40d1d203b39f64ba2a50ff55618f52",
+    "location": "candidate definition near line 280",
+    "status": "frozen research candidate; no standalone production implementation",
+    "rule": {
+      "baseBrilliantRetainedWhen": {
+        "lossCpAtLeast": 200,
+        "gapCpAtLeast": 50,
+        "winAfterAtMost": 0.85
+      },
+      "onlyMoveRecovery": {
+        "requiresTopMove": true,
+        "lossCpAtLeast": 200,
+        "winAfterAtLeast": 0.70,
+        "legalMoveCountGreaterThan": 1,
+        "requiresCompleteMultiPvAlternatives": true,
+        "requiresNonQuietMove": true
+      },
+      "failedBaseBrilliantBecomes": "best",
+      "otherBaseClassesUnchanged": true
+    }
+  },
+  "phase6a": {
+    "runId": "2026-11-10T1320Z",
+    "snapshot": "benchmarks/phase6a-evaluation/2026-11-10T1320Z/snapshot",
+    "snapshotManifestPath": "benchmarks/phase6a-evaluation/2026-11-10T1320Z/snapshot/snapshot-manifest.json",
+    "snapshotManifestSha256": "b6c7481d2eead3b6ecdf04bcdd56874b21aea192ca7d0a1092b7db4b9571b1d2",
+    "runRecordPath": "benchmarks/phase6a-evaluation/2026-11-10T1320Z/run.json",
+    "runRecordSha256": "cdecdf15ca8ae742706aada6b20e4ef259f127dca4f469e64808ea6296935095",
+    "sourceHashesPath": "benchmarks/phase6a-evaluation/2026-11-10T1320Z/index/source-hashes.json",
+    "sourceHashesSha256": "86e03a5d5b850f4ee8dd754ee7daeaee1301fb5c97387deaad9a8c6eee48f934",
+    "completeGames": 1535,
+    "completeObservations": 4605,
+    "completeGroups": 97812,
+    "storage": "hardlink-backed raw observations; hash-verifiable but not physically independent",
+    "oldHoldoutStatus": "historical evidence only; no longer untouched; retired from selection",
+    "oldHoldoutOverlap": {
+      "heldoutRows": 89013,
+      "rowsWithDevelopmentFen4": 10941,
+      "fraction": 0.122913,
+      "groupsWithDevelopmentFen4": 3647
+    }
+  },
+  "phase6aOutputs": {
+    "runRoot": "benchmarks/phase6a-chessigma-evaluation/2026-11-10T1320Z",
+    "checksumManifestPath": "benchmarks/phase6a-chessigma-evaluation/2026-11-10T1320Z/SHA256SUMS",
+    "checksumManifestSha256": "e5b4684ac9b601ae4e156329182d85e58196799219a821cce3a961734675852b",
+    "checksumVerification": "all 19 entries passed with sha256sum -c",
+    "reportPath": "benchmarks/phase6a-chessigma-evaluation/2026-11-10T1320Z/PHASE6A-CHESSIGMA-AMENDMENT-REPORT.md",
+    "reportSha256": "1c2125deebdfad1a99b124322e18876ab9aadac72068307130f2d730cc6d39e5",
+    "priorEvaluationChecksumsPath": "benchmarks/phase6a-evaluation/2026-11-10T1320Z/evaluation/SHA256SUMS",
+    "priorEvaluationChecksumsSha256": "a78bb469cb823c29e9d4e8b35930de8274415e4b27fc2e4550bad93e08da07e8",
+    "followupPrecedenceChecksumsPath": "benchmarks/phase6a-evaluation/2026-11-10T1320Z/followup-precedence/SHA256SUMS",
+    "followupPrecedenceChecksumsSha256": "519ab17910bb03acf3afe5314d6c78b6879f2ed713ef1605755914e47fdbb8ab",
+    "followupVerificationChecksumsPath": "benchmarks/phase6a-evaluation/2026-11-10T1320Z/followup-verification/SHA256SUMS",
+    "followupVerificationChecksumsSha256": "a6d224bf795dd4c1c4b4ce1aa91dca39b20df8236748b9f3e7b4b572d4895c9b"
+  },
+  "b1": {
+    "datasetPath": "C:/Base/private-fixtures/brilliant/dataset.json",
+    "datasetSha256": "1fa9f85e0037f0e402539689a6f4aaab9d23c37c488b61c97dedcbda9d486731",
+    "companionPath": "C:/occ-chessigma-benchmark/brilliant-data.json",
+    "companionSha256": "1fa9f85e0037f0e402539689a6f4aaab9d23c37c488b61c97dedcbda9d486731",
+    "cachePath": ".benchmark-tmp/brilliant-cache.json",
+    "cacheSha256": "ec44457f93f48dc148ffc39270f275deafd43ce53ffd5913d73d4a9327242787",
+    "classifierPath": "packages/chess-core/src/index.js",
+    "classifierSha256": "c274d1026f0852fab53f184140c2ca4d278d8b3c5884229512e68279a3a66e5d",
+    "baselineResultsPath": "benchmarks/phase5b/b1/baseline-results.json",
+    "baselineResultsSha256": "3c9d669fae8514c74a1f4340ddc3ea8d02c9fe3239b7fa0b4dc74279db5f1ee4",
+    "labelsPath": "benchmarks/phase5b/b1/labels.json",
+    "labelsSha256": "392de5bd37992c8ffd50966ef35296febb3d37bcae3e25e7fa4eb3d7b8ce198d",
+    "observationsPath": "benchmarks/phase5b/b1/observations.json",
+    "observationsSha256": "33db230a3697f7e940a9d03005bc0ad0d104c7f5fb0bb5b815c4c5c8026977f9",
+    "baselineReportPath": "benchmarks/phase5b/b1/baseline-report.md",
+    "baselineReportSha256": "028f08b5412fbd33c6954a7b5fdcdbbefe2c703ad6b59df5d01e02f936f7b256",
+    "c5TargetHits": 11,
+    "p3TargetHits": 20,
+    "p0TargetHits": 10,
+    "c5BrilliantEmissions": 20,
+    "status": "fixed positive-only benchmark; no confirmed negatives; not independent validation"
+  },
+  "notes": [
+    "Phase 6A development and held-out results are historical evidence only.",
+    "C5 currently fails the proposed Phase 6B B1 guardrail of at least 15/100 target hits.",
+    "No Phase 6B collection has started.",
+    "No production classifier, recovery task, B1 file, Phase 6A file, or prior output was modified."
+  ]
+}

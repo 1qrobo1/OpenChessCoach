@@ -1,0 +1,481 @@
+{
+  "dataset": "chesscom-brilliant-dataset",
+  "schema_version": "1.1.0",
+  "generated_at": "2026-11-24T03:48:09.790Z",
+  "generator": "scripts/build_dataset.mjs v1.1.0",
+  "target": {
+    "goal_verified_examples": 1000,
+    "achieved_verified_examples": 112,
+    "shortfall": 888,
+    "breakdown": {
+      "phase1_chessigma": 100,
+      "phase2_shared_links": 5,
+      "phase3_shared_links": 7,
+      "phase6_audit_reclassifications": 3
+    }
+  },
+  "counts": {
+    "verified_chesscom": 100,
+    "probable_chesscom": 0,
+    "candidate_only": 332,
+    "rejected": 0,
+    "unique_games": 100,
+    "unique_positions": 96,
+    "unique_examples_total": 432,
+    "combined_verified": 112,
+    "combined_games": 128
+  },
+  "evaluation_set": {
+    "held_out_benchmark": "Chessigma Brilliant Benchmark (100 games)",
+    "examples_flagged": 100,
+    "rule": "Records with evaluation_set_member=true must not be used as training data without explicit approval."
+  },
+  "counts_by_source": {
+    "SRC-CHESSIGMA-BENCH": 100,
+    "SRC-HEURISTIC-CANDIDATE": 332
+  },
+  "counts_by_verification_method": {
+    "structural re-validation of a published label dataset": 100
+  },
+  "counts_by_time_control": {
+    "blitz": 15,
+    "bullet": 2,
+    "rapid/classical": 83
+  },
+  "duplicates": {
+    "games_rejected": 0,
+    "examples_rejected": 0,
+    "positions_seen_more_than_once": 4,
+    "note": "Dedup keyed on normalized PGN (players+date+result+movetext) for games and game_key+ply+uci for moves."
+  },
+  "date_coverage": {
+    "earliest_game": "2020.02.28",
+    "latest_game": "2026.07.04"
+  },
+  "licensing_restrictions": [
+    {
+      "id": "chessigma",
+      "label": "Publisher terms not stated as an explicit license",
+      "detail": "The Chessigma benchmark page publishes the JSON without an explicit license tag. The PGN texts are factual game records retrievable from the public Chess.com Published-Data API. The move classifications are Chess.com Game Review labels, which are Chess.com product data.",
+      "redistribution": "unspecified - treat as research use; do not redistribute commercially without written permission"
+    },
+    {
+      "id": "chesscom",
+      "label": "Chess.com Published-Data API terms / Chess.com IP",
+      "detail": "Chess.com permits use of its Published-Data API including commercially, provided users are not abused, the service is not disrupted, and Chess.com features/IP are not copied; downstream products must state they are not affiliated with Chess.com.",
+      "redistribution": "PGN factual data: permitted under PubAPI terms. Move-classification labels: Chess.com IP."
+    }
+  ],
+  "collection_dates": {
+    "run_started_and_completed": "2026-11-24T03:48:09.790Z"
+  },
+  "verification_statement": "Engine agreement is never used as evidence. Every VERIFIED_CHESSCOM record requires a published or contributor-supplied Chess.com Game Review label plus a replayed, unambiguous game/move match.",
+  "phase2_track": {
+    "file": "phase2_shared_review_examples.jsonl",
+    "stored_separately": true,
+    "new_examples_total": 7,
+    "new_a2": 5,
+    "new_b": 2,
+    "links_harvested": 66,
+    "duplicates_of_phase1": 0,
+    "ambiguous_unpinnable": 57,
+    "unresolved": 2,
+    "note": "Ambiguous links are links where a poster claims a Brilliant but never pins the ply. They are recorded in raw/phase2_resolution_log.json and deliberately NOT turned into records."
+  },
+  "phase3_track": {
+    "file": "phase3_shared_review_examples.jsonl",
+    "stored_separately": true,
+    "new_examples_total": 21,
+    "new_a2": 7,
+    "new_b": 14,
+    "requested_target_a2_or_b": 100,
+    "stretch_target": 300,
+    "target_met": false,
+    "discovery": {
+      "pages_visited": 701,
+      "thread_pages": 363,
+      "unique_analysis_links": 136,
+      "links_with_classification_brilliant": 7,
+      "links_with_move_param": 37,
+      "links_with_both": 7,
+      "pin_rate": 0.272,
+      "note": "Crawled with a resumable BFS over public Chess.com forum threads plus member articles whose slugs mention brilliancy/sacrifice, rate-limited to 1.2s per request. The reachable link set plateaued: almost every related-thread edge converges on the same popular threads."
+    },
+    "resolution": {
+      "links_considered": 133,
+      "records": 21,
+      "duplicates_of_earlier_phases": 7,
+      "unpinnable_claim_without_ply": 79,
+      "no_claim": 1,
+      "unresolved": 24
+    },
+    "duplicates_of_phase1_or_phase2": 0,
+    "note": "Deduplicated against phase 1 and phase 2 on example_key (game_key + ply + uci). Only link-pinned plies are accepted: prose SAN matching was removed after it produced false pins, and a thread whose own replies contradict the claim is downgraded to B."
+  },
+  "phase4_track": {
+    "file": "phase4_recovered_examples.jsonl",
+    "evidence_audit": "phase4_evidence_audit.md",
+    "contribution_opportunities": "phase4_contribution_opportunities.md",
+    "baseline_phase3": {
+      "total": 11,
+      "a2": 1,
+      "b": 10
+    },
+    "after_audit": {
+      "total": 21,
+      "a2": 7,
+      "b": 14
+    },
+    "recovered": {
+      "total": 10,
+      "a2": 3,
+      "b": 7,
+      "by_cause": {
+        "extraction fix": 8,
+        "param-set merge": 2
+      }
+    },
+    "removed": [
+      {
+        "game_id": "29966339537",
+        "reason": "link's own classification parameter is \"greatfind\", not brilliant"
+      }
+    ],
+    "low_confidence_b": 13,
+    "extraction_fixes": [
+      "accepted /analysis/game/<kind>/<id>/review?… path-suffixed share URLs (params were being truncated)",
+      "merged parameter sets across sightings so a later pinned share of an already-seen game is used",
+      "rejected links whose own classification parameter names a different label (GreatFind etc.)"
+    ],
+    "contributions": {
+      "submissions_total": 0,
+      "by_status": {},
+      "pending_independent_review": 0,
+      "intake_tooling": [
+        "intake/index.html",
+        "scripts/intake_submit.mjs",
+        "submissions/README.md"
+      ],
+      "merged_into_dataset": 0,
+      "note": "No contributor submission has been received yet, so none is merged. Submissions never enter the verified files automatically: a human must match the screenshot to the game and ply first."
+    },
+    "outreach": {
+      "status": "not_attempted",
+      "drafts": 6,
+      "draft_dir": "contributions/drafts/",
+      "posted_or_contacted": 0,
+      "note": "All drafts are UNPOSTED. No community was contacted, joined or messaged in this phase."
+    }
+  },
+  "phase5_track": {
+    "file": "phase5_new_examples.jsonl",
+    "reports": {
+      "blog_discovery": "phase5_blog_discovery.md",
+      "video_evidence": "phase5_video_evidence.md",
+      "search_discoveries": "phase5_search_discoveries.md",
+      "intake_test": "phase5_intake_test_report.md"
+    },
+    "new": {
+      "total": 1,
+      "a1": 0,
+      "a2": 1,
+      "b": 0,
+      "c": 0,
+      "note": "The single record in this file (ccb-4ad5e1080af3, Bxe4 ply 16) is the same game stored in phase3_shared_review_examples.jsonl; this file keeps the search-discovery copy so the discovery is reproducible. It is counted once, in the deduped tier totals."
+    },
+    "channels": {
+      "blog_rendering": {
+        "hypothesis": "member blog bodies are delivered to the browser, not the HTML shell",
+        "method": "rendered the two identified member blogs anonymously in a normal browser session",
+        "bodies_readable": true,
+        "bodies": {
+          "Alramech": 3799,
+          "Duckfest": 9582
+        },
+        "analysis_links_found": 2,
+        "pinnable_links_found": 0,
+        "records": 0,
+        "why_no_records": "the links are /analysis/library/<id> (no move=, no classification=) and resolve to a public analysis collection that exposes the movetext but neither a Game Review label nor a game id; the gated /callback/analysis/game/library/<id> returns 401, so nothing can be replayed from a permitted public source."
+      },
+      "video": {
+        "candidates_examined": 7,
+        "with_identifiable_game": 0,
+        "records": 0,
+        "why_no_records": "no candidate video exposed a chess.com game link, so no frame could be matched to a PGN; a badge in a video is pixels, not a classification that can be replayed against a game."
+      },
+      "search_index": {
+        "new_threads_found": 7,
+        "new_links_found": 3,
+        "records": 1,
+        "note": "search-engine queries for the share-URL vocabulary reached threads the phase-3 related-thread crawl never saw; one of them carried a pinned /review?move=15 link."
+      },
+      "intake": {
+        "form": "intake/index.html",
+        "cli": "scripts/intake_submit.mjs",
+        "browser_flow_tested": true,
+        "interactions": "real clicks, typing, keyboard selection; screenshot via DataTransfer change event",
+        "download_file_landed": false,
+        "download_note": "the page built and downloaded submission-367243807-ply2.json, but the packaged browser left no submission-*.json in the Downloads folder; the blob bytes (1,129, matching raw/phase5/form_payload.json) were captured and imported instead.",
+        "cli_accept": "SUB-ae7b736a created as pending_independent_review, graded A2 if approved",
+        "negative_paths": [
+          "duplicate",
+          "wrong SAN",
+          "ply out of range",
+          "missing consent",
+          "no screenshot (B cap)",
+          "review without artifact"
+        ],
+        "synthetic_submissions_retained": false,
+        "defect_fixed": "move=0 is the analysis cursor, not a ply pin; two links moved to unpinnable"
+      }
+    },
+    "outreach": {
+      "status": "not_attempted",
+      "final_drafts": 3,
+      "finals_dir": "contributions/final/",
+      "venues": [
+        "Chess.com Forum → Game Analysis",
+        "r/Chesscom",
+        "r/chess"
+      ],
+      "posted_or_contacted": 0,
+      "approval_needed": "explicit approval naming the file and venue, an owner-controlled account, one post at a time, and a named person to answer replies. None of these has been requested yet."
+    }
+  },
+  "phase6_track": {
+    "evidence_audit": {
+      "file": "phase6_evidence_audit.jsonl",
+      "report": "phase6_evidence_audit.md",
+      "ledger": "raw/phase6_change_ledger.json",
+      "audited_records": 28,
+      "previous_grade": {
+        "A2": 9,
+        "B": 19
+      },
+      "final_grade": {
+        "A2": 12,
+        "B": 16
+      },
+      "verdicts": {
+        "confirm": 25,
+        "upgrade": 3
+      },
+      "applied_to_dataset": 3,
+      "upgrades": [
+        {
+          "game_id": "144133915738",
+          "from": "B",
+          "to": "A2"
+        },
+        {
+          "game_id": "146400603212",
+          "from": "B",
+          "to": "A2"
+        },
+        {
+          "game_id": "164878787853",
+          "from": "B",
+          "to": "A2"
+        }
+      ],
+      "kept_at_b": [
+        {
+          "example_id": "ccb-95c854ef5814",
+          "reason": "Kept at B deliberately. The dispute here DOES concern this game: a reply states the game had \"zero brilliant moves\" on re-analysis. That is an engine-based objection rather than a Chess.com label, so it cannot demote the record outright, but it is enough to keep the grade at B."
+        }
+      ],
+      "removals": [],
+      "rules": [
+        "a shared URL parameter is never treated as first-party proof; only classification= or a post-level claim beside a pinned link reaches A2",
+        "the ply comes from move= (0-based) + 1, never from prose SAN matching",
+        "a dispute only caps a claim when it names the same game",
+        "engine or heuristic agreement never promotes a record"
+      ],
+      "note": "Verdicts are applied by scripts/apply_phase6_audit.mjs, which stores the prior grade in phase6_audit.previous_grade instead of deleting or rewriting evidence. Re-run it after any resolver run."
+    },
+    "intake": {
+      "version": 2,
+      "files": [
+        "intake/index.html",
+        "intake/template.html",
+        "intake/app.js"
+      ],
+      "builder": "scripts/build_intake.mjs",
+      "bytes": 95926,
+      "inlined_chess_js": true,
+      "network_calls": 0,
+      "online_submit_enabled": false,
+      "online_submit_note": "false in the shipped build: the page has no Send button and cannot transmit anything. A hosted build is made with INTAKE_ONLINE=1 and is not deployed.",
+      "capabilities": [
+        "game/review URL parsing with game-id extraction",
+        "move number + side -> 1-based ply, with a live ply readout",
+        "PGN file drop or paste, replayed in-browser before acceptance",
+        "board preview of the exact position with from/to squares highlighted",
+        "screenshot attach, thumbnail preview and embedding in the artifact",
+        "consent, licence and attribution capture",
+        "client-side validation: legal PGN, SAN match, ply range, URL/[Link] agreement, Brilliant label, consent",
+        "deterministic draft id (SUB-DRAFT-<sha256(game,ply,uci)[0..8]>)",
+        "JSON download plus copy-to-clipboard fallback"
+      ],
+      "test_report": "phase6_intake_test_report.md",
+      "tested_cases_passed": 11,
+      "tested_cases_unverified": 4,
+      "residual_defect": "B8 still applies: the packaged browser writes the download as a .tmp file in Downloads instead of the named submission-*.json. The bytes are correct (2,462) and the clipboard path works."
+    },
+    "hosting": {
+      "recommendation": "static build + small Cloudflare Worker intake endpoint",
+      "report": "phase6_hosting_recommendation.md",
+      "implementation": [
+        "intake/server/worker.mjs",
+        "intake/server/wrangler.toml",
+        "intake/server/schema.sql",
+        "intake/server/README.md",
+        "intake/public/index.html"
+      ],
+      "deployed": false,
+      "approval_required": "creating a hosting project, a bucket/database or a domain is an outward-facing action and has not been performed. Nothing in this phase was deployed."
+    },
+    "launch_package": {
+      "file": "contributions/launch/README.md",
+      "recommended_post": "contributions/launch/01-chesscom-forum.md",
+      "revised_posts": [
+        "contributions/launch/02-reddit-chesscom.md",
+        "contributions/launch/03-reddit-chess.md"
+      ],
+      "supporting": [
+        "contributions/launch/04-research-explanation.md",
+        "contributions/launch/05-response-templates.md"
+      ],
+      "posted_or_contacted": 0
+    },
+    "contributions": {
+      "submissions_total": 0,
+      "by_status": {},
+      "merged_into_dataset": 0,
+      "simulated_submissions_deleted": true,
+      "note": "Phase-6 test submissions were removed from submissions/ after the run and kept only as a fixture under raw/phase6/fixture_submission/. No simulated contribution is counted as real."
+    },
+    "outreach": {
+      "status": "not_attempted",
+      "posted_or_contacted": 0,
+      "note": "No community, maintainer or account was contacted. Publication needs explicit per-draft approval."
+    }
+  },
+  "phase7_track": {
+    "file": "phase7_contributor_examples.jsonl",
+    "records": 0,
+    "a2": 0,
+    "b": 0,
+    "source_id": "SRC-CONTRIB-INTAKE",
+    "admin_tool": "scripts/intake_admin.mjs",
+    "intake_service": "intake/server/worker.mjs",
+    "test_reports": {
+      "backend": "phase7_backend_test_report.md",
+      "end_to_end": "phase7_end_to_end_report.md",
+      "security": "phase7_security_test_report.md",
+      "deployment": "phase7_deployment_checklist.md"
+    },
+    "service": {
+      "executed_locally": true,
+      "backend_checks_passed": 33,
+      "backend_checks_total": 33,
+      "deployed": false,
+      "contributions_received": 0,
+      "synthetic_records_removed": true
+    },
+    "synthetic_in_dataset": 0,
+    "note": "Only submissions a human approved with the manual checklist are exported here. Technical validation alone never assigns a grade, and a record leaves this file when the contributor withdraws consent."
+  },
+  "classifier_track": {
+    "report": "CLASSIFIER-IMPROVEMENT.md",
+    "corpus": {
+      "path": "raw/annotated_1qschool1/",
+      "games": 19,
+      "plies": 1404,
+      "in_dataset": false,
+      "source": "owner-supplied annotated Game Review transcription, 2026-11-24",
+      "note": "1qschool1 appears in no dataset JSONL; these games are not counted in any tier."
+    },
+    "labels": {
+      "stated_self": 10,
+      "stated_opp": 1,
+      "extracted_self": 3,
+      "extracted_opp": 1,
+      "move_level_coverage": 0.3,
+      "games_with_stated_brilliant": 8,
+      "games_with_complete_labels": 3,
+      "games_with_incomplete_labels": [
+        2,
+        4,
+        12,
+        14,
+        19
+      ]
+    },
+    "holdout": {
+      "source": "Chessigma benchmark, evaluation_set_member only (100 games)",
+      "games": 100,
+      "positives": 100,
+      "v2": {
+        "hits": 50,
+        "recall": 0.5,
+        "candidates": 612,
+        "candidates_per_game": 6.12,
+        "precision_against_single_label": 0.0817,
+        "top1_games": 30,
+        "top3_games": 46,
+        "top5_games": 49,
+        "mean_reciprocal_rank": 0.774
+      },
+      "v3_strict": {
+        "hits": 31,
+        "recall": 0.31,
+        "candidates": 129,
+        "candidates_per_game": 1.29,
+        "precision_against_single_label": 0.2403,
+        "top1_games": 21,
+        "top3_games": 31,
+        "top5_games": 31,
+        "mean_reciprocal_rank": 0.8172
+      },
+      "union": {
+        "hits": 55,
+        "recall": 0.55,
+        "candidates": 673,
+        "candidates_per_game": 6.73,
+        "precision_against_single_label": 0.0817,
+        "top1_games": 25,
+        "top3_games": 50,
+        "top5_games": 54,
+        "mean_reciprocal_rank": 0.6748,
+        "review_effort": {
+          "games_with_hit": 55,
+          "ranked_sum_first_hit_rank": 107,
+          "chronological_sum_first_hit_rank": 198
+        }
+      }
+    },
+    "triage": {
+      "field": "review_triage",
+      "candidates": 332,
+      "strict_brilliant_shape": 15,
+      "gates_changed": false,
+      "candidate_set_unchanged": true
+    },
+    "rules": [
+      "review_triage is a review order, not evidence; it cannot promote a record",
+      "v3 strict is measured separately and was not adopted as a replacement for v2",
+      "the benchmark was used as a holdout, never to choose a gate or threshold",
+      "the 19 annotated games are calibration data, not dataset records"
+    ]
+  },
+  "tiers": {
+    "A1_first_party": 0,
+    "A2_second_party_documented": 112,
+    "B_probable": 16,
+    "C_engine_or_heuristic_only": 332,
+    "total_records": 460,
+    "note": "A1 requires a first-party Chess.com artifact; none was obtainable anonymously.",
+    "dedupe_note": "Non-benchmark tiers are counted over the union of phase2/phase3/phase5/phase7 by example_key. phase5_new_examples.jsonl repeats one phase-3 record, so summing the files directly overstates the total by 1."
+  }
+}

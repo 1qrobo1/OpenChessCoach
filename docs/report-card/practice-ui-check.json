@@ -1,0 +1,200 @@
+{
+  "base": "http://127.0.0.1:5173",
+  "steps": [
+    {
+      "name": "set offered",
+      "dimensionId": "opening",
+      "positions": [
+        "report-1q-0021-16",
+        "report-1q-0025-12",
+        "report-1q-0022-19"
+      ]
+    },
+    {
+      "name": "drill opened",
+      "how": "mouse",
+      "url": "/report-practice"
+    },
+    {
+      "name": "set completed",
+      "text": "REPORT CARD PRACTICE · SET COMPLETE 3 of 3 matched the recommendation stored with the game. POSITIONS IN SET 3 ANSWERED 3 MATCHED 3 ACCURACY 100% SAVED DRILLS 3 SETS FINISHED 1 The"
+    },
+    {
+      "name": "stores stayed separate",
+      "trainingRating": 1500,
+      "reportAttempts": 3,
+      "provenance": {
+        "gameKey": "1q-0021",
+        "ply": 16,
+        "playedSan": "Qh6",
+        "answerUci": "g8f6"
+      }
+    },
+    {
+      "name": "reload is explicit",
+      "panel": "SAVED DRILLS 3 MATCHED STORED MOVE 3 ACCURACY 100% POSITIONS SOLVED 3 SETS FINISHED 1 Report practice keeps its own records in this browser and never changes your puzzle rating, attempt count or solve history. Last saved"
+    },
+    {
+      "name": "new set keeps saved drills",
+      "url": "/report-practice"
+    },
+    {
+      "name": "legacy report drills migrated",
+      "rating": 1512,
+      "attempts": 8,
+      "reportRecords": 1
+    },
+    {
+      "name": "storage failure is reported",
+      "alertText": "Report practice progress could not be saved in this browser (storage is blocked or full). Drills still work, but they will not be counted af"
+    },
+    {
+      "name": "puzzle training unaffected",
+      "rating": 1512,
+      "attempts": 8,
+      "success": "You nailed it! +12 rating"
+    },
+    {
+      "name": "set offered",
+      "dimensionId": "opening",
+      "positions": [
+        "report-1q-0021-16",
+        "report-1q-0025-12",
+        "report-1q-0022-19"
+      ]
+    },
+    {
+      "name": "drill opened",
+      "how": "touch",
+      "url": "/report-practice"
+    },
+    {
+      "name": "set completed",
+      "text": "REPORT CARD PRACTICE · SET COMPLETE 3 of 3 matched the recommendation stored with the game. POSITIONS IN SET 3 ANSWERED 3 MATCHED 3 ACCURACY 100% SAVED DRILLS 3 SETS FINISHED 1 The"
+    },
+    {
+      "name": "mobile touch at 390px",
+      "reportWidth": 390,
+      "practiceWidth": 390,
+      "drills": 3
+    }
+  ],
+  "engineRequests": [],
+  "consoleErrors": [
+    "Warning: The tag <%s> is unrecognized in this browser. If you meant to render a React component, start its name with an uppercase letter.%s piece \n    at piece\n",
+    "Warning: The tag <%s> is unrecognized in this browser. If you meant to render a React component, start its name with an uppercase letter.%s piece \n    at piece\n"
+  ],
+  "trainingAfter": {
+    "rating": 1500,
+    "attempts": 7,
+    "correct": 5,
+    "solved": {
+      "woodpecker-public-9": true
+    },
+    "solveTimes": [
+      {
+        "seconds": 12,
+        "at": 1700000000000,
+        "key": "woodpecker-public-9",
+        "mode": "woodpecker"
+      }
+    ],
+    "daily": {},
+    "woodpeckerCycle": 1,
+    "woodpeckerCyclesCompleted": 0,
+    "woodpeckerComplete": false
+  },
+  "reportAfter": {
+    "version": 1,
+    "attempts": 3,
+    "correct": 3,
+    "solved": {
+      "report-1q-0021-16": {
+        "at": 1794363387961,
+        "gameKey": "1q-0021",
+        "ply": 16,
+        "playedSan": "Qh6",
+        "answerUci": "g8f6",
+        "dimensionId": "opening"
+      },
+      "report-1q-0025-12": {
+        "at": 1794363392954,
+        "gameKey": "1q-0025",
+        "ply": 12,
+        "playedSan": "Bb6",
+        "answerUci": "d7d5",
+        "dimensionId": "opening"
+      },
+      "report-1q-0022-19": {
+        "at": 1794363395109,
+        "gameKey": "1q-0022",
+        "ply": 19,
+        "playedSan": "Nfd2",
+        "answerUci": "h1h5",
+        "dimensionId": "opening"
+      }
+    },
+    "records": [
+      {
+        "key": "report-1q-0021-16",
+        "gameKey": "1q-0021",
+        "dimensionId": "opening",
+        "ply": 16,
+        "moveNumber": 8,
+        "playerColor": "b",
+        "playedSan": "Qh6",
+        "answerUci": "g8f6",
+        "opponent": "cv1124",
+        "date": "2025-04-04",
+        "timeControl": "300+0",
+        "winPctLoss": 83.4,
+        "source": "Report card · vs cv1124 · 2025-04-04",
+        "correct": true,
+        "seconds": 2,
+        "at": 1794363387961,
+        "sessionId": "report-mwbhmpx8"
+      },
+      {
+        "key": "report-1q-0025-12",
+        "gameKey": "1q-0025",
+        "dimensionId": "opening",
+        "ply": 12,
+        "moveNumber": 6,
+        "playerColor": "b",
+        "playedSan": "Bb6",
+        "answerUci": "d7d5",
+        "opponent": "aaokajshshsjshwvehsiehebw",
+        "date": "2025-04-07",
+        "timeControl": "300+0",
+        "winPctLoss": 77.6,
+        "source": "Report card · vs aaokajshshsjshwvehsiehebw · 2025-04-07",
+        "correct": true,
+        "seconds": 4,
+        "at": 1794363392954,
+        "sessionId": "report-mwbhmpx8"
+      },
+      {
+        "key": "report-1q-0022-19",
+        "gameKey": "1q-0022",
+        "dimensionId": "opening",
+        "ply": 19,
+        "moveNumber": 10,
+        "playerColor": "w",
+        "playedSan": "Nfd2",
+        "answerUci": "h1h5",
+        "opponent": "haydenhaynes",
+        "date": "2025-04-04",
+        "timeControl": "300+0",
+        "winPctLoss": 71.7,
+        "source": "Report card · vs haydenhaynes · 2025-04-04",
+        "correct": true,
+        "seconds": 1,
+        "at": 1794363395109,
+        "sessionId": "report-mwbhmpx8"
+      }
+    ],
+    "sessionsCompleted": 1,
+    "lastAttemptAt": 1794363395109,
+    "migratedFromTraining": false
+  }
+}

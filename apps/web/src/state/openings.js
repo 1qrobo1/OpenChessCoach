@@ -11,7 +11,7 @@ export function readOpeningProgress() {
   try {
     const stored = JSON.parse(localStorage.getItem(OPENING_PROGRESS_KEY) || '{}');
     return stored && typeof stored === 'object' && !Array.isArray(stored)
-      ? Object.fromEntries(Object.entries(stored).filter(([, card]) => card?.lichessStudyId))
+      ? Object.fromEntries(Object.entries(stored).filter(([, card]) => card?.lichessStudyId || card?.builtIn))
       : {};
   } catch (_error) { return {}; }
 }
@@ -43,14 +43,16 @@ export function openingPositionAt(opening, ply) {
 }
 
 export async function requestLichessApi(path, token, accept, signal) {
+  const headers = { Accept: accept };
+  if (token) headers.Authorization = `Bearer ${token}`;
   const response = await fetch(`https://lichess.org${path}`, {
-    headers: { Accept: accept, Authorization: `Bearer ${token}` },
+    headers,
     credentials: 'omit',
     signal
   });
   if (response.ok) return response;
-  if (response.status === 401) throw new Error('Lichess rejected this token. Reconnect it in Settings.');
-  if (response.status === 403) throw new Error(path.startsWith('/api/study') ? 'This request needs the Lichess study:read permission. No write permissions are needed.' : 'Lichess denied this request. Check that the token is valid and has the required access.');
+  if (response.status === 401) throw new Error(token ? 'Lichess rejected this token. Reconnect it in Settings.' : 'This study is private. Connect a Lichess token in Settings → Accounts to access private studies.');
+  if (response.status === 403) throw new Error(path.startsWith('/api/study') ? 'This study requires a Lichess token with study:read permission (Settings → Accounts).' : 'Lichess denied this request. Check that the token is valid and has the required access.');
   if (response.status === 429) throw new Error('Lichess rate-limited this request. Please wait a minute and try again.');
   throw new Error(`Lichess API returned ${response.status}.`);
 }

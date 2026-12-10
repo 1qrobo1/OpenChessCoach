@@ -9,31 +9,102 @@ export const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0
 // ---------------------------------------------------------------------------
 
 export const LIBRARY_STORAGE_KEY = 'openchesscoach.library';
-const LIBRARY_LIMIT = 50;
+export const LIBRARY_LIMIT_KEY = 'openchesscoach.libraryLimit';
+export const LIBRARY_DEFAULT_LIMIT = 100;
+export const LIBRARY_MAX_LIMIT = 500;
+
+export function normalizeLibraryLimit(value) {
+  if (value === null || value === undefined || value === '') return LIBRARY_DEFAULT_LIMIT;
+  if (value === 0 || value === '0') return 0;
+  const parsed = Number(value);
+  if (!Number.isFinite(parsed)) return LIBRARY_DEFAULT_LIMIT;
+  return Math.min(LIBRARY_MAX_LIMIT, Math.max(1, Math.floor(parsed)));
+}
+
+export function readLibraryLimit() {
+  try { return normalizeLibraryLimit(localStorage.getItem(LIBRARY_LIMIT_KEY)); }
+  catch (_error) { return LIBRARY_DEFAULT_LIMIT; }
+}
+
+export function saveLibraryLimit(limit) {
+  try { localStorage.setItem(LIBRARY_LIMIT_KEY, String(normalizeLibraryLimit(limit))); }
+  catch (_error) { /* The in-session limit still applies. */ }
+}
+
+const PGN_KEY_CACHE_MAX = 500;
+const pgnKeyCache = new Map();
+
+function normalizePgnForKey(pgn) {
+  return String(pgn || '').replace(/\r\n?/g, '\n').trim().replace(/[ \t]+/g, ' ').replace(/\n+/g, '\n');
+}
+
+function cachePgnKey(normalized, key) {
+  if (!normalized || !key) return key;
+  if (pgnKeyCache.has(normalized)) pgnKeyCache.delete(normalized);
+  pgnKeyCache.set(normalized, key);
+  if (pgnKeyCache.size > PGN_KEY_CACHE_MAX) {
+    const oldest = pgnKeyCache.keys().next().value;
+    if (oldest !== undefined) pgnKeyCache.delete(oldest);
+  }
+  return key;
+}
+
+export function pgnKeyFromParsed(headers = {}, records = [], fallbackPgn = '') {
+  const normalized = fallbackPgn ? normalizePgnForKey(fallbackPgn) : '';
+  const list = Array.isArray(records) ? records : [];
+  if (!list.length) {
+    const emptyKey = normalized ? 'empty:' + normalized : '';
+    return normalized ? cachePgnKey(normalized, emptyKey) : emptyKey;
+  }
+  const key = `${headers?.FEN || START_FEN}\n${list.map((record) => record.san).join(' ')}`;
+  return normalized ? cachePgnKey(normalized, key) : key;
+}
 
 export function pgnKey(pgn) {
-  const normalized = String(pgn || '').replace(/\r\n?/g, '\n').trim().replace(/[ \t]+/g, ' ').replace(/\n+/g, '\n');
+  const normalized = normalizePgnForKey(pgn);
   if (!normalized) return '';
+  if (pgnKeyCache.has(normalized)) {
+    const cached = pgnKeyCache.get(normalized);
+    pgnKeyCache.delete(normalized);
+    pgnKeyCache.set(normalized, cached);
+    return cached;
+  }
   try {
     const { headers, records } = replayPgn(normalized);
-    if (!records.length) return 'empty:' + normalized;
-    return `${headers.FEN || START_FEN}\n${records.map((record) => record.san).join(' ')}`;
+    return pgnKeyFromParsed(headers, records, normalized);
   } catch (_error) {
-    return 'unparsed:' + normalized;
+    return cachePgnKey(normalized, 'unparsed:' + normalized);
   }
 }
 
 export function findSavedReview(library, sourceKey) {
-  return library.find((item) => item.sourceKey === sourceKey || pgnKey(item.review?.pgn) === sourceKey);
+  if (!sourceKey || !Array.isArray(library)) return undefined;
+  return library.find((item) => item?.sourceKey === sourceKey || (item?.review?.pgn && pgnKey(item.review.pgn) === sourceKey));
+}
+
+// Concurrent imports can finish in the same millisecond. Keep ids strictly
+// increasing so React keys and the newest-first library order never collide.
+export function nextReviewId(library = []) {
+  const highest = (Array.isArray(library) ? library : []).reduce((max, item) => Math.max(max, Number(item.id) || 0), 0);
+  return Math.max(Date.now(), highest + 1);
 }
 
 export function mergeReviewLibraries(...libraries) {
   const unique = new Map();
   libraries.flat().forEach((item) => {
-    const key = pgnKey(item.review?.pgn) || item.sourceKey || String(item.id);
+    if (!item) return;
+    const key = item.sourceKey || pgnKey(item.review?.pgn) || String(item.id);
     if (key && !unique.has(key)) unique.set(key, item);
   });
-  return [...unique.values()].sort((a, b) => Number(b.id || 0) - Number(a.id || 0)).slice(0, LIBRARY_LIMIT);
+  // Never evict here. Loading a library with more reviews than the current
+  // target must preserve every review; trimming is an explicit user action.
+  return [...unique.values()].sort((a, b) => Number(b.id || 0) - Number(a.id || 0));
+}
+
+export function trimLibrary(library, limit) {
+  const target = normalizeLibraryLimit(limit);
+  if (!target || !Array.isArray(library) || library.length <= target) return Array.isArray(library) ? library : [];
+  return library.slice(0, target);
 }
 
 export function readStoredLibrary() {
@@ -57,42 +128,121 @@ function openReviewDatabase() {
 export async function readReviewDatabase() {
   const database = await openReviewDatabase();
   return new Promise((resolve, reject) => {
+    let closed = false;
+    const closeDb = () => {
+      if (closed) return;
+      closed = true;
+      try { database.close(); } catch (_err) { /* ignore */ }
+    };
     const transaction = database.transaction('state', 'readonly');
     const request = transaction.objectStore('state').get('reviews');
-    request.onsuccess = () => resolve(Array.isArray(request.result) ? request.result : []);
-    request.onerror = () => reject(request.error || new Error('Could not read local reviews'));
-    transaction.oncomplete = () => database.close();
-    transaction.onerror = () => reject(transaction.error || new Error('Could not read local reviews'));
+    let result = [];
+    request.onsuccess = () => { result = Array.isArray(request.result) ? request.result : []; };
+    request.onerror = () => { closeDb(); reject(request.error || new Error('Could not read local reviews')); };
+    transaction.oncomplete = () => { closeDb(); resolve(result); };
+    transaction.onerror = () => { closeDb(); reject(transaction.error || new Error('Could not read local reviews')); };
+    transaction.onabort = () => { closeDb(); reject(transaction.error || new Error('Local review read was aborted')); };
   });
 }
 
 export async function writeReviewDatabase(library) {
   const database = await openReviewDatabase();
   return new Promise((resolve, reject) => {
+    let closed = false;
+    const closeDb = () => {
+      if (closed) return;
+      closed = true;
+      try { database.close(); } catch (_err) { /* ignore */ }
+    };
     const transaction = database.transaction('state', 'readwrite');
     transaction.objectStore('state').put(library, 'reviews');
-    transaction.oncomplete = () => { database.close(); resolve(); };
-    transaction.onerror = () => { database.close(); reject(transaction.error || new Error('Could not save local reviews')); };
-    transaction.onabort = () => { database.close(); reject(transaction.error || new Error('Local review storage was aborted')); };
+    transaction.oncomplete = () => { closeDb(); resolve(); };
+    transaction.onerror = () => { closeDb(); reject(transaction.error || new Error('Could not save local reviews')); };
+    transaction.onabort = () => { closeDb(); reject(transaction.error || new Error('Local review storage was aborted')); };
   });
 }
 
-// Writes the library to IndexedDB with a localStorage fallback, returning a
-// user-facing storage warning ('' when everything persisted cleanly).
-export async function persistLibrary(library) {
-  const serialized = JSON.stringify(library);
+// Serialized, coalesced library persistence.
+//
+// Every save is chained onto the previous one, so an IndexedDB write starts
+// only after the save before it finished and snapshots can no longer commit
+// out of order. While a save is queued but has not started writing yet, a
+// newer save replaces its snapshot (latest wins), so a burst of saves costs
+// a single IndexedDB write of the newest data.
+let libraryWriteChain = Promise.resolve();
+let queuedLibraryWrite = null;
+
+const LIBRARY_LOCALSTORAGE_MIRROR_MAX_CHARS = 1_500_000;
+
+function estimateLibrarySerializedChars(library) {
+  if (!Array.isArray(library)) return 0;
+  let total = 2;
+  for (let i = 0; i < library.length; i += 1) {
+    const item = library[i];
+    if (!item || typeof item !== 'object') { total += 8; continue; }
+    const pgnLen = typeof item.review?.pgn === 'string' ? item.review.pgn.length : 0;
+    const recordCount = Array.isArray(item.review?.records) ? item.review.records.length : 0;
+    // Each reviewed move record serializes to ~800-1400 chars of JSON.
+    total += 256 + pgnLen + recordCount * 800;
+    if (total > LIBRARY_LOCALSTORAGE_MIRROR_MAX_CHARS * 1.5) return total;
+  }
+  return total;
+}
+
+async function performLibraryWrite(library) {
   try {
     await writeReviewDatabase(library);
-    try { localStorage.setItem(LIBRARY_STORAGE_KEY, serialized); } catch (_error) { try { localStorage.removeItem(LIBRARY_STORAGE_KEY); } catch (_removeError) { /* IndexedDB remains the primary copy. */ } }
+    try {
+      if (estimateLibrarySerializedChars(library) > LIBRARY_LOCALSTORAGE_MIRROR_MAX_CHARS * 1.5) {
+        localStorage.removeItem(LIBRARY_STORAGE_KEY);
+      } else {
+        const serialized = JSON.stringify(library);
+        if (serialized.length <= LIBRARY_LOCALSTORAGE_MIRROR_MAX_CHARS) {
+          localStorage.setItem(LIBRARY_STORAGE_KEY, serialized);
+        } else {
+          localStorage.removeItem(LIBRARY_STORAGE_KEY);
+        }
+      }
+    } catch (_error) {
+      try { localStorage.removeItem(LIBRARY_STORAGE_KEY); } catch (_removeError) { /* IndexedDB remains the primary copy. */ }
+    }
     return '';
   } catch (_error) {
     try {
+      const serialized = JSON.stringify(library);
       localStorage.setItem(LIBRARY_STORAGE_KEY, serialized);
       return 'IndexedDB is unavailable; reviews are using smaller browser storage and may reach its quota sooner.';
     } catch (_storageError) {
       return 'Browser storage is full or unavailable. Delete older reviews or free browser space to keep saving new games.';
     }
   }
+}
+
+// Writes the library to IndexedDB with a localStorage fallback, returning a
+// user-facing storage warning ('' when everything persisted cleanly). Saves
+// are serialized through one promise chain, and same-burst saves coalesce:
+// only the latest snapshot is written, and every coalesced save settles with
+// that single write's result.
+export async function persistLibrary(library) {
+  let write = queuedLibraryWrite;
+  if (write && !write.started) {
+    write.library = library;
+  } else {
+    write = { library, started: false };
+    write.promise = libraryWriteChain.then(async () => {
+      write.started = true;
+      const snapshot = write.library;
+      write.library = null;
+      try {
+        return await performLibraryWrite(snapshot);
+      } finally {
+        if (queuedLibraryWrite === write) queuedLibraryWrite = null;
+      }
+    });
+    libraryWriteChain = write.promise.then(() => {}, () => {});
+    queuedLibraryWrite = write;
+  }
+  return write.promise;
 }
 
 // ---------------------------------------------------------------------------
@@ -142,6 +292,42 @@ export function readAnalysisDepth() {
 
 export function saveAnalysisDepth(depth) {
   localStorage.setItem(DEPTH_KEY, depth);
+}
+
+export const CLASSIFIER_PROFILE_KEY = 'openchesscoach.classifierProfile';
+// Single calibrated rating-adaptive move classifier used site-wide.
+export const CLASSIFIER_PROFILES = ['chesscom'];
+
+export function readClassifierProfile() {
+  return 'chesscom';
+}
+
+export function saveClassifierProfile() {
+  try { localStorage.setItem(CLASSIFIER_PROFILE_KEY, 'chesscom'); }
+  catch (_error) { /* The calibrated classifier still applies to this session. */ }
+}
+
+export const REVIEW_SPEED_KEY = 'openchesscoach.reviewSpeed';
+export const REVIEW_SPEED_EVENT = 'openchesscoach:review-speed';
+export const REVIEW_SPEEDS = ['standard', 'fast'];
+
+export function normalizeReviewSpeed(value) {
+  return value === 'fast' ? 'fast' : 'standard';
+}
+
+export function readReviewSpeed() {
+  try { return normalizeReviewSpeed(localStorage.getItem(REVIEW_SPEED_KEY)); }
+  catch (_error) { return 'standard'; }
+}
+
+export function saveReviewSpeed(speed) {
+  const normalized = normalizeReviewSpeed(speed);
+  try { localStorage.setItem(REVIEW_SPEED_KEY, normalized); }
+  catch (_error) { /* The choice still applies to this session. */ }
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent(REVIEW_SPEED_EVENT, { detail: normalized }));
+  }
+  return normalized;
 }
 
 export function readCoachConfig() {

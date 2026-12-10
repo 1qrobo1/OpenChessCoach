@@ -1,0 +1,1061 @@
+/* Navigation shell — design canvas palette, top bar, menus, command palette.
+   Loaded after styles.css. The palette is remapped on .occ (the app shell) so
+   existing pages inherit the canvas surfaces without rewriting them, while
+   components added here use the --occ-* tokens directly. */
+
+/* Global mobile-native and browser-surface foundations */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+  scroll-padding-top: 24px;
+}
+
+.occ-skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 120;
+  padding: 10px 14px;
+  border-radius: var(--occ-radius-control, 8px);
+  background: var(--occ-mint, #7EE3B0);
+  color: var(--occ-mint-ink, #090A0B);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 120ms ease-out;
+}
+.occ-skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--occ-text, #EDEDED);
+  outline-offset: 2px;
+}
+.occ .main:focus {
+  outline: none;
+}
+
+.occ {
+  /* Precision Dark SaaS (Default) — Pure Neutral Obsidian & Vibrant Brand Mint */
+  --occ-bg: #090A0B;
+  --occ-bg-deep: #090A0B;
+  --occ-tile: #111214;
+  --occ-tile-2: #17181B;
+  --occ-line: #272A2F;
+  --occ-line-strong: #363A42;
+  --occ-text: #EDEDED;
+  --occ-muted: #A1A1AA;
+  --occ-dim: #8E929B;
+  --occ-mint: #4CC88E;
+  --occ-mint-ink: #090A0B;
+  --occ-warn: #F4CA64;
+  --occ-error: #FF7570;
+  --occ-steel: #7FBBB3;
+  --occ-maia: #7A8478;
+  --occ-stockfish: #4CC88E;
+  --occ-mint-tint: rgba(76, 200, 142, .15);
+  --occ-secondary-accent: #7FBBB3;
+  --occ-radius-tile: 12px;
+  --occ-radius-control: 8px;
+  --occ-radius-sm: 6px;
+  --occ-radius-xs: 4px;
+  --occ-radius-pill: 999px;
+  --occ-radius-sheet: 24px;
+  --occ-border-width: 1px;
+  --occ-card-border: 1px solid var(--occ-line);
+  --occ-control-border: 1px solid var(--occ-line-strong);
+  --occ-card-shadow: none;
+  --occ-control-shadow: none;
+  --occ-card-bg-image: none;
+  --occ-canvas-bg-image: none;
+  --occ-primary-bg: var(--occ-mint);
+  --occ-primary-color: var(--occ-mint-ink);
+  --occ-primary-border: 1px solid transparent;
+  --occ-primary-shadow: none;
+  --occ-secondary-bg: var(--occ-tile-2);
+  --occ-secondary-color: var(--occ-text);
+  --occ-secondary-border: 1px solid var(--occ-line-strong);
+  --occ-secondary-shadow: none;
+  --occ-bar-height: 80px;
+  --occ-ease-out: cubic-bezier(.23, 1, .32, 1);
+  --occ-ease-drawer: cubic-bezier(.32, .72, 0, 1);
+  --occ-ease-spring: cubic-bezier(0.22, 1.4, 0.36, 1);
+  --font-display: Fraunces, "Fraunces Soft", "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+
+  /* Remapped shared semantic variables — automatically follow active theme's --occ-* tokens */
+  --radius-xl: var(--occ-radius-tile);
+  --radius-lg: var(--occ-radius-control);
+  --radius-md: var(--occ-radius-sm);
+  --radius-sm: var(--occ-radius-xs);
+  --bg-app: var(--occ-bg);
+  --bg-deep: var(--occ-bg-deep);
+  --bg-inset: var(--occ-bg-deep);
+  --bg-panel: var(--occ-tile);
+  --bg-panel-2: var(--occ-tile);
+  --bg-raise: var(--occ-tile-2);
+  --bg-well: var(--occ-bg-deep);
+  --stroke: var(--occ-line);
+  --stroke-strong: var(--occ-line-strong);
+  --stroke-soft: rgba(255, 255, 255, .06);
+  --text-hi: var(--occ-text);
+  --text: var(--occ-text);
+  --text-soft: var(--occ-text-soft, var(--occ-text));
+  --text-muted: var(--occ-muted);
+  --text-dim: var(--occ-dim);
+  --accent: var(--occ-mint);
+  --accent-hi: var(--occ-mint);
+  --accent-deep: var(--occ-mint);
+  --accent-tint: var(--occ-mint-tint);
+  --clr-brilliant: #26C2A3;
+  --clr-brilliant-ink: #000000;
+  --clr-great: #5C8BB0;
+  --clr-great-ink: #000000;
+  --clr-only-move: #5B9BD5;
+  --clr-only-move-ink: #000000;
+  --clr-best: #81B64C;
+  --clr-best-ink: #000000;
+  --clr-excellent: #96BC4B;
+  --clr-excellent-ink: #000000;
+  --clr-good: #96AF8B;
+  --clr-good-ink: #000000;
+  --clr-book: #A88865;
+  --clr-book-ink: #000000;
+  --clr-inaccuracy: #F7C631;
+  --clr-inaccuracy-ink: #000000;
+  --clr-mistake: #E6912C;
+  --clr-mistake-ink: #000000;
+  --clr-miss: #FF7769;
+  --clr-miss-ink: #000000;
+  --clr-blunder: #CA3431;
+  --clr-blunder-ink: #FFFFFF;
+  --shadow-sm: var(--occ-control-shadow);
+  --shadow-md: var(--occ-card-shadow);
+  --shadow-lg: var(--occ-card-shadow);
+
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--occ-bg);
+  background-image: var(--occ-canvas-bg-image, none);
+  color: var(--occ-text);
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
+  scrollbar-color: var(--occ-line-strong) transparent;
+  scrollbar-width: thin;
+}
+
+/* Optional Secondary Theme: Calm Botanical / Warm Study (Everforest Lineage) */
+.theme-warm-study .occ,
+.occ.theme-warm-study {
+  --occ-bg: #1E2326;
+  --occ-bg-deep: #1E2326;
+  --occ-tile: #272E33;
+  --occ-tile-2: #2E383C;
+  --occ-line: #3A454A;
+  --occ-line-strong: #4A585E;
+  --occ-text: #D3C6AA;
+  --occ-muted: #98A49B;
+  --occ-dim: #96A394;
+  --occ-mint: #83C092;
+  --occ-mint-ink: #1E2326;
+  --occ-warn: #DBBC7F;
+  --occ-error: #FF7570;
+  --occ-steel: #7FBBB3;
+  --occ-maia: #7A8478;
+  --occ-stockfish: #83C092;
+  --occ-mint-tint: rgba(131, 192, 146, .14);
+  --stroke-soft: rgba(211, 198, 170, .08);
+  --text: #D3C6AA;
+  --text-soft: #B8B49E;
+  --accent-deep: #5E9770;
+  --clr-brilliant: #26C2A3;
+  --clr-brilliant-ink: #000000;
+  --clr-great: #5C8BB0;
+  --clr-great-ink: #000000;
+  --clr-only-move: #5B9BD5;
+  --clr-only-move-ink: #000000;
+  --clr-best: #81B64C;
+  --clr-best-ink: #000000;
+  --clr-excellent: #96BC4B;
+  --clr-excellent-ink: #000000;
+  --clr-good: #96AF8B;
+  --clr-good-ink: #000000;
+  --clr-book: #A88865;
+  --clr-book-ink: #000000;
+  --clr-inaccuracy: #F7C631;
+  --clr-inaccuracy-ink: #000000;
+  --clr-mistake: #E6912C;
+  --clr-mistake-ink: #000000;
+  --clr-miss: #FF7769;
+  --clr-miss-ink: #000000;
+  --clr-blunder: #CA3431;
+  --clr-blunder-ink: #FFFFFF;
+}
+
+.occ h1, .occ h2, .occ h3.occ-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+.occ p { text-wrap: pretty; }
+.occ input, .occ textarea, .occ select { caret-color: var(--occ-mint); }
+.occ a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.occ button, .occ a, .occ [role="button"], .occ [role="tab"] { touch-action: manipulation; }
+.occ button, .occ [role="button"], .occ [role="tab"], .occ header, .occ nav {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.occ .primary {
+  color: var(--occ-mint-ink);
+  background: var(--occ-mint);
+  border-color: transparent;
+  transition: transform 140ms var(--occ-ease-out), background-color 140ms var(--occ-ease-out), filter 140ms var(--occ-ease-out);
+}
+.occ .primary:not(:disabled):active,
+.occ .secondary:not(:disabled):active,
+.occ .ghost:not(:disabled):active {
+  transform: scale(0.97);
+}
+.occ .primary:not(:disabled):active { filter: brightness(.95); }
+
+.occ :focus-visible { outline: 2px solid var(--occ-mint); outline-offset: 2px; border-radius: var(--occ-radius-sm, 6px); }
+
+/* Prevent iOS Safari auto-zoom on coarse-pointer inputs while preserving layout */
+@media (pointer: coarse) {
+  .occ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .occ textarea,
+  .occ select {
+    font-size: max(16px, 1em);
+  }
+}
+
+/* Honor reduced transparency preference on blurred overlays and glass shells */
+@media (prefers-reduced-transparency: reduce) {
+  .occ-palette-backdrop,
+  .occ-mobile-sheet-backdrop,
+  .occ-mobile-tabbar,
+  .occ .mobile-nav,
+  .occ .occ-bar,
+  .occ .gr-dialog-backdrop,
+  .occ .gr-slide-backdrop,
+  .occ .ab-sheet-backdrop,
+  .occ .ai-onboarding-backdrop,
+  .occ .board-appearance-popover,
+  .occ .panel,
+  [data-ui-style] .occ .panel,
+  [data-ui-style] .occ .dash-card,
+  [data-ui-style] .occ .occ-bar,
+  [data-ui-style] .occ .occ-dock-bar {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .occ-palette-backdrop,
+  .occ-mobile-sheet-backdrop,
+  .occ .gr-dialog-backdrop,
+  .occ .ai-onboarding-backdrop { background: rgba(6, 10, 8, .92); }
+  .occ-mobile-tabbar,
+  .occ .occ-bar { background: var(--occ-bg); }
+  .occ .board-appearance-popover { background: var(--occ-tile); }
+}
+
+/* Honor increased contrast preference with crisp borders and stronger secondary ink */
+@media (prefers-contrast: more) {
+  .occ {
+    --occ-line: #495d52;
+    --occ-line-strong: #6f897b;
+    --occ-muted: #c9d4cd;
+    --text-muted: #c9d4cd;
+    --text-dim: #b4c2b9;
+    --stroke: #495d52;
+    --stroke-strong: #6f897b;
+  }
+  .occ :focus-visible { outline-width: 3px; }
+}
+
+/* ------------------------------------------------------------------ top bar */
+
+.occ-bar {
+  position: sticky;
+  z-index: 40;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--occ-bar-height);
+  padding: 0 20px;
+  border-bottom: 1px solid var(--occ-line);
+  background: var(--occ-bg);
+}
+
+.occ-brand {
+  flex: none;
+  border: 0;
+  padding: 4px 2px;
+  margin-right: 12px;
+  color: var(--occ-text);
+  background: none;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -.015em;
+  white-space: nowrap;
+}
+
+.occ-bar-items { position: relative; display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 auto; }
+
+.occ-bar-end { flex: none; display: flex; align-items: center; gap: 8px; margin-left: auto; }
+
+.occ-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--occ-radius-control);
+  color: var(--occ-muted);
+  background: transparent;
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 140ms var(--occ-ease-out), background-color 140ms var(--occ-ease-out), border-color 140ms var(--occ-ease-out), transform 140ms var(--occ-ease-out);
+}
+.occ-bar-items .occ-pill:hover:not(.is-active):not([aria-current="page"]) {
+  color: var(--occ-text);
+  background: var(--occ-tile-2);
+  border-color: transparent;
+}
+.occ-pill.is-active,
+.occ-pill[aria-current="page"] {
+  color: var(--occ-text);
+  background: var(--occ-tile-2);
+  border-color: var(--occ-line);
+}
+.occ-pill.is-open { color: var(--occ-text); background: var(--occ-tile-2); border-color: var(--occ-line); }
+.occ-bar-end .occ-pill {
+  color: var(--occ-text);
+  background: var(--occ-tile);
+  border-color: var(--occ-line);
+}
+.occ-bar-end .occ-pill:hover {
+  background: var(--occ-tile-2);
+  border-color: var(--occ-line-strong);
+}
+.occ-pill.is-icon-only { width: 44px; padding: 0; justify-content: center; }
+
+.occ-pill-label { overflow: hidden; text-overflow: ellipsis; transition: opacity 100ms var(--occ-ease-out); }
+@starting-style { .occ-pill-label { opacity: 0; } }
+.occ-pill svg { flex: none; color: var(--occ-muted); }
+.occ-pill[aria-current="page"] svg { color: var(--occ-mint); }
+
+/* The account sync is the only spinner in the bar. It is decorative; the
+   pill's label, title and aria-label carry the state for assistive tech. */
+.rating-spinner {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  border: 2px solid var(--occ-line-strong);
+  border-top-color: var(--occ-mint);
+  border-radius: 50%;
+  animation: rating-spin 800ms linear infinite;
+}
+.rating-pill {
+  min-width: 118px;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+.rating-pill.rating-stale { color: var(--occ-warn); }
+.rating-pill.rating-stale svg { color: var(--occ-warn); }
+.rating-pill.rating-not-connected { color: var(--occ-muted); }
+@keyframes rating-spin { to { transform: rotate(360deg); } }
+.occ-pill.is-active svg { color: var(--occ-mint); }
+
+/* Items that do not fit are moved to "More"; they remain measurable here. */
+.occ-measure { position: absolute; inset: 0 auto auto 0; display: flex; gap: 8px; visibility: hidden; pointer-events: none; }
+.occ-measure .is-hidden, .occ-bar-items > .is-hidden { position: absolute; left: -9999px; top: 0; visibility: hidden; pointer-events: none; }
+
+.occ-folder { position: relative; flex: none; display: flex; }
+.occ-folder > .occ-pill { border-color: transparent; background: transparent; }
+.occ-caret { margin-left: 2px; opacity: .7; }
+
+.occ-new-folder { position: relative; flex: none; display: flex; align-items: center; }
+
+.occ-add-folder {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-left: 0;
+  border: 1px dashed var(--occ-line-strong);
+  border-radius: var(--occ-radius-control);
+  color: var(--occ-muted);
+  background: transparent;
+  transition: color 140ms var(--occ-ease-out), border-color 140ms var(--occ-ease-out), background-color 140ms var(--occ-ease-out);
+}
+
+.occ-kbd {
+  margin-left: 4px;
+  padding: 2px 6px;
+  border: 1px solid var(--occ-line);
+  border-radius: var(--occ-radius-sm, 6px);
+  color: var(--occ-text);
+  background: var(--occ-tile-2);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.occ-icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  color: var(--occ-muted);
+  background: var(--occ-tile);
+}
+
+.occ-rating {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: var(--occ-radius-pill, 999px);
+  color: var(--occ-text);
+  background: var(--occ-tile);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.occ-more { position: relative; display: flex; }
+
+/* ------------------------------------------------------------- popovers/menus */
+
+.occ-menu {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 10px);
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 256px;
+  padding: 10px;
+  border: 1px solid var(--occ-line);
+  border-radius: var(--occ-radius-tile, 18px);
+  background: var(--occ-tile);
+  box-shadow: var(--shadow-lg);
+}
+
+.occ-menu-eyebrow {
+  display: block;
+  padding: 8px 10px 6px;
+  color: var(--occ-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.occ-menu-row { display: flex; align-items: center; gap: 4px; }
+.occ-menu-link, .occ-menu-footer, .occ-menu-row > .occ-menu-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  width: 100%;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--occ-radius-control, 10px);
+  color: var(--occ-text);
+  background: transparent;
+  font-size: 13.5px;
+  text-align: left;
+}
+.occ-menu-row > .occ-menu-link { flex: 1 1 auto; }
+.occ-menu-link.is-active { color: var(--occ-mint); }
+.occ-menu-link svg, .occ-menu-footer svg { color: var(--occ-muted); flex: none; }
+.occ-menu-link.is-active svg { color: var(--occ-mint); }
+
+.occ-menu-pin {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border: 0;
+  border-radius: var(--occ-radius-control, 10px);
+  color: var(--occ-muted);
+  background: transparent;
+}
+.occ-menu-pin.is-on { color: var(--occ-mint); }
+
+.occ-menu-empty { margin: 4px 10px 10px; color: var(--occ-muted); font-size: 12.5px; line-height: 1.5; }
+
+.occ-menu-footer {
+  margin-top: 8px;
+  border-top: 1px solid var(--occ-line);
+  border-radius: 0 0 var(--occ-radius-control, 10px) var(--occ-radius-control, 10px);
+  padding-top: 10px;
+  color: var(--occ-muted);
+}
+
+.occ-new-folder { position: relative; flex: none; }
+
+.occ-popover {
+  position: absolute;
+  z-index: 50;
+  top: calc(100% + 10px);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 264px;
+  padding: 16px;
+  border: 1px solid var(--occ-line);
+  border-radius: var(--occ-radius-tile, 16px);
+  background: var(--occ-tile);
+  box-shadow: var(--shadow-lg);
+}
+.occ-field { color: var(--occ-muted); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.occ-popover input {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--occ-line-strong);
+  border-radius: var(--occ-radius-control);
+  color: var(--occ-text);
+  background: var(--bg-inset);
+  font: inherit;
+  font-size: 14px;
+}
+.occ-popover-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+
+.occ-button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--occ-line-strong);
+  border-radius: var(--occ-radius-control);
+  color: var(--occ-text);
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+.occ-button-primary { border-color: transparent; color: var(--occ-mint-ink); background: var(--occ-mint); }
+
+/* --------------------------------------------------------------- responsive */
+
+@media (max-width: 1100px) {
+  .occ-bar { padding: 0 14px; }
+  .occ-brand { font-size: 18px; margin-right: 6px; }
+}
+
+@media (max-width: 900px) {
+  .occ-bar { gap: 6px; }
+  .occ-bar-items { gap: 6px; }
+  .occ-bar-end .occ-kbd { display: none; }
+  .occ-bar-end .occ-pill .occ-pill-label { display: none; }
+  .occ-bar-end .occ-pill { width: 44px; padding: 0; justify-content: center; }
+}
+
+@media (max-width: 640px) {
+  .occ-brand { font-size: 16px; }
+  .occ-add-folder { display: none; }
+  .occ-more-trigger { width: 44px; padding: 0; justify-content: center; }
+  .occ-more-trigger .occ-pill-label { display: none; }
+}
+
+/* ---------------------------------------------------------------- edit mode */
+
+.occ-header { position: sticky; z-index: 40; top: 0; background: var(--occ-bg); }
+
+.occ-bar.is-editing { padding-bottom: 0; }
+.occ-bar.is-grid-locked { background-image: repeating-linear-gradient(to right, rgba(236, 239, 233, .05) 0 1px, transparent 1px var(--occ-grid)); }
+.occ-bar.is-editing .occ-bar-items { overflow-x: auto; overflow-y: visible; padding: 8px 0; scrollbar-width: thin; }
+
+.occ-item { position: relative; flex: none; display: flex; min-width: 0; }
+.occ-item > .occ-pill { width: 100%; }
+.occ-item.is-editable { outline: 1.5px dashed color-mix(in srgb, var(--occ-mint) 75%, transparent); outline-offset: 3px; border-radius: var(--occ-radius-control); }
+.occ-item.is-editable.is-selected { outline-style: solid; outline-color: var(--occ-mint); }
+.occ-item.is-editable { cursor: grab; }
+
+.occ-item-remove {
+  position: absolute;
+  top: -9px;
+  right: -9px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--occ-mint-ink);
+  background: var(--occ-mint);
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.occ-item-handle {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  right: -14px;
+  width: 12px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--occ-radius-sm, 6px);
+  background: linear-gradient(to right, transparent 4px, var(--occ-mint) 4px 8px, transparent 8px);
+  cursor: ew-resize;
+}
+
+.occ-item-handle { padding: 0; }
+
+.occ-guide { position: absolute; top: 0; bottom: 0; left: 0; width: 1px; background: var(--occ-mint); pointer-events: none; transform: translateX(var(--occ-guide-x, 0)); will-change: transform; }
+.occ-guide-label {
+  position: absolute;
+  top: 6px;
+  left: 4px;
+  padding: 1px 6px;
+  border-radius: var(--occ-radius-sm, 4px);
+  color: var(--occ-mint-ink);
+  background: var(--occ-mint);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.occ-item-popover {
+  position: absolute;
+  z-index: 80;
+  top: calc(100% + 14px);
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 248px;
+  padding: 14px;
+  border: 1px solid var(--occ-line-strong);
+  border-radius: var(--occ-radius-tile, 16px);
+  background: var(--occ-tile);
+  box-shadow: var(--shadow-lg);
+  cursor: default;
+}
+.occ-popover-title { color: var(--occ-muted); font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.occ-preset-row { display: flex; gap: 6px; }
+.occ-preset {
+  flex: 1;
+  min-height: 36px;
+  border: 1px solid var(--occ-line-strong);
+  border-radius: var(--occ-radius-control, 9px);
+  color: var(--occ-text);
+  background: transparent;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.occ-preset.is-active { border-color: var(--occ-mint); color: var(--occ-mint); background: var(--occ-mint-tint); }
+.occ-popover-hint { margin: 0; color: var(--occ-muted); font-size: 11.5px; line-height: 1.5; }
+
+.occ-switch-row { display: flex; align-items: center; gap: 10px; min-height: 44px; color: var(--occ-text); font-size: 13px; cursor: pointer; }
+.occ-switch-row input { position: absolute; opacity: 0; width: 44px; height: 24px; margin: 0; cursor: pointer; }
+.occ-switch-row i {
+  margin-left: auto;
+  width: 40px;
+  height: 24px;
+  border-radius: var(--occ-radius-pill, 999px);
+  background: var(--occ-line-strong);
+  position: relative;
+  transition: background-color 150ms var(--occ-ease-out);
+}
+.occ-switch-row i::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #dfe5df;
+  transition: transform 180ms var(--occ-ease-out), background-color 150ms var(--occ-ease-out);
+}
+.occ-switch-row input:checked + i { background: var(--occ-mint); }
+.occ-switch-row input:checked + i::after { transform: translateX(16px); background: var(--occ-mint-ink); }
+.occ-switch-row input:focus-visible + i { outline: 2px solid var(--occ-mint); outline-offset: 2px; }
+
+.occ-edit-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 20px 14px;
+  border-bottom: 1px solid var(--occ-line);
+  background: var(--occ-tile);
+}
+.occ-edit-strip-line { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+.occ-edit-title { color: var(--occ-text); font-size: 14px; font-weight: 600; }
+.occ-edit-label { color: var(--occ-muted); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.occ-switch-inline { min-height: 36px; }
+.occ-size-row { display: flex; align-items: center; gap: 6px; }
+.occ-size {
+  min-width: 36px;
+  min-height: 36px;
+  border: 1px solid var(--occ-line-strong);
+  border-radius: var(--occ-radius-control, 9px);
+  color: var(--occ-text);
+  background: transparent;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.occ-size.is-active { border-color: var(--occ-mint); color: var(--occ-mint-ink); background: var(--occ-mint); }
+.occ-edit-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.occ-edit-actions .occ-button { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; }
+.occ-file-input { position: absolute; width: 1px !important; height: 1px !important; margin: -1px; padding: 0; border: 0; opacity: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; pointer-events: none; }
+
+.occ-live { color: var(--occ-muted); font-size: 11px; min-height: 1px; }
+.occ-import-error { margin: 0; color: var(--occ-error); font-size: 12px; }
+
+.occ-tray { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.occ-tray-label { color: var(--occ-muted); font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.occ-tray-empty { color: var(--occ-muted); font-size: 12px; }
+.occ-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px dashed var(--occ-line-strong);
+  border-radius: var(--occ-radius-pill, 999px);
+  color: var(--occ-text);
+  background: transparent;
+  font: inherit;
+  font-size: 12.5px;
+}
+
+.occ-pill.occ-pill-search { border-color: var(--occ-line); }
+
+@media (max-width: 760px) {
+  .occ-edit-strip { padding: 10px 14px 12px; }
+  .occ-edit-strip-line { gap: 10px; }
+  .occ-edit-actions { width: 100%; }
+  .occ-edit-actions .occ-button { flex: 1; justify-content: center; }
+}
+
+
+/* The shell is a column: the bar sits above the main column, never beside it. */
+.occ.app-shell { flex-direction: column; }
+.occ .main { width: 100%; flex: 1 1 auto; min-width: 0; }
+
+/* --------------------------------------------------------------- palette */
+
+.occ-palette-backdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 10vh 16px 24px;
+  background: rgba(6, 10, 8, .66);
+  backdrop-filter: blur(4px);
+}
+.occ-palette {
+  display: flex;
+  flex-direction: column;
+  width: min(640px, 100%);
+  max-height: 70vh;
+  overflow: hidden;
+  border: 1px solid var(--occ-line-strong);
+  border-radius: var(--occ-radius-tile, 20px);
+  background: var(--occ-tile);
+  box-shadow: var(--shadow-lg);
+}
+.occ-palette-field { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-bottom: 1px solid var(--occ-line); }
+.occ-palette-field svg { color: var(--occ-muted); flex: none; }
+.occ-palette-field input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 32px;
+  border: 0;
+  outline: none;
+  color: var(--occ-text);
+  background: transparent;
+  font: inherit;
+  font-size: 16px;
+}
+.occ-palette-results { overflow-y: auto; padding: 6px 8px 14px; }
+.occ-palette-group { padding: 4px 0; }
+.occ-palette-group + .occ-palette-group {
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--occ-line);
+}
+.occ-palette-group-header {
+  padding: 6px 12px 5px;
+  color: #8E929B;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+  user-select: none;
+}
+.occ-palette-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 7px 12px;
+  border-radius: var(--occ-radius-control, 10px);
+  color: var(--occ-text);
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.occ-palette-row svg { color: var(--occ-muted); flex: none; }
+.occ-palette-row.is-active { background: var(--occ-mint-tint); }
+.occ-palette-row.is-active svg { color: var(--occ-mint); }
+.occ-palette-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.occ-palette-label {
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.occ-palette-subtitle {
+  font-size: 11.5px;
+  line-height: 1.25;
+  color: var(--occ-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.occ-palette-path {
+  flex: none;
+  font-family: var(--font-mono, 'IBM Plex Mono', monospace);
+  font-size: 11.5px;
+  color: var(--occ-muted);
+  font-variant-numeric: tabular-nums;
+}
+.occ-palette-row.is-active .occ-palette-path {
+  color: var(--occ-mint);
+}
+[data-ui-tone="light"] .occ-palette-group-header,
+[data-ui-tone="light"] .occ-palette-subtitle,
+[data-ui-tone="light"] .occ-palette-path {
+  color: var(--occ-muted);
+}
+[data-ui-tone="light"] .occ-palette-row.is-active .occ-palette-path {
+  color: var(--occ-mint);
+}
+.occ-palette-empty { margin: 0; padding: 18px; color: var(--occ-muted); font-size: 13px; }
+.occ-palette-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 10px 18px;
+  border-top: 1px solid var(--occ-line);
+  color: var(--occ-muted);
+  font-size: 11px;
+}
+.occ-palette-foot kbd { margin-right: 4px; }
+
+/* Edit-mode badges and handles sit outside the item box; give them room. */
+.occ-bar.is-editing .occ-bar-items { gap: 14px; }
+
+/* The base sheet rings focus in the old accent; the canvas uses mint. */
+.occ.app-shell :focus-visible { outline: 2px solid var(--occ-mint); outline-offset: 2px; }
+.occ.app-shell .occ-palette-field:focus-within { border-bottom-color: var(--occ-mint); box-shadow: inset 0 -1px 0 var(--occ-mint); }
+.occ.app-shell .occ-palette input:focus-visible { outline: none; }
+
+/* ------------------------------------------------------------------- motion
+   Entrances lean on `@starting-style`, so the base rule is the settled state:
+   a browser without support renders the surface fully instead of invisibly.
+   Menus are dismissed more often than opened, so closing stays instant. */
+
+@keyframes occ-route-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.occ .workspace-screen {
+  animation: occ-route-enter 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.occ button:is(.occ-pill, .occ-icon-button, .occ-rating, .occ-add-folder, .occ-button, .occ-chip, .occ-menu-link, .occ-menu-pin) {
+  transition: background-color 140ms var(--occ-ease-out), color 140ms var(--occ-ease-out), border-color 140ms var(--occ-ease-out),
+    transform 220ms var(--occ-ease-spring), scale 220ms var(--occ-ease-spring);
+}
+.occ button:is(.occ-pill, .occ-icon-button, .occ-rating, .occ-add-folder, .occ-button, .occ-chip, .occ-menu-link, .occ-menu-pin):active {
+  transform: scale(0.95);
+  transition-duration: 90ms;
+}
+
+.occ-menu,
+.occ-popover,
+.occ-item-popover,
+.occ-import-error,
+.occ-chip,
+.occ-edit-strip {
+  transform-origin: top left;
+  transition: opacity 140ms var(--occ-ease-out), transform 140ms var(--occ-ease-out);
+}
+.occ-more .occ-menu,
+.occ-popover { transform-origin: top right; }
+.occ-edit-strip { transform-origin: top center; }
+@starting-style {
+  .occ-menu,
+  .occ-popover,
+  .occ-item-popover,
+  .occ-import-error,
+  .occ-chip {
+    opacity: 0;
+    transform: translateY(-4px) scale(.96);
+  }
+  .occ-edit-strip { opacity: 0; transform: translateY(-6px); }
+}
+
+/* A dragged item lifts cleanly with a 1px hairline border — zero drop shadow. */
+.occ-item.is-dragging {
+  z-index: 60;
+  border-radius: var(--occ-radius-control);
+  box-shadow: none;
+  outline: 1px solid var(--occ-mint);
+  scale: 1.02;
+  cursor: grabbing;
+  transition: scale 120ms var(--occ-ease-out);
+}
+
+/* Hover styling is pointer-only: a tap must not leave a pill stuck in its hover
+   state on touch. Focus rings stay ungated. */
+@media (hover: hover) and (pointer: fine) {
+  .occ .primary:not(:disabled):hover { background: var(--occ-mint); filter: brightness(1.06); }
+  .occ-brand:hover { color: var(--occ-mint); }
+  .occ-pill:hover { background: var(--occ-tile-2); color: var(--occ-text); }
+  .occ-menu-link:hover, .occ-menu-row > .occ-menu-link:hover, .occ-menu-footer:hover { background: var(--occ-tile-2); }
+  .occ-menu-pin:hover { color: var(--occ-mint); background: var(--occ-tile-2); }
+  .occ-item-handle:hover { background: color-mix(in srgb, var(--occ-mint) 28%, transparent); }
+  .occ-item-remove:hover { background: var(--occ-text); color: var(--occ-bg); }
+  .occ-icon-button:hover { color: var(--occ-text); background: var(--occ-tile-2); }
+  .occ-rating:hover { background: var(--occ-tile-2); }
+  .occ-add-folder:hover { border-color: var(--occ-mint); color: var(--occ-mint); }
+  .occ-button:hover { background: var(--occ-tile-2); }
+  .occ-button-primary:hover { background: var(--occ-mint); filter: brightness(1.06); }
+  .occ-chip:hover { border-color: var(--occ-mint); color: var(--occ-mint); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rating-spinner { animation: none; border-top-color: var(--occ-mint); }
+  .occ-menu,
+  .occ-popover,
+  .occ-item-popover,
+  .occ-import-error,
+  .occ-chip,
+  .occ-edit-strip,
+  .occ-pill-label,
+  .occ-pill,
+  .occ-icon-button,
+  .occ-rating,
+  .occ-add-folder,
+  .occ-button,
+  .occ-menu-link,
+  .occ-menu-pin {
+    transform: none !important;
+    scale: none !important;
+    transition-property: opacity, background-color, color, border-color;
+    transition-duration: 100ms;
+    transition-timing-function: linear;
+  }
+  .occ-item.is-dragging { scale: none !important; transition: none; }
+  .occ-pill, .occ-pill * { animation: none !important; }
+  .occ-switch-row i::after { transition: background 100ms linear; }
+  .occ-switch-row input:checked + i::after { transform: none; }
+  .occ .workspace-screen { animation: none !important; }
+  .occ .primary:active,
+  .occ .secondary:active,
+  .occ .ghost:active,
+  .occ .occ-mobile-tab:active,
+  .occ .occ-sidebar-link:active,
+  .occ .occ-rail-btn:active,
+  .occ .occ-dock-item:active,
+  .occ .dash-mobile-util-btn:active { transform: none !important; }
+}
+
+/* The end controls are laid out here, not in edit mode, so the breakpoint has to
+   override two earlier rules: `.occ-item > .occ-pill { width: 100% }` and the
+   stored width a layout can carry inline on the item (Search is 168px). Both
+   are beaten with !important so every end control is a 44px target at the
+   collapse width instead of a sliver or a wide empty box. */
+@media (max-width: 900px) {
+  .occ-bar-end > .occ-item { width: 44px !important; }
+  .occ-bar-end > .occ-item > .occ-pill { width: 44px !important; padding: 0; justify-content: center; }
+}
+
+/* Icon-only is a square target. `.occ-item > .occ-pill { width: 100% }`
+   out-ranks `.occ-pill.is-icon-only`, so the pill used to collapse to the icon's
+   own width inside a 44px-tall box and read as a skinny rectangle. The radius
+   stays the control radius, which is the squircle the rest of the bar uses. */
+.occ-bar .occ-item > .occ-pill.is-icon-only,
+.occ-bar-end > .occ-item > .occ-pill.is-icon-only {
+  flex: none;
+  width: 44px;
+  min-width: 44px;
+  padding: 0;
+  justify-content: center;
+  border-radius: var(--occ-radius-control);
+}
+
+/* ----------------------------------------------- squircle corners, parked
+   Rounded squares ship: `border-radius` alone, identical in every engine, and
+   the shape the reference design uses. This reviewed alternative stays out of
+   the cascade on purpose — uncomment to try it. Chromium draws the
+   superellipse, every other engine falls back to the same circular arc, so
+   nothing about the layout depends on support. At the current radii the
+   difference is barely perceptible; it only reads at ~16px pills and ~28px
+   tiles. Capsules (999px) and circles (50%) are deliberately absent: they have
+   no corners to shape.
+
+.occ :where(
+  .occ-pill, .occ-add-folder, .occ-kbd, .occ-button,
+  .occ-menu, .occ-menu-link, .occ-menu-pin, .occ-menu-footer,
+  .occ-popover, .occ-item-popover, .occ-preset, .occ-size,
+  .occ-palette, .occ-palette-row, .occ-guide-label, .occ-item-handle,
+  .dash-card, .dash-start, .dash-ghost,
+  .settings-panel, .settings-folder, .settings-subnav-item, .settings-add,
+  .settings-picker-row, .settings-icon-button, .settings-field input
+) { corner-shape: squircle; }
+*/
+
+/* The off-screen measurement row is layout-only. Keeping it absolutely
+   positioned lets its full width count toward the document's scrollable
+   overflow at narrow widths, creating a horizontal scrollbar even though the
+   row is invisible. Fixed positioning keeps it measurable without widening
+   the page. */
+.occ-measure {
+  position: fixed;
+  top: 0;
+  left: 0;
+}

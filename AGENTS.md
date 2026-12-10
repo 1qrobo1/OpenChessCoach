@@ -1,3 +1,10 @@
+> ## This is the canonical checkout.
+>
+> `C:\occ-web` (branch `feat/analysis-screen`) is the only active OpenChessCoach build.
+> The other `C:\occ-*` folders are archived pre-redesign snapshots and their `AGENTS.md` says so.
+> Do not copy UI, layout or component structure from them, and do not fix the running app in a sibling checkout.
+* * *
+
 # OpenChessCoach — Agent Instructions
 
 ## Protected paths

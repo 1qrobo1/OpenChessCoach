@@ -1,0 +1,30 @@
+# Continuous integration: clean install, workspace tests, production build.
+# No secrets and no external API calls. Engine-dependent API tests skip
+# gracefully when Stockfish is not installed (the optional probes workflow
+# installs Stockfish and runs the full verification pipeline).
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Clean install (npm ci)
+        run: npm ci
+      - name: Workspace tests
+        run: npm test --workspaces --if-present
+      - name: Production build
+        run: npm run build

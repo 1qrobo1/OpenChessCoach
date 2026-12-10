@@ -1,0 +1,16 @@
+{
+  "name": "@openchesscoach/contracts",
+  "private": true,
+  "version": "0.1.0",
+  "license": "AGPL-3.0-only",
+  "description": "Shared data contract and API interface definitions for OpenChessCoach workstreams.",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@openchesscoach/core": "0.1.0",
+    "chess.js": "^1.4.0"
+  }
+}

@@ -131,12 +131,19 @@ function createRatingEstimator({ modelPath = process.env.RATING_MODEL_PATH || DE
     if (!prepared.available) return prepared;
     const calibration = getGameLevelCalibration(prepared.platform);
     if (!calibration) return { available: false, reason: 'No calibration is available for this platform.' };
+    let positionsTensor;
+    let clocksTensor;
+    let lengthsTensor;
+    let output;
     try {
       const session = await getSession();
-      const output = await session.run({
-        positions: new runtime.Tensor('float32', prepared.positions, [1, MAX_PLIES, PIECE_PLANES, 8, 8]),
-        clocks: new runtime.Tensor('float32', prepared.clocks, [1, MAX_PLIES]),
-        lengths: new runtime.Tensor('int64', BigInt64Array.of(BigInt(prepared.length)), [1])
+      positionsTensor = new runtime.Tensor('float32', prepared.positions, [1, MAX_PLIES, PIECE_PLANES, 8, 8]);
+      clocksTensor = new runtime.Tensor('float32', prepared.clocks, [1, MAX_PLIES]);
+      lengthsTensor = new runtime.Tensor('int64', BigInt64Array.of(BigInt(prepared.length)), [1]);
+      output = await session.run({
+        positions: positionsTensor,
+        clocks: clocksTensor,
+        lengths: lengthsTensor
       });
       const outputs = output.ratings?.data;
       if (!outputs || outputs.length < 2) return { available: false, reason: 'The rating model returned no estimate.' };
@@ -155,6 +162,15 @@ function createRatingEstimator({ modelPath = process.env.RATING_MODEL_PATH || DE
     } catch (error) {
       const detail = String(error?.message || error).split(/\r?\n/)[0];
       return { available: false, reason: `The rating model could not be run: ${detail}` };
+    } finally {
+      try { positionsTensor?.dispose?.(); } catch (_err) { /* ignore */ }
+      try { clocksTensor?.dispose?.(); } catch (_err) { /* ignore */ }
+      try { lengthsTensor?.dispose?.(); } catch (_err) { /* ignore */ }
+      if (output && typeof output === 'object') {
+        for (const tensor of Object.values(output)) {
+          try { tensor?.dispose?.(); } catch (_err) { /* ignore */ }
+        }
+      }
     }
   }
 

@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "hosts": [
+    {
+      "host": "example.test",
+      "purpose": "Reserved documentation/test domain used only by mocked account and rating fixtures; no request is made.",
+      "docs": false
+    },
+    {
+      "host": "public.example",
+      "purpose": "Reserved documentation/test domain used only by CORS rejection fixtures; no request is made.",
+      "docs": false
+    },
+    {
+      "host": "127.0.0.1",
+      "purpose": "Loopback: the local API, the Vite dev server, and the default local Ollama coach endpoint."
+    },
+    {
+      "host": "api.chess.com",
+      "purpose": "Username-based import of a player's public chess.com archive (explicit user action)."
+    },
+    {
+      "host": "www.chess.com",
+      "purpose": "Recognising pasted chess.com game links; also used by test fixtures."
+    },
+    {
+      "host": "lichess.org",
+      "purpose": "Public Lichess archive import, the public puzzle batch, and study/explorer URLs."
+    },
+    {
+      "host": "explorer.lichess.org",
+      "purpose": "Opening explorer requests sent directly from the browser with the user's own token."
+    },
+    {
+      "host": "api.openai.com",
+      "purpose": "Optional user-configured OpenAI-compatible cloud coach endpoint."
+    },
+    {
+      "host": "www.youtube.com",
+      "purpose": "Video lesson links opened in a new tab; video ids parsed for opening cards."
+    },
+    {
+      "host": "www.youtube-nocookie.com",
+      "purpose": "Privacy-preserving YouTube embed domain accepted by the video id parser."
+    },
+    {
+      "host": "youtu.be",
+      "purpose": "Short video lesson links; the video id is parsed for opening cards, nothing is fetched or embedded."
+    },
+    {
+      "host": "vimeo.com",
+      "purpose": "Non-YouTube URL used only by a link-parser test; never contacted.",
+      "docs": false
+    },
+    {
+      "host": "www.chessable.com",
+      "purpose": "External resources link opened in a new tab; nothing is fetched or embedded."
+    },
+    {
+      "host": "support.chessable.com",
+      "purpose": "External resources link opened in a new tab; nothing is fetched or embedded."
+    },
+    {
+      "host": "integrate.api.nvidia.com",
+      "purpose": "Developer-only vision-review script; the application itself never calls it."
+    },
+    {
+      "host": "evil.example",
+      "purpose": "CORS test fixture origin; never contacted.",
+      "docs": false
+    },
+    {
+      "host": "evil.invalid",
+      "purpose": "Puzzle request-cap test fixture host; never contacted.",
+      "docs": false
+    },
+    {
+      "host": "example.org",
+      "purpose": "Rating-estimator test fixture host; never contacted.",
+      "docs": false
+    }
+  ]
+}

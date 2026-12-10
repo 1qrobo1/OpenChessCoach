@@ -1,0 +1,2938 @@
+/* Intentional mobile-first shell, thumb-zone bottom navigation, slide-up sheets,
+ * and redesigned mobile page architectures for smartphone viewports (<= 768px).
+ * Desktop layouts (> 768px) stay untouched. */
+
+.occ-mobile-tabbar,
+.occ-mobile-sheet-backdrop,
+.puzzle-mobile-hud,
+.puzzle-mobile-reveal-btn,
+.puzzle-turn-emblem,
+.puzzle-turn-title,
+.puzzle-turn-sub,
+.sparring-mobile-bar,
+.listudy-mobile-bar,
+.gr-phone-bar {
+  display: none;
+}
+
+html[data-viewport-mode="mobile"] {
+  &,
+  body,
+  .app-shell.occ {
+    overflow-x: clip;
+  }
+
+  /* Keep inputs >= 16px on mobile so iOS Safari never auto-zooms. */
+  .occ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  .occ select,
+  .occ textarea {
+    font-size: 16px;
+  }
+
+  /* Prevent accidental vertical page scroll while dragging pieces on touchscreens. */
+  .occ .cm-board-stage,
+  .occ .cm-chessboard {
+    touch-action: none;
+  }
+
+  /* Zero global top header on mobile: content starts at the top safe area and
+     glides fluidly underneath the translucent glass bottom tab bar. */
+  .occ,
+  .occ.app-shell {
+    --occ-bar-height: 0px !important;
+    --occ-mobile-board-size: min(calc(100vw - 16px), 440px);
+  }
+
+  /* Unified mobile chessboard framing: identical corner radius & crisp edge clipping everywhere */
+  .occ .cm-board-stage,
+  .occ .cm-chessboard {
+    border-radius: var(--occ-radius-sm, 6px) !important;
+    overflow: hidden;
+  }
+
+  .occ .main {
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  }
+  .occ .page {
+    padding-bottom: 32px !important;
+  }
+
+  /* =========================================================================
+   * 1. SHELL: iOS NATIVE BOTTOM TAB BAR ONLY (Apple Glassmorphism + Spring)
+   *    Zero global top bar in the mobile React tree.
+   * ========================================================================= */
+  .occ-mobile-tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 55;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: stretch;
+    min-height: 58px;
+    padding: 5px 6px calc(6px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(9, 10, 11, 0.72);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+  }
+
+  .occ-mobile-tab {
+    position: relative;
+    min-height: 48px;
+    padding: 6px 2px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border: 0;
+    border-radius: var(--occ-radius-control, 10px);
+    background: transparent;
+    color: var(--occ-muted);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+    white-space: nowrap;
+    transform: translateZ(0) scale(1);
+    transition:
+      color 140ms var(--occ-ease-out),
+      background-color 140ms var(--occ-ease-out),
+      transform 220ms var(--occ-ease-spring);
+  }
+
+  .occ-mobile-tab.is-active {
+    color: var(--occ-mint);
+    background: rgba(76, 200, 142, 0.11);
+    border: 1.5px solid var(--occ-mint);
+    box-shadow: 0 0 0 1px rgba(76, 200, 142, 0.14) inset;
+  }
+
+  .occ-mobile-tab:active {
+    transform: translateZ(0) scale(0.95);
+    transition-duration: 90ms;
+  }
+
+  /* Compact, borderless iOS-native utility row inside the Today scroll canvas */
+  .occ .dash {
+    padding: 10px 14px 20px !important;
+  }
+  .occ .dash-mobile-utils {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 2px 2px 8px;
+  }
+  .occ .dash-mobile-utils-left {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .occ .dash-mobile-utils-date {
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--occ-muted);
+    white-space: nowrap;
+  }
+  .occ .dash-mobile-streak-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: var(--occ-radius-pill, 999px);
+    border: 1px solid rgba(246, 173, 85, 0.35);
+    background: rgba(246, 173, 85, 0.12);
+    color: #f6ad55;
+    font-size: 11.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .occ .dash-mobile-utils-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .occ .dash-mobile-util-btn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-grid;
+    place-items: center;
+    border: 0;
+    border-radius: var(--occ-radius-control, 10px);
+    background: transparent;
+    color: var(--occ-muted);
+    cursor: pointer;
+    transform: translateZ(0) scale(1);
+    transition:
+      color 140ms var(--occ-ease-out),
+      background-color 140ms var(--occ-ease-out),
+      transform 220ms var(--occ-ease-spring);
+  }
+  .occ .dash-mobile-util-btn:active {
+    color: var(--occ-text);
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateZ(0) scale(0.95);
+    transition-duration: 90ms;
+  }
+
+  /* Horizontal Quick-Launch Trainer Rail (Chess.com / Chessigma mobile home) */
+  .occ .dash-mobile-quick-rail {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    padding: 2px 0 12px;
+    margin: 0 -2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .occ .dash-mobile-quick-rail::-webkit-scrollbar {
+    display: none;
+  }
+  .occ .dash-mobile-quick-card {
+    flex: 0 0 132px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 10px 11px;
+    min-height: 82px;
+    border: 1px solid var(--occ-line);
+    border-radius: var(--occ-radius-tile, 12px);
+    background: var(--occ-tile);
+    color: var(--occ-text);
+    text-align: left;
+    cursor: pointer;
+    transform: translateZ(0) scale(1);
+    transition: transform 200ms var(--occ-ease-spring), border-color 150ms var(--occ-ease-out);
+  }
+  .occ .dash-mobile-quick-card:active {
+    transform: translateZ(0) scale(0.96);
+    border-color: var(--occ-mint);
+  }
+  .occ .dash-mobile-quick-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: var(--occ-radius-control, 8px);
+    display: inline-grid;
+    place-items: center;
+    margin-bottom: 2px;
+  }
+  .occ .dash-mobile-quick-card.is-mint .dash-mobile-quick-icon {
+    background: rgba(76, 200, 142, 0.14);
+    color: var(--occ-mint);
+  }
+  .occ .dash-mobile-quick-card.is-amber .dash-mobile-quick-icon {
+    background: rgba(246, 173, 85, 0.15);
+    color: #f6ad55;
+  }
+  .occ .dash-mobile-quick-card.is-cyan .dash-mobile-quick-icon {
+    background: rgba(56, 189, 248, 0.15);
+    color: #38bdf8;
+  }
+  .occ .dash-mobile-quick-card.is-violet .dash-mobile-quick-icon {
+    background: rgba(167, 139, 250, 0.15);
+    color: #a78bfa;
+  }
+  .occ .dash-mobile-quick-card.is-coral .dash-mobile-quick-icon {
+    background: rgba(248, 113, 113, 0.15);
+    color: #f87171;
+  }
+  .occ .dash-mobile-quick-card strong {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--occ-text);
+  }
+  .occ .dash-mobile-quick-card > span:last-child {
+    font-size: 11px;
+    color: var(--occ-muted);
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  /* Compact Recent Games rows inside Mobile Dashboard */
+  .occ .dash-mobile-games-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 8px 0 12px;
+  }
+  .occ .dash-mobile-game-row {
+    width: 100%;
+    min-height: 48px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border: 1px solid var(--occ-line);
+    border-radius: var(--occ-radius-control, 10px);
+    background: var(--occ-bg);
+    color: var(--occ-text);
+    text-align: left;
+    cursor: pointer;
+    transition: transform 160ms var(--occ-ease-spring), border-color 140ms var(--occ-ease-out);
+  }
+  .occ .dash-mobile-game-row:active {
+    transform: scale(0.98);
+    border-color: var(--occ-mint);
+  }
+  .occ .dash-mobile-game-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .occ .dash-mobile-game-info strong {
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .occ .dash-mobile-game-info span {
+    font-size: 11.5px;
+    color: var(--occ-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .occ .dash-mobile-acc-chip {
+    flex: none;
+    padding: 4px 8px;
+    border-radius: var(--occ-radius-control, 7px);
+    border: 1px solid var(--occ-line-strong);
+    background: var(--occ-tile);
+    color: var(--occ-text);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .occ .dash-mobile-acc-chip.is-good {
+    border-color: rgba(76, 200, 142, 0.42);
+    background: rgba(76, 200, 142, 0.12);
+    color: var(--occ-mint);
+  }
+
+  /* Slide-Up Bottom Sheet ("More" workspace drawer & Analysis settings sheet) */
+  .occ-mobile-sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: rgba(0, 0, 0, 0.56);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 1;
+    transition: opacity 180ms var(--occ-ease-out);
+  }
+
+  .occ-mobile-sheet {
+    max-height: 82dvh;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--occ-line-strong);
+    border-radius: var(--occ-radius-sheet, 22px) var(--occ-radius-sheet, 22px) 0 0;
+    background: var(--occ-tile);
+    color: var(--occ-text);
+    padding: 8px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.36);
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+    transition: transform 260ms var(--occ-ease-drawer, cubic-bezier(0.32, 0.72, 0, 1)), opacity 180ms var(--occ-ease-out);
+    overscroll-behavior: contain;
+  }
+
+  @starting-style {
+    .occ-mobile-sheet-backdrop {
+      opacity: 0;
+    }
+    .occ-mobile-sheet {
+      transform: translate3d(0, 32px, 0);
+      opacity: 0.92;
+    }
+  }
+
+  .occ-mobile-sheet-handle {
+    width: 38px;
+    height: 4px;
+    border-radius: var(--occ-radius-pill, 999px);
+    background: var(--occ-line-strong);
+    margin: 4px auto 12px;
+    flex: none;
+    touch-action: none;
+    cursor: grab;
+  }
+
+  .occ-mobile-sheet.is-dragging .occ-mobile-sheet-handle {
+    background: var(--occ-mint);
+    cursor: grabbing;
+  }
+
+  .occ-mobile-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--occ-line);
+    flex: none;
+    touch-action: none;
+  }
+
+  .occ-mobile-sheet-head h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--occ-text);
+  }
+
+  .occ-mobile-sheet-meta {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--occ-muted);
+  }
+
+  .occ-mobile-sheet-close {
+    width: 40px;
+    height: 40px;
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid var(--occ-line);
+    border-radius: var(--occ-radius-control, 10px);
+    background: var(--occ-bg);
+    color: var(--occ-text);
+    flex: none;
+    transition: background-color 140ms var(--occ-ease-out), border-color 140ms var(--occ-ease-out), transform 140ms var(--occ-ease-out);
+  }
+
+  .occ-mobile-sheet-quick {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    padding: 12px 0;
+    flex: none;
+  }
+
+  .occ-mobile-quick-btn {
+    min-height: 44px;
+    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid var(--occ-line-strong);
+    border-radius: var(--occ-radius-tile, 12px);
+    background: var(--occ-bg);
+    color: var(--occ-text);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 140ms var(--occ-ease-out), border-color 140ms var(--occ-ease-out), transform 140ms var(--occ-ease-out);
+  }
+
+  .occ-mobile-icon-btn:active,
+  .occ-mobile-sheet-close:active,
+  .occ-mobile-quick-btn:active,
+  .occ-mobile-sheet-item:active {
+    transform: scale(0.97);
+  }
+
+  .occ-mobile-sheet-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 4px;
+  }
+
+  .occ-mobile-sheet-group h3 {
+    margin: 0 0 8px;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--occ-muted);
+    letter-spacing: 0.04em;
+  }
+
+  .occ-mobile-sheet-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .occ-mobile-sheet-item {
+    min-height: 48px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--occ-line);
+    border-radius: var(--occ-radius-tile, 12px);
+    background: var(--occ-bg);
+    color: var(--occ-text);
+    font-size: 13.5px;
+    font-weight: 500;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .occ-mobile-sheet-item svg {
+    flex: none;
+    color: var(--occ-muted);
+  }
+
+  .occ-mobile-sheet-item.is-active {
+    border-color: var(--occ-mint);
+    background: var(--occ-mint-tint);
+    color: var(--occ-mint);
+  }
+
+  .occ-mobile-sheet-item.is-active svg {
+    color: var(--occ-mint);
+  }
+
+  /* Generic page gutter + shared responsive polish */
+  .occ .page {
+    padding: 10px 12px 24px !important;
+    gap: 12px !important;
+  }
+
+  .occ .page .hero {
+    padding: 10px 0 12px !important;
+    border-left: 0 !important;
+    padding-left: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  .occ .page .hero::before {
+    display: none !important;
+  }
+
+  /* Hide desktop mouse/keyboard instructions under touch chessboards; keep compact sound/theme icons */
+  .occ .board-caption {
+    display: none !important;
+  }
+  .occ .board-footer-bar {
+    margin-top: 4px !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+    justify-content: flex-end !important;
+    gap: 6px !important;
+  }
+  .occ .board-footer-bar:not(:has(.board-footer-actions)) {
+    display: none !important;
+  }
+  .occ .board-footer-actions {
+    gap: 6px !important;
+  }
+  .occ .board-footer-actions .board-appearance-trigger {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+  }
+
+  /* Command palette becomes a top-anchored mobile sheet */
+  .occ-palette-backdrop {
+    padding: 12px;
+    align-items: flex-start;
+  }
+  .occ-palette {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 8px;
+    border-radius: var(--occ-radius-tile, 18px);
+  }
+
+  /* =========================================================================
+   * 2. TODAY / DASHBOARD: KPI STRIP FIRST + TIGHT DAILY PLAN + COMPACT CARDS
+   * ========================================================================= */
+  .occ .dash {
+    padding: 16px 16px 32px !important;
+    gap: 16px !important;
+  }
+
+  .occ .dash-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+
+  .occ .dash-card {
+    padding: 16px !important;
+    border-radius: var(--occ-radius-tile, 12px) !important;
+  }
+
+  /* Promote Your Numbers into a crisp 3-col top stat bar above Today's plan */
+  .occ .dash-numbers {
+    order: 1;
+    padding: 12px !important;
+  }
+  .occ .dash-numbers .dash-eyebrow {
+    display: none;
+  }
+  .occ .dash-numbers-row {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+  .occ .dash-numbers-row > div {
+    padding: 12px 8px;
+    border: 1px solid var(--occ-line);
+    border-radius: var(--occ-radius-control, 8px);
+    background: var(--occ-bg);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 68px;
+  }
+  .occ .dash-numbers-row strong {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    min-height: 24px;
+    font-family: var(--font-sans) !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .occ .dash-numbers-row span {
+    margin-top: 0 !important;
+    font-size: 11px !important;
+    line-height: 1.25;
+    color: var(--occ-muted);
+    white-space: normal;
+    text-wrap: balance;
+    max-width: 100%;
+  }
+
+  /* Today's Plan: crisp headline, tight 48px rows, full-width primary CTA */
+  .occ .dash-plan {
+    order: 2;
+  }
+  .occ .dash-plan h1,
+  .occ .dash-plan h2 {
+    font-size: 24px !important;
+    line-height: 1.15 !important;
+    margin: 4px 0 12px !important;
+  }
+  .occ .dash-plan h1 br,
+  .occ .dash-plan h2 br {
+    display: none;
+  }
+  .occ .dash-tasks {
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  .occ .dash-task-button {
+    min-height: 50px !important;
+    padding: 12px 14px !important;
+    gap: 12px !important;
+  }
+  .occ .dash-task-title {
+    font-size: 14px !important;
+  }
+  .occ .dash-plan-foot {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    margin-top: 16px !important;
+  }
+  .occ .dash-count {
+    text-align: center;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  .occ .dash-start {
+    width: 100%;
+    min-height: 48px !important;
+    justify-content: center;
+    font-size: 14px !important;
+    border-radius: var(--occ-radius-control, 8px) !important;
+  }
+
+  /* Puzzle of the day: compact horizontal split when board exists */
+  .occ .dash-puzzle {
+    order: 3;
+  }
+  .occ .dash-puzzle-body {
+    display: grid !important;
+    grid-template-columns: 112px minmax(0, 1fr) !important;
+    gap: 12px !important;
+    align-items: center;
+  }
+  .occ .dash-puzzle-body.is-empty {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .occ .dash-puzzle-body .dash-board {
+    width: 112px !important;
+    max-width: 112px !important;
+    border-radius: var(--occ-radius-control, 8px) !important;
+    overflow: hidden;
+  }
+  .occ .dash-puzzle h2 {
+    font-size: 19px !important;
+    margin: 4px 0 4px !important;
+  }
+  .occ .dash-puzzle .dash-muted {
+    font-size: 12.5px !important;
+    margin: 0 0 12px !important;
+    line-height: 1.45 !important;
+  }
+  .occ .dash-puzzle .dash-ghost,
+  .occ .dash-puzzle .dash-puzzle-cta {
+    width: 100%;
+    min-height: 44px;
+    border-radius: var(--occ-radius-control, 8px) !important;
+    justify-content: center;
+  }
+
+  .occ .dash-weak {
+    order: 4;
+  }
+  .occ .dash-weak-button {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  .occ .dash-pickup {
+    order: 5;
+  }
+  .occ .dash-pickup h2 {
+    font-size: 19px !important;
+    margin: 4px 0 4px !important;
+  }
+  .occ .dash-pickup .dash-ghost {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  /* =========================================================================
+   * 3. GAME REVIEW HOME & REVIEW WORKSPACE: SEGMENTED GAMES/BOARD + FULL BOARD
+   * ========================================================================= */
+  .occ .gr-home {
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 8px 10px 24px !important;
+    gap: 10px !important;
+    min-height: calc(100dvh - 110px) !important;
+  }
+
+  .occ .gr-phone-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .occ .gr-phone-tabs {
+    flex: 0 1 auto;
+    display: inline-grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px;
+    padding: 2px;
+    min-height: 48px;
+    border: 1px solid var(--occ-line-strong);
+    border-radius: var(--occ-radius-control, 8px);
+    background: var(--occ-tile);
+  }
+
+  .occ .gr-phone-tabs button {
+    height: 44px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: var(--occ-radius-sm, 6px);
+    background: transparent;
+    color: var(--occ-muted);
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .occ .gr-phone-tabs button.is-active {
+    background: var(--occ-tile-2);
+    color: var(--occ-text);
+    border: 1px solid var(--occ-line-strong);
+  }
+
+  .occ .gr-phone-tabs button small {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--occ-mint);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .occ .gr-phone-add-btn {
+    flex: none;
+    height: 44px;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid transparent;
+    border-radius: var(--occ-radius-control, 8px);
+    background: var(--occ-mint);
+    color: var(--occ-mint-ink);
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .occ .gr-phone-add-btn.is-secondary {
+    background: var(--occ-tile);
+    color: var(--occ-text);
+    border-color: var(--occ-line-strong);
+    font-weight: 600;
+  }
+
+  .occ .gr-board-toolbar {
+    flex-wrap: wrap;
+    max-width: 100%;
+    gap: 6px;
+  }
+
+  @media (max-width: 380px) {
+    .occ .gr-icon-button,
+    .occ .gr-board-settings .board-appearance-trigger {
+      width: 38px;
+      min-width: 38px;
+      height: 38px;
+      min-height: 38px;
+    }
+    .occ .gr-toolbar-divider {
+      display: none;
+    }
+  }
+
+  /* Inline full-width mobile Games pane (replaces hidden off-canvas drawer) */
+  .occ .gr-home.is-phone-view-games .gr-games-column.is-phone-active {
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    transform: none !important;
+    visibility: visible !important;
+    z-index: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+
+  .occ .gr-home.is-phone-view-games .gr-games-heading {
+    min-height: 0 !important;
+    align-items: center !important;
+    padding-top: 4px;
+  }
+  .occ .gr-home.is-phone-view-games .gr-games-heading h1 {
+    display: block;
+    font-size: 24px !important;
+    line-height: 1.15 !important;
+    letter-spacing: -0.02em;
+    margin: 0 0 2px !important;
+  }
+  .occ .gr-home.is-phone-view-games .gr-games-heading-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .occ .gr-home.is-phone-view-games .gr-games-count {
+    margin: 0 !important;
+    font-size: 12.5px !important;
+  }
+  .occ .gr-home.is-phone-view-games .gr-games-close {
+    display: none !important;
+  }
+  .occ .gr-home.is-phone-view-games .gr-sync {
+    min-height: 38px !important;
+    height: 38px !important;
+    padding: 0 12px !important;
+  }
+  .occ .gr-home.is-phone-view-games .gr-phone-add-btn {
+    min-height: 38px !important;
+    height: 38px !important;
+    padding: 0 13px !important;
+    font-size: 12.5px !important;
+    font-weight: 600 !important;
+  }
+  .occ .gr-home.is-phone-view-games .gr-filter-row {
+    margin-top: 0 !important;
+  }
+  .occ .gr-home.is-phone-view-games .gr-games-list-region {
+    margin-top: 2px !important;
+    min-height: 320px;
+  }
+  .occ .gr-home.is-phone-view-games .gr-game-list {
+    max-height: calc(100dvh - 245px);
+    min-height: 300px;
+  }
+  .occ .gr-home.is-phone-view-games .gr-empty {
+    padding: 24px 16px !important;
+    border: 1px solid var(--occ-line);
+    border-radius: var(--occ-radius-tile, 16px);
+    background: var(--occ-tile);
+    text-align: left;
+  }
+  .occ .gr-home.is-phone-view-games .gr-empty h2 {
+    font-size: 22px !important;
+    margin: 0 0 6px !important;
+  }
+  .occ .gr-home.is-phone-view-games .gr-empty-actions {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+    width: 100%;
+    margin-top: 14px;
+  }
+  .occ .gr-home.is-phone-view-games .gr-empty-actions button {
+    width: 100%;
+    min-height: 46px !important;
+  }
+  .occ .gr-home.is-phone-view-games .gr-dropbar {
+    display: none !important;
+  }
+  .occ .gr-home.is-phone-view-games .gr-board-column,
+  .occ .gr-home.is-phone-view-games .gr-summary-column {
+    display: none !important;
+  }
+
+  /* Mobile Board view inside GameReviewHome */
+  .occ .gr-home.is-phone-view-board .gr-games-column {
+    display: none !important;
+  }
+  .occ .gr-board-frame,
+  .occ .gr-board-stack {
+    width: var(--occ-mobile-board-size, min(calc(100vw - 16px), 440px)) !important;
+    max-width: 100% !important;
+    margin-inline: auto;
+  }
+  .occ .gr-board-frame .cm-board-stage,
+  .occ .review-summary-board .cm-board-stage,
+  .occ .analysis-board .cm-board-stage,
+  .occ .sparring-board .cm-board-stage,
+  .occ .sp-board-host .cm-board-stage,
+  .occ .ab-board-host .cm-board-stage,
+  .occ .opening-study-board .cm-board-stage,
+  .occ .listudy-board-col .cm-board-stage,
+  .occ .training-board .cm-board-stage,
+  .occ .shield-v2-board .cm-board-stage,
+  .occ .blunder-fix-v2-board .cm-board-stage,
+  .occ .occ-drill-board-frame .cm-board-stage,
+  .occ .gm-board-frame .cm-board-stage {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  .occ .gr-board-toolbar {
+    width: 100%;
+    max-width: min(calc(100vw - 20px), 440px);
+    margin: 8px auto 0 !important;
+    justify-content: space-between !important;
+    gap: 4px !important;
+  }
+  .occ .gr-board-toolbar .gr-icon-button {
+    flex: 1 1 0;
+    min-width: 40px !important;
+    min-height: 44px !important;
+  }
+  .occ .gr-summary-card {
+    padding: 14px !important;
+    border-radius: var(--occ-radius-tile, 16px) !important;
+  }
+  .occ .gr-summary-card h2 {
+    font-size: 22px !important;
+  }
+  .occ .gr-review-primary {
+    width: 100%;
+    min-height: 48px !important;
+  }
+
+  /* =========================================================================
+   * 3b. MOBILE REVIEW SCREEN A: POST-GAME REPORT (STATIC ANALYTICS + STICKY CTA)
+   * ========================================================================= */
+  .occ .review-summary-screen {
+    min-height: calc(100dvh - 110px) !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .occ .review-summary {
+    padding: 12px 14px calc(144px + env(safe-area-inset-bottom, 0px)) !important;
+    gap: 12px !important;
+  }
+  .occ .review-summary-hero,
+  .occ .review-summary-main {
+    display: none !important;
+  }
+  .occ .review-summary-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+  .occ .review-summary-side {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border-radius: var(--occ-radius-tile, 12px) !important;
+    border: 1px solid var(--occ-line) !important;
+    background: var(--occ-tile) !important;
+  }
+  .occ .review-summary-tab-body {
+    overflow: visible !important;
+    max-height: none !important;
+  }
+  .occ .review-summary-screen .review-summary-tab-body .summary-count-row {
+    min-height: 0 !important;
+    height: 32px !important;
+    max-height: 32px !important;
+    padding: 0 8px !important;
+    font-variant-numeric: tabular-nums;
+  }
+  .occ .review-summary-counts.is-zero-collapsed .summary-count-row.is-zero-row {
+    display: none !important;
+  }
+  .occ .summary-zero-toggle {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 36px !important;
+    height: 36px !important;
+    margin-top: 8px;
+    padding: 0 12px;
+    border: 1px solid var(--occ-line);
+    border-radius: var(--occ-radius-control, 8px);
+    background: var(--occ-tile-2);
+    color: var(--occ-muted);
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: background-color 140ms var(--occ-ease-out), color 140ms var(--occ-ease-out), transform 120ms var(--occ-ease-out);
+  }
+  .occ .summary-zero-toggle:active {
+    background: var(--occ-tile);
+    color: var(--occ-text);
+    transform: scale(0.98);
+  }
+  /* Sticky "Start Review" CTA pinned directly above bottom tab bar */
+  .occ .review-summary-primary-row {
+    position: fixed !important;
+    left: 0;
+    right: 0;
+    width: 100%;
+    bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+    z-index: 45;
+    display: flex !important;
+    align-items: center;
+    gap: 8px !important;
+    padding: 10px 14px;
+    border-top: 1px solid var(--occ-line);
+    background: color-mix(in srgb, var(--occ-bg) 96%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: none !important;
+  }
+  .occ .review-summary-primary-row .review-start {
+    flex: 1 1 auto !important;
+    min-height: 46px !important;
+    height: 46px !important;
+    border-radius: var(--occ-radius-control, 8px) !important;
+    justify-content: center;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    background: var(--occ-primary-bg, var(--occ-mint));
+    color: var(--occ-primary-color, var(--occ-mint-ink));
+    border: var(--occ-primary-border, 0);
+    box-shadow: var(--occ-primary-shadow, none);
+    transition: opacity 140ms var(--occ-ease-out), transform 120ms var(--occ-ease-out);
+  }
+  .occ .review-summary-primary-row .review-start:active {
+    transform: scale(0.97);
+  }
+  .occ .review-summary-primary-row .review-practice-btn {
+    flex: 0 0 auto !important;
+    min-height: 46px !important;
+    height: 46px !important;
+    padding: 0 14px !important;
+    border-radius: var(--occ-radius-control, 8px) !important;
+    justify-content: center;
+    border: var(--occ-secondary-border, 1px solid var(--occ-line));
+    background: var(--occ-secondary-bg, var(--occ-tile));
+    color: var(--occ-secondary-color, var(--occ-text));
+    box-shadow: var(--occ-secondary-shadow, none);
+  }
+  .occ .review-summary-secondary-row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin-top: 8px;
+  }
+  .occ .review-summary-secondary-row button {
+    min-height: 44px !important;
+    border-radius: var(--occ-radius-control, 8px) !important;
+    justify-content: center;
+  }
+
+  /* =========================================================================
+   * 3c. MOBILE REVIEW SCREEN B: IMMERSIVE INTERACTIVE COACH (STRICT 100dvh)
+   *     - Global topbar and bottom tab bar are physically unmounted in App (main.jsx)
+   *     - Zero display:none nav hiding; root renders .app-shell.occ.is-immersive-coach
+   *     - Zone 1 (Top): Compact utility bar + Non-scrolling Coach HUD
+   *     - Zone 2 (Middle): Edge-to-Edge 100vw Square Board + 6px Left Eval Strip
+   *     - Zone 3 (Bottom): Tactical Deck + Spring Swipeable Bottom Drawer
+   * ========================================================================= */
+  &.occ-immersive-coach,
+  &.occ-immersive-coach body,
+  &.occ-immersive-coach #root,
+  .app-shell.occ.is-immersive-coach {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .occ .review-screen.analysis-screen {
+    flex: 1 1 0 !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    background: var(--occ-bg) !important;
+  }
+
+  .occ .analysis-mobile-header {
+    display: flex !important;
+    flex: 0 0 36px;
+    flex-shrink: 0;
+    height: 36px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 8px;
+    border-bottom: 1px solid var(--occ-line);
+    background: var(--occ-tile);
+  }
+  .occ .analysis-mobile-back {
+    flex: none;
+    height: 28px !important;
+    min-height: 28px !important;
+    min-width: 0 !important;
+    padding: 0 8px 0 4px !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    border: 0;
+    border-radius: var(--occ-radius-sm, 6px);
+    background: transparent;
+    color: var(--occ-text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 140ms var(--occ-ease-out), transform 120ms var(--occ-ease-out);
+  }
+  .occ .analysis-mobile-back:active {
+    background: var(--occ-tile-2);
+    transform: scale(0.95);
+  }
+  .occ .analysis-mobile-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--occ-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .occ .analysis-mobile-header-actions {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .occ .analysis-mobile-util-btn,
+  .occ .analysis-mobile-header .board-appearance-trigger {
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
+    min-height: 28px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    border: var(--occ-control-border, 1px solid var(--occ-line));
+    border-radius: var(--occ-radius-sm, 6px) !important;
+    background: var(--occ-bg) !important;
+    color: var(--occ-text) !important;
+    box-shadow: var(--occ-control-shadow, none);
+  }
+  .occ .analysis-mobile-util-btn.is-active {
+    border-color: var(--occ-mint) !important;
+    color: var(--occ-mint) !important;
+    background: var(--occ-mint-tint) !important;
+  }
+
+  .occ .analysis-screen .analysis-layout {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    overflow: hidden !important;
+  }
+  .occ .analysis-screen .analysis-main,
+  .occ .analysis-screen .analysis-board-column {
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+  }
+
+  /* Hide desktop player strips & desktop toolbar in Mobile Screen B */
+  .occ .analysis-screen .analysis-player,
+  .occ .analysis-screen .analysis-toolbar,
+  .occ .analysis-screen .analysis-best-note,
+  .occ .analysis-screen .analysis-variation {
+    display: none !important;
+  }
+
+  /* Zone 1: Coach HUD (Top flex slice, strictly non-scrolling) */
+  .occ .analysis-mobile-hud {
+    display: flex !important;
+    flex: 1 1 0;
+    min-height: 60px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 14px;
+    overflow: hidden !important;
+    background: var(--occ-bg);
+  }
+  .occ .analysis-mobile-hud-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .occ .analysis-mobile-move {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--occ-text);
+    white-space: nowrap;
+  }
+  .occ .analysis-mobile-verdict {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--occ-muted);
+    white-space: nowrap;
+  }
+  .occ .analysis-mobile-verdict.is-brilliant { color: var(--clr-brilliant); }
+  .occ .analysis-mobile-verdict.is-great { color: var(--clr-excellent); }
+  .occ .analysis-mobile-verdict.is-best,
+  .occ .analysis-mobile-verdict.is-excellent { color: var(--clr-best); }
+  .occ .analysis-mobile-verdict.is-good { color: var(--clr-good); }
+  .occ .analysis-mobile-verdict.is-book { color: var(--clr-book); }
+  .occ .analysis-mobile-verdict.is-inaccuracy { color: var(--clr-inaccuracy); }
+  .occ .analysis-mobile-verdict.is-mistake { color: var(--clr-mistake); }
+  .occ .analysis-mobile-verdict.is-miss { color: var(--clr-miss); }
+  .occ .analysis-mobile-verdict.is-blunder { color: var(--clr-blunder); }
+  .occ .analysis-mobile-eval-shift {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+    color: var(--occ-muted);
+    white-space: nowrap;
+  }
+  .occ .analysis-mobile-explanation {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.34;
+    color: var(--text-soft);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  @media (max-height: 700px) {
+    .occ .analysis-mobile-explanation {
+      font-size: 12px;
+      line-height: 1.28;
+      -webkit-line-clamp: 2;
+    }
+  }
+  .occ .analysis-mobile-hud-empty {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .occ .analysis-mobile-hud-empty strong {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--occ-text);
+  }
+  .occ .analysis-mobile-hud-empty span {
+    font-size: 12.5px;
+    color: var(--occ-muted);
+  }
+
+  /* Zone 2: Edge-to-Edge Square Board (100vw on all phones, mathematically capped on short screens) */
+  .occ .analysis-screen .analysis-board-row {
+    --mobile-coach-board: min(100vw, calc(100dvh - 232px));
+    flex: 0 0 auto !important;
+    flex-shrink: 0 !important;
+    position: relative !important;
+    width: var(--mobile-coach-board) !important;
+    max-width: 100vw !important;
+    height: var(--mobile-coach-board) !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    gap: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+  }
+  .occ .analysis-screen .analysis-board {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    border-radius: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+  .occ .analysis-screen .analysis-board .cm-chessboard {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 0 !important;
+  }
+  .occ .analysis-screen .analysis-board .cm-chessboard .coordinates .coordinate.rank {
+    transform: translateX(6px);
+  }
+  .occ .analysis-screen .analysis-eval {
+    position: absolute !important;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 6px !important;
+    height: 100% !important;
+    z-index: 8;
+    pointer-events: none;
+  }
+  .occ .analysis-screen .analysis-eval-bar.eval-bar {
+    width: 6px !important;
+    height: 100% !important;
+    border-radius: 0 !important;
+    border: 0 !important;
+    background: rgba(9, 10, 11, 0.56) !important;
+    box-shadow: none !important;
+  }
+  .occ .analysis-screen .analysis-eval-bar .eval-bar-white {
+    background: rgba(76, 200, 142, 0.86) !important;
+  }
+  .occ .analysis-screen .analysis-eval-value {
+    display: none !important;
+  }
+
+  /* Zone 3: Tactical Deck (Bottom flex slice, flex-shrink-0, natural intrinsic height, zero overflow) */
+  .occ .analysis-mobile-deck {
+    display: flex !important;
+    flex: 0 0 auto;
+    flex-shrink: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    padding: 6px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--occ-line);
+    background: var(--occ-tile);
+    overflow: hidden !important;
+  }
+  .occ .analysis-mobile-deck-handle {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    padding: 2px 0 4px;
+    border: 0;
+    background: transparent;
+    color: var(--occ-muted);
+    cursor: pointer;
+    touch-action: pan-y;
+  }
+  .occ .analysis-mobile-grabber {
+    display: block;
+    width: 36px;
+    height: 4px;
+    border-radius: var(--occ-radius-pill, 999px);
+    background: var(--occ-line-strong);
+  }
+  .occ .analysis-mobile-deck-handle-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--occ-muted);
+  }
+  .occ .analysis-mobile-transport {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 366px;
+    margin: 0 auto;
+  }
+  .occ .analysis-mobile-transport .analysis-tool {
+    flex: 1 1 0;
+    max-width: 56px;
+    min-width: 0 !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 !important;
+    border-radius: var(--occ-radius-control, 8px) !important;
+    border: var(--occ-control-border, 1px solid var(--occ-line));
+    background: var(--occ-bg);
+    color: var(--occ-text);
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    box-shadow: var(--occ-control-shadow, none);
+    transition: transform 120ms var(--occ-ease-out), background-color 140ms var(--occ-ease-out), border-color 140ms var(--occ-ease-out);
+  }
+  @media (max-height: 680px) {
+    .occ .analysis-mobile-deck {
+      gap: 5px;
+      padding: 4px 12px calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+    .occ .analysis-mobile-deck-handle {
+      gap: 3px;
+      padding: 1px 0 2px;
+    }
+    .occ .analysis-mobile-transport .analysis-tool {
+      height: 36px !important;
+      min-height: 36px !important;
+    }
+  }
+  .occ .analysis-mobile-transport .analysis-tool:active:not(:disabled) {
+    transform: scale(0.94);
+    background: var(--occ-tile-2);
+  }
+  .occ .analysis-mobile-transport .analysis-tool.is-active {
+    background: var(--occ-mint);
+    color: var(--occ-mint-ink);
+    border-color: transparent;
+  }
+  .occ .analysis-mobile-engine {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    max-width: 366px;
+    margin: 0 auto;
+    min-height: 34px;
+  }
+  .occ .analysis-mobile-engine-best {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--occ-muted);
+    min-width: 0;
+    white-space: nowrap;
+  }
+  .occ .analysis-mobile-engine-best strong {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--occ-mint);
+  }
+  .occ .analysis-mobile-engine-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+  }
+  .occ .analysis-mobile-action {
+    height: 34px !important;
+    min-height: 34px !important;
+    min-width: 0 !important;
+    padding: 0 11px !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: var(--occ-control-border, 1px solid var(--occ-line-strong));
+    border-radius: var(--occ-radius-control, 8px);
+    background: var(--occ-bg);
+    color: var(--occ-text);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: var(--occ-control-shadow, none);
+    transition: transform 120ms var(--occ-ease-out), background-color 140ms var(--occ-ease-out);
+  }
+  .occ .analysis-mobile-action:active {
+    transform: scale(0.96);
+  }
+  .occ .analysis-mobile-action.is-active,
+  .occ .analysis-mobile-action.is-primary {
+    border: var(--occ-primary-border, 1px solid transparent);
+    background: var(--occ-primary-bg, var(--occ-mint));
+    color: var(--occ-primary-color, var(--occ-mint-ink));
+    box-shadow: var(--occ-primary-shadow, none);
+    font-weight: 700;
+  }
+
+  /* Spring Swipeable Bottom Drawer (Moves / Key Moments / Maia / Retry) */
+  @keyframes occ-mobile-sheet-in {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  .occ .analysis-mobile-sheet-backdrop {
+    display: block !important;
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(9, 10, 11, 0.64);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+  .occ .analysis-screen .analysis-panel {
+    display: none !important;
+  }
+  .occ .analysis-screen .analysis-panel.is-mobile-sheet-open {
+    display: flex !important;
+    position: fixed !important;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: 14dvh;
+    z-index: 65;
+    margin: 0 !important;
+    max-height: 86dvh !important;
+    border-radius: var(--occ-radius-sheet, 16px) var(--occ-radius-sheet, 16px) 0 0 !important;
+    border: var(--occ-card-border, 1px solid var(--occ-line-strong)) !important;
+    border-bottom: 0 !important;
+    background: var(--occ-tile) !important;
+    box-shadow: var(--occ-card-shadow, none);
+    animation: occ-mobile-sheet-in 280ms cubic-bezier(0.32, 0.72, 0, 1) both;
+    transition: transform 280ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .occ .analysis-screen .analysis-panel.is-mobile-sheet-open.is-dragging {
+    transition: none;
+  }
+  .occ .analysis-mobile-sheet-head {
+    display: flex !important;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 14px 10px;
+    border-bottom: 1px solid var(--occ-line);
+    flex: none;
+    touch-action: none;
+  }
+  .occ .analysis-mobile-sheet-grabber {
+    display: block;
+    width: 36px;
+    height: 4px;
+    margin: 0 auto;
+    border-radius: var(--occ-radius-pill, 999px);
+    background: var(--occ-line-strong);
+  }
+  .occ .analysis-mobile-sheet-head-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .occ .analysis-mobile-sheet-head strong {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--occ-text);
+  }
+  .occ .analysis-mobile-sheet-close {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+    padding: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: var(--occ-control-border, 1px solid var(--occ-line));
+    border-radius: var(--occ-radius-control, 8px);
+    background: var(--occ-bg);
+    color: var(--occ-text);
+    box-shadow: var(--occ-control-shadow, none);
+  }
+  /* Hide redundant Summary tab inside mobile drawer (Report back button is in top utility bar) */
+  .occ .analysis-screen .analysis-panel.is-mobile-sheet-open .analysis-summary-tab {
+    display: none !important;
+  }
+  .occ .analysis-screen .analysis-panel.is-mobile-sheet-open .analysis-panel-topbar {
+    gap: 8px;
+    padding: 8px 12px;
+  }
+  .occ .analysis-screen .analysis-panel.is-mobile-sheet-open .analysis-tabs {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .occ .analysis-screen .analysis-panel.is-mobile-sheet-open .analysis-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* =========================================================================
+   * 4. PUZZLES & TRAINING MODES: TRUE ZERO-SCROLL MOBILE COCKPIT
+   *    Page title is implied from the nav/button tapped; board + verdict/coach
+   *    + primary thumb actions fit 100% above the bottom tab bar with zero scroll.
+   * ========================================================================= */
+  .occ .main:has(.puzzle-page) {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .occ .puzzle-page {
+    padding: 4px 8px 6px !important;
+    gap: 6px !important;
+    min-height: calc(100dvh - 68px - env(safe-area-inset-bottom, 0px));
+    max-height: calc(100dvh - 64px - env(safe-area-inset-bottom, 0px));
+    overflow: hidden;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .occ .puzzle-page > .training-hero,
+  .occ .puzzle-page > .puzzles-external-card {
+    display: none !important;
+  }
+
+  /* Implied page title: hide redundant title text and only show compact
+   * inline stats + New set where needed (Puzzles). Blunder Fix, Blunder Shield,
+   * and Woodpecker already display their own compact header/filter strip. */
+  .occ .puzzle-mobile-hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 2px;
+    min-height: 32px;
+    flex: none;
+  }
+
+  .occ .puzzle-page:has(.blunder-fix-v2) .puzzle-mobile-hud,
+  .occ .puzzle-page:has(.shield-v2) .puzzle-mobile-hud,
+  .occ .puzzle-page:has(.woodpecker-v2) .puzzle-mobile-hud {
+    display: none !important;
+  }
+
+  .occ .puzzle-mobile-hud-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .occ .puzzle-mobile-hud-left strong {
+    display: none !important;
+  }
+
+  .occ .puzzle-mobile-hud-meta {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--occ-mint);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .occ .puzzle-mobile-hud-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+  }
+
+  .occ .puzzle-mobile-source {
+    min-height: 34px !important;
+    padding: 0 9px !important;
+    border: 1px solid var(--occ-line-strong);
+    border-radius: var(--occ-radius-control, 9px);
+    background: var(--occ-tile);
+    color: var(--occ-muted);
+    font-size: 11px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .occ .puzzle-mobile-source.is-online {
+    border-color: var(--occ-mint);
+    background: rgba(76, 200, 142, 0.14);
+    color: var(--occ-mint);
+  }
+
+  .occ .puzzle-mobile-refresh {
+    min-height: 34px !important;
+    padding: 0 10px !important;
+    border: 1px solid var(--occ-line-strong);
+    border-radius: var(--occ-radius-control, 9px);
+    background: var(--occ-tile);
+    color: var(--occ-text);
+    font-size: 11.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    flex: none;
+  }
+
+  /* Flatten outer puzzle panel so the 8x8 board spans cleanly */
+  .occ .puzzle-session {
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    gap: 6px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  /* Hide duplicate head banner on sequence puzzles; keep Coach Turn Banner above board */
+  .occ .puzzle-sequence > .puzzle-session-head {
+    display: none !important;
+  }
+
+  .occ .puzzle-session-head {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    padding: 5px 10px !important;
+    margin: 0 !important;
+    border: 1px solid var(--occ-line) !important;
+    border-radius: var(--occ-radius-control, 8px) !important;
+    background: var(--occ-tile) !important;
+    flex: none;
+  }
+  .occ .puzzle-session-head .eyebrow {
+    display: none !important;
+  }
+  .occ .puzzle-session-head h3 {
+    font-size: 12.5px !important;
+    font-family: var(--font-sans) !important;
+    font-weight: 600 !important;
+    margin: 0 !important;
+    color: var(--occ-text) !important;
+    font-variant-numeric: tabular-nums;
+  }
+  .occ .puzzle-sequence-clock {
+    padding: 3px 8px !important;
+    border-radius: var(--occ-radius-control, 7px) !important;
+    border: 1px solid var(--occ-line-strong) !important;
+    background: var(--occ-bg) !important;
+    color: var(--occ-mint) !important;
+    font-family: var(--font-mono) !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    font-variant-numeric: tabular-nums !important;
+    flex: none;
+  }
+
+  /* Unboxed inline turn status row above the board (zero subcards) */
+  .occ .puzzle-sequence .training-meta,
+  .occ .puzzle-session > .training-meta {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    padding: 2px 4px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    text-align: left !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    flex: none;
+  }
+  .occ .puzzle-sequence .training-meta.is-wrong {
+    border: 0 !important;
+    background: transparent !important;
+  }
+  .occ .puzzle-sequence .training-meta.is-good {
+    border: 0 !important;
+    background: transparent !important;
+  }
+  .occ .puzzle-turn-lead {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .occ .puzzle-turn-emblem {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: var(--occ-radius-control, 7px);
+    font-size: 16px;
+    line-height: 1;
+    flex: none;
+    background: #c8a27a;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  }
+  .occ .puzzle-turn-emblem.is-b {
+    background: #2f333a;
+    color: #f8fafc;
+  }
+  .occ .puzzle-turn-emblem.is-good {
+    background: var(--occ-mint);
+    color: var(--occ-mint-ink);
+    font-size: 14px;
+    font-weight: 800;
+    text-shadow: none;
+  }
+  .occ .puzzle-turn-emblem.is-wrong {
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 800;
+    text-shadow: none;
+  }
+  .occ .puzzle-turn-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 0;
+  }
+  .occ .puzzle-turn-title {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--occ-text);
+  }
+  .occ .puzzle-turn-sub {
+    display: none !important;
+  }
+  .occ .puzzle-turn-desktop-label {
+    display: none !important;
+  }
+
+  .occ .puzzle-content {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    width: 100%;
+    min-width: 0;
+    gap: 10px !important;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  /* Unified full-width square board on mobile across all puzzle & drill modes */
+  .occ .training-board,
+  .occ .puzzle-page:has(.woodpecker-v2) .training-board,
+  .occ .puzzle-page:has(.endgame-cat-bar) .training-board {
+    width: var(--occ-mobile-board-size, min(calc(100vw - 16px), 440px)) !important;
+    max-width: min(var(--occ-mobile-board-size, calc(100vw - 16px)), calc(100dvh - 300px)) !important;
+    margin-inline: auto !important;
+    align-self: center;
+    flex: none;
+  }
+  .occ .training-board .board-wrap,
+  .occ .training-board .cm-chessboard {
+    border-radius: var(--occ-radius-sm, 6px) !important;
+  }
+
+  /* Compact board footer inside puzzle modes so toolbar never steals vertical budget */
+  .occ .puzzle-page .board-footer-bar,
+  .occ .puzzle-page .board-footer {
+    min-height: 26px !important;
+    padding: 4px 2px 0 !important;
+    gap: 6px !important;
+  }
+  .occ .puzzle-page .board-footer-bar button,
+  .occ .puzzle-page .board-footer button,
+  .occ .puzzle-page .board-footer-actions button,
+  .occ .puzzle-page .board-appearance-control .board-appearance-trigger {
+    min-width: 32px !important;
+    min-height: 32px !important;
+    width: 32px !important;
+    height: 32px !important;
+  }
+  .occ .puzzle-page .board-footer-caption,
+  .occ .puzzle-page .board-footer-note {
+    display: none !important;
+  }
+
+  .occ .puzzle-sequence-progress {
+    display: none !important;
+  }
+
+  /* Flat unboxed coach note & action bar directly below the board (zero subcards) */
+  .occ .puzzle-coach {
+    padding: 4px 4px 12px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    gap: 10px !important;
+    flex: none;
+  }
+  .occ .puzzle-coach > .eyebrow {
+    display: none !important;
+  }
+  .occ .puzzle-coach > [data-testid="puzzle-status"],
+  .occ .puzzle-coach > p {
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+    margin: 0 !important;
+    color: var(--occ-muted) !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .occ .puzzle-hint-actions {
+    display: grid !important;
+    grid-template-columns: 1fr auto !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100%;
+    padding-top: 2px;
+  }
+  .occ .puzzle-hint-actions button {
+    min-height: 44px !important;
+    justify-content: center;
+    white-space: nowrap;
+  }
+  .occ .puzzle-hint-actions kbd {
+    display: none !important;
+  }
+  .occ .puzzle-mobile-reveal-btn {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid var(--occ-line-strong) !important;
+    padding: 0 14px !important;
+  }
+  .occ .puzzle-hint-count {
+    display: none !important;
+  }
+
+  .occ .puzzle-wrong {
+    gap: 6px !important;
+    padding: 8px 0 !important;
+    border: 0 !important;
+    border-top: 1px solid rgba(248, 113, 113, 0.35) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+  }
+  .occ .puzzle-wrong p {
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+    margin: 0 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .occ .puzzle-wrong .button-row,
+  .occ .puzzle-result-actions {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 8px !important;
+  }
+  .occ .puzzle-result-actions button:first-child {
+    grid-column: 1 / -1;
+  }
+  .occ .puzzle-wrong .button-row button,
+  .occ .puzzle-result-actions button {
+    min-height: 40px !important;
+    justify-content: center;
+  }
+  .occ .puzzle-result-actions kbd {
+    display: none !important;
+  }
+
+  .occ .puzzle-source {
+    display: none !important;
+  }
+
+  /* Blunder Shield mobile: board first, 2 big side-by-side move choices right below — zero scroll */
+  .occ .shield-v2,
+  .occ .shield-v2.panel {
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .occ .shield-v2-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .occ .shield-v2-board {
+    width: var(--occ-mobile-board-size, min(calc(100vw - 16px), 440px)) !important;
+    max-width: min(var(--occ-mobile-board-size, calc(100vw - 16px)), calc(100dvh - 280px)) !important;
+    margin-inline: auto;
+    flex: none;
+  }
+  .occ .shield-v2-panel {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    padding: 0 !important;
+  }
+  .occ .shield-v2-meta {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    font-size: 11.5px !important;
+  }
+  .occ .shield-v2-choices {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .occ .shield-v2-choice {
+    min-height: 46px !important;
+    justify-content: center !important;
+  }
+  .occ .shield-v2-prompt {
+    padding: 8px 10px !important;
+    gap: 8px !important;
+  }
+  .occ .shield-v2-prompt p {
+    font-size: 12px !important;
+    line-height: 1.32 !important;
+    margin: 0 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Blunder Fix mobile: compact 1-row filter strip + viewport-fitted board + compact verdict card — ZERO SCROLL */
+  .occ .blunder-repeat-bar {
+    padding: 4px 6px !important;
+    gap: 4px !important;
+    border-radius: var(--occ-radius-control, 10px) !important;
+    flex: none;
+  }
+  .occ .blunder-repeat-metrics {
+    display: none !important;
+  }
+  .occ .blunder-repeat-bar .button-row {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 4px !important;
+    width: 100% !important;
+  }
+  .occ .blunder-repeat-bar .button-row button {
+    min-height: 34px !important;
+    padding: 0 6px !important;
+    font-size: 11.5px !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+  }
+
+  .occ .blunder-fix-v2,
+  .occ .blunder-fix-v2.panel {
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .occ .blunder-fix-v2-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .occ .blunder-fix-v2-board {
+    width: var(--occ-mobile-board-size, min(calc(100vw - 16px), 440px)) !important;
+    max-width: min(var(--occ-mobile-board-size, calc(100vw - 16px)), calc(100dvh - 280px)) !important;
+    margin-inline: auto;
+    flex: none;
+  }
+  .occ .blunder-fix-v2-card {
+    padding: 10px 12px !important;
+    gap: 8px !important;
+    border-radius: var(--occ-radius-tile, 12px) !important;
+    flex: none;
+  }
+  .occ .blunder-fix-v2-card-top {
+    gap: 8px !important;
+  }
+  .occ .blunder-fix-v2-source {
+    font-size: 11.5px !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .occ .blunder-fix-v2-verdict {
+    gap: 10px !important;
+    align-items: center !important;
+  }
+  .occ .blunder-seal {
+    width: 34px !important;
+    height: 34px !important;
+  }
+  .occ .blunder-seal svg {
+    width: 17px !important;
+    height: 17px !important;
+  }
+  .occ .blunder-verdict-body {
+    gap: 2px !important;
+    min-width: 0;
+  }
+  .occ .blunder-played-label {
+    display: none !important;
+  }
+  .occ .blunder-move-row {
+    gap: 6px !important;
+  }
+  .occ .blunder-san-chip {
+    font-size: 15px !important;
+  }
+  .occ .blunder-reason {
+    font-size: 12px !important;
+    line-height: 1.32 !important;
+    margin: 0 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .occ .blunder-prompt-line {
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+    margin: 0 !important;
+  }
+  .occ .blunder-fix-v2-actions {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .occ .blunder-fix-v2-actions button:only-child {
+    grid-column: 1 / -1;
+  }
+  .occ .blunder-fix-v2-actions button {
+    min-height: 40px !important;
+    justify-content: center;
+  }
+
+  /* Woodpecker compact bar on mobile — single-row top + scrollable taxonomy strip */
+  .occ .woodpecker-v2 {
+    padding: 6px 8px !important;
+    gap: 5px !important;
+    border-radius: var(--occ-radius-control, 10px) !important;
+    flex: none;
+  }
+  .occ .woodpecker-v2-top {
+    gap: 6px !important;
+  }
+  .occ .woodpecker-v2-kicker {
+    font-size: 11.5px !important;
+  }
+  .occ .woodpecker-v2-actions button {
+    min-height: 30px !important;
+    padding: 0 8px !important;
+    font-size: 11px !important;
+  }
+  .occ .woodpecker-v2-metric {
+    display: none !important;
+  }
+  .occ .woodpecker-v2-chips {
+    display: none !important;
+  }
+  .occ .woodpecker-submodes {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 4px !important;
+    margin-top: 2px !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .occ .woodpecker-submodes::-webkit-scrollbar,
+  .occ .endgame-cat-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .occ .woodpecker-submodes button,
+  .occ .endgame-cat-bar button {
+    flex: 0 0 auto !important;
+    min-height: 30px !important;
+    padding: 0 9px !important;
+    font-size: 11px !important;
+    white-space: nowrap !important;
+  }
+  .occ .endgame-cat-bar {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 4px !important;
+    margin-top: 2px !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .occ .woodpecker-v2-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+    max-width: 100%;
+  }
+  .occ .woodpecker-v2-actions::-webkit-scrollbar {
+    display: none;
+  }
+  .occ .woodpecker-v2-actions > *,
+  .occ .woodpecker-v2-actions button {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+  .occ .woodpecker-v2-actions .puzzle-source-toggle {
+    flex-wrap: nowrap !important;
+    gap: 4px !important;
+  }
+  .occ .woodpecker-v2-actions .puzzle-source-toggle button {
+    min-height: 30px !important;
+    height: 30px !important;
+    padding: 0 8px !important;
+    font-size: 11px !important;
+    white-space: nowrap !important;
+  }
+  .occ .woodpecker-status {
+    display: none !important;
+  }
+
+  /* =========================================================================
+   * 4b. GUESS THE GM MOVE (/telemetry): COMPACT MOBILE COCKPIT
+   * ========================================================================= */
+  .occ .gm-telemetry-page {
+    padding: 6px 8px 20px !important;
+    gap: 8px !important;
+  }
+  .occ .gm-trainer {
+    gap: 8px !important;
+  }
+  .occ .gm-source-bar {
+    padding: 8px 10px !important;
+    gap: 8px !important;
+    border-radius: var(--occ-radius-tile, 12px) !important;
+  }
+  .occ .gm-source-tabs {
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  .occ .gm-source-tabs button {
+    min-height: 38px !important;
+    justify-content: center !important;
+  }
+  .occ .gm-live-controls {
+    width: 100%;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    gap: 6px !important;
+  }
+  .occ .gm-live-controls select {
+    order: 1;
+    min-height: 38px !important;
+    height: 38px !important;
+    width: 100%;
+  }
+  .occ .gm-live-controls button {
+    order: 2;
+    min-height: 38px !important;
+    height: 38px !important;
+    padding: 0 10px !important;
+    white-space: nowrap;
+  }
+  .occ .gm-live-controls .gm-search-wrap {
+    order: 3;
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+  }
+  .occ .gm-live-controls .gm-search-wrap input {
+    min-height: 38px !important;
+    height: 38px !important;
+  }
+  .occ .gm-workspace {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+  .occ .gm-game-list {
+    padding: 8px 10px !important;
+    max-height: none !important;
+    gap: 6px !important;
+    border-radius: var(--occ-radius-tile, 12px) !important;
+  }
+  .occ .gm-list-items {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x proximity;
+    gap: 8px !important;
+    padding-right: 0 !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .occ .gm-list-items::-webkit-scrollbar {
+    display: none;
+  }
+  .occ .gm-game-item {
+    flex: 0 0 212px !important;
+    scroll-snap-align: start;
+    padding: 8px 10px !important;
+  }
+  .occ .gm-stage {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+  .occ .gm-board-col {
+    gap: 6px !important;
+  }
+  .occ .gm-board-frame {
+    width: var(--occ-mobile-board-size, min(calc(100vw - 16px), 440px)) !important;
+    max-width: 100% !important;
+    margin-inline: auto;
+  }
+  .occ .gm-coach-col {
+    padding: 10px 12px !important;
+    gap: 10px !important;
+    border-radius: var(--occ-radius-tile, 12px) !important;
+  }
+  .occ .gm-score-strip {
+    padding-bottom: 8px !important;
+    gap: 6px !important;
+  }
+  .occ .gm-coach-col .button-row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .occ .gm-coach-col .button-row button:only-child {
+    grid-column: 1 / -1;
+  }
+  .occ .gm-coach-col .button-row button {
+    min-height: 44px !important;
+    justify-content: center !important;
+  }
+
+  /* =========================================================================
+   * 5. OPENINGS & LISTUDY SRS: DECKS IMMEDIATELY ABOVE THE FOLD + ZERO-SCROLL DRILL
+   * ========================================================================= */
+  .occ .opening-v2 {
+    padding: 8px 10px 24px !important;
+    gap: 10px !important;
+  }
+
+  /* When actively drilling an opening line, hide the page hero & mode tabs
+   * (title is implied from the drill clicked) so board + actions fit zero-scroll */
+  .occ .opening-v2:has(.listudy-drill),
+  .occ .opening-v2:has(.opening-v2-lesson) {
+    padding: 4px 8px 6px !important;
+    gap: 6px !important;
+  }
+  .occ .opening-v2:has(.listudy-drill) > .opening-hero,
+  .occ .opening-v2:has(.listudy-drill) > .opening-mode-tabs,
+  .occ .opening-v2:has(.opening-v2-lesson) > .opening-hero,
+  .occ .opening-v2:has(.opening-v2-lesson) > .opening-mode-tabs {
+    display: none !important;
+  }
+
+  /* Collapse the giant 240px opening hero into a sleek flush-left 1-line title */
+  .occ.app-shell:not(.review-app) .opening-v2 > .opening-hero,
+  .occ .opening-v2 > .opening-hero {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    padding: 2px 2px 4px !important;
+    padding-left: 2px !important;
+    margin: 0 !important;
+    border: 0 !important;
+    min-height: 0 !important;
+    text-align: left !important;
+  }
+  .occ.app-shell:not(.review-app) .opening-v2 > .opening-hero > div,
+  .occ .opening-v2 > .opening-hero > div {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .occ .opening-v2 > .opening-hero .eyebrow,
+  .occ .opening-v2 > .opening-hero p,
+  .occ .opening-v2 > .opening-hero > svg {
+    display: none !important;
+  }
+  .occ.app-shell:not(.review-app) .opening-v2 > .opening-hero h1,
+  .occ .opening-v2 > .opening-hero h1,
+  .occ.app-shell:not(.review-app) .opening-v2 > .opening-hero h2,
+  .occ .opening-v2 > .opening-hero h2 {
+    max-width: none !important;
+    font-size: 20px !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+    text-align: left !important;
+    text-wrap: balance !important;
+  }
+
+  /* Single-line scrollable mode tabs (2-col balanced grid when exactly 2 tabs) */
+  .occ .opening-mode-tabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 4px !important;
+    padding: 3px !important;
+    border-radius: var(--occ-radius-tile, 12px) !important;
+  }
+  .occ .opening-mode-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .occ .opening-mode-tabs:has(> button:nth-child(2):last-child) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    overflow-x: visible !important;
+  }
+  .occ .opening-mode-tabs button {
+    flex: 0 0 auto !important;
+    min-height: 40px !important;
+    padding: 6px 12px !important;
+    font-size: 12.5px !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+    justify-content: center;
+    border-radius: var(--occ-radius-control, 9px) !important;
+  }
+
+  /* Replace redundant second Listudy hero with a 1-row summary + Import bar */
+  .occ .listudy-hub-header {
+    display: none !important;
+  }
+  .occ .listudy-mobile-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--occ-line);
+    border-radius: var(--occ-radius-tile, 12px);
+    background: var(--occ-tile);
+  }
+  .occ .listudy-mobile-summary {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--occ-text);
+    font-variant-numeric: tabular-nums;
+    min-width: 0;
+  }
+  .occ .listudy-mobile-bar .button-row {
+    display: inline-flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    gap: 6px !important;
+    flex: none;
+  }
+  .occ .listudy-mobile-bar button {
+    min-height: 38px !important;
+    padding: 0 11px !important;
+    font-size: 12px !important;
+    white-space: nowrap !important;
+  }
+  .occ .listudy-side-filters {
+    width: 100%;
+    overflow: hidden;
+  }
+  .occ .listudy-side-pills {
+    width: 100%;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .occ .listudy-side-pills::-webkit-scrollbar {
+    display: none;
+  }
+  .occ .listudy-side-pills button {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+
+  /* Crisp compact opening deck cards so 2+ fit above the fold */
+  .occ .listudy-deck-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  .occ .listudy-deck-card {
+    padding: 12px 14px !important;
+    border-radius: var(--occ-radius-tile, 14px) !important;
+    gap: 8px !important;
+  }
+  .occ .listudy-deck-card h4 {
+    font-size: 15.5px !important;
+    line-height: 1.25 !important;
+    margin: 0 !important;
+  }
+  .occ .listudy-deck-card p {
+    font-size: 12.5px !important;
+    line-height: 1.4 !important;
+    margin: 0 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .occ .listudy-boxes-strip {
+    height: 36px !important;
+    padding: 4px 6px !important;
+  }
+  .occ .listudy-deck-foot {
+    align-items: center !important;
+    gap: 8px !important;
+  }
+  .occ .listudy-deck-foot button.primary {
+    min-height: 44px !important;
+    padding: 0 14px !important;
+  }
+
+  /* Active Listudy Drill & Guided Opening Lesson: full-bleed board + thumb actions */
+  .occ .listudy-drill,
+  .occ .opening-v2-lesson {
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+  .occ .listudy-drill-top {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    padding-bottom: 8px !important;
+  }
+  .occ .listudy-drill-body,
+  .occ .opening-v2-lesson-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+  .occ .listudy-board-col,
+  .occ .opening-study-board {
+    width: var(--occ-mobile-board-size, min(calc(100vw - 16px), 440px)) !important;
+    max-width: 100% !important;
+    margin-inline: auto !important;
+  }
+  .occ .listudy-coach-col,
+  .occ .opening-v2-coach-col {
+    padding: 10px 12px !important;
+    border: 1px solid var(--occ-line);
+    border-radius: var(--occ-radius-tile, 12px);
+    background: var(--occ-tile);
+  }
+  .occ .listudy-drill-actions,
+  .occ .opening-v2-nav {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .occ .listudy-drill-actions button,
+  .occ .opening-v2-nav button {
+    min-height: 44px !important;
+    justify-content: center;
+  }
+
+  /* Section 6 (Sparring) is owned consistently across desktop & mobile by pages/sparring.css */
+
+  /* Section 7 (Settings) is owned consistently across desktop & mobile by settings-unified.css */
+
+  /* =========================================================================
+   * 8. COACH & CHESS DNA: COMPACT HEADERS + SCROLLABLE REPORT TABS
+   * ========================================================================= */
+  .occ .coach-page > .hero {
+    display: none !important;
+  }
+  .occ .coach-page .ai-gate-card,
+  .occ .coach-page .panel,
+  .occ .coach-page .coach-panel {
+    padding: 18px 16px !important;
+    border-radius: var(--occ-radius-tile, 16px) !important;
+  }
+  .occ .coach-page .coach-panel > .ai-feature-disabled {
+    margin: 0 !important;
+    padding: 6px 2px !important;
+    max-width: none !important;
+    width: 100% !important;
+    gap: 10px !important;
+  }
+  .occ .coach-page .ai-gate-card h2,
+  .occ .coach-page .ai-gate-card h3,
+  .occ .coach-page .coach-panel .ai-feature-disabled h3 {
+    font-size: 24px !important;
+    line-height: 1.18 !important;
+  }
+  .occ .coach-page .coach-panel .ai-feature-disabled p {
+    font-size: 13.5px !important;
+    line-height: 1.55 !important;
+    margin: 0 0 4px !important;
+  }
+  .occ .coach-page .ai-gate-actions,
+  .occ .coach-page .button-row {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    width: 100%;
+  }
+  .occ .coach-page .ai-gate-actions button,
+  .occ .coach-page .button-row button {
+    width: 100%;
+    min-height: 48px !important;
+    justify-content: center;
+  }
+
+  /* Chess DNA: single-row scrollable report tabs + compact mobile grids */
+  .occ .dna-tabs,
+  .occ .dna-report-tabs,
+  .occ .dna-filter-bar,
+  .occ .dna-subnav,
+  .occ .dna-tactics-tabs {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 6px !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .occ .dna-tabs::-webkit-scrollbar,
+  .occ .dna-report-tabs::-webkit-scrollbar,
+  .occ .dna-filter-bar::-webkit-scrollbar,
+  .occ .dna-subnav::-webkit-scrollbar,
+  .occ .dna-tactics-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .occ .dna-tabs button,
+  .occ .dna-report-tabs button,
+  .occ .dna-filter-pill,
+  .occ .dna-subnav-btn,
+  .occ .dna-tactics-tab {
+    width: auto !important;
+    flex: 0 0 auto !important;
+    min-height: 40px !important;
+    padding: 6px 12px !important;
+    white-space: nowrap !important;
+    border-radius: var(--occ-radius-control, 10px) !important;
+  }
+  .occ .dna-pillars-bars {
+    gap: 6px !important;
+  }
+  .occ .dna-pillar-col {
+    min-width: 0;
+    gap: 5px;
+  }
+  .occ .dna-pillar-name,
+  .occ .dna-pillar-label {
+    font-size: 10.5px !important;
+    white-space: nowrap !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .occ .dna-tabs button.is-active,
+  .occ .dna-tabs button[aria-selected="true"],
+  .occ .dna-report-tabs button.is-active,
+  .occ .dna-subnav-btn.is-active,
+  .occ .dna-tactics-tab.is-active {
+    border: 1.5px solid var(--occ-mint) !important;
+    background: rgba(76, 200, 142, 0.11) !important;
+    color: var(--occ-text) !important;
+  }
+  .occ .dna-gauge {
+    max-width: 220px;
+    margin-inline: auto;
+  }
+
+  /* Touch-target floor (>= 44px) for compact actions across secondary mobile pages */
+  .occ button.primary.compact,
+  .occ button.secondary.compact,
+  .occ button.ghost.compact,
+  .occ .gr-home.is-phone-view-games .gr-sync,
+  .occ .style-card button,
+  .occ .dna-back-btn {
+    min-height: 44px !important;
+  }
+  /* Keep compact filter & source strips tight inside zero-scroll mobile training cockpits */
+  .occ .woodpecker-v2 .woodpecker-v2-actions button,
+  .occ .woodpecker-v2 .woodpecker-submodes button,
+  .occ .woodpecker-v2 .endgame-cat-bar button {
+    min-height: 32px !important;
+    height: 32px !important;
+    padding: 0 9px !important;
+    font-size: 11.5px !important;
+  }
+  .occ .gm-live-controls button {
+    min-height: 38px !important;
+    height: 38px !important;
+    padding: 0 11px !important;
+    font-size: 12px !important;
+  }
+  .occ .dna-back-btn {
+    width: 44px !important;
+    min-width: 44px !important;
+  }
+  .occ .opening-segment {
+    height: 44px !important;
+    padding: 18px 0 !important;
+  }
+}
+
+/* ============================================================================
+ * MOBILE LANDSCAPE -> DESKTOP MODE (Settings -> Appearance -> Desktop mode in landscape)
+ * Preserves the desktop navigation shell and fits side-by-side board workspaces
+ * cleanly inside compact landscape phone heights (360px - 540px).
+ * ============================================================================ */
+html.occ-landscape-desktop {
+  &[data-nav-shell="sidebar"] .occ.app-shell {
+    grid-template-columns: 176px minmax(0, 1fr);
+  }
+
+  .occ .occ-sidebar {
+    width: 176px;
+    padding: 10px 8px;
+    gap: 8px;
+  }
+
+  .occ .page {
+    padding: 10px 14px 14px !important;
+    gap: 10px !important;
+  }
+
+  /* Keep puzzle & training pages compact side-by-side in landscape desktop mode */
+  .occ .puzzle-page > .training-hero,
+  .occ .puzzle-page > .puzzles-external-card {
+    display: none !important;
+  }
+
+  .occ .puzzle-content,
+  .occ .shield-v2-layout,
+  .occ .blunder-fix-v2-layout,
+  .occ .opening-v2-lesson-grid {
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr) !important;
+    align-items: start !important;
+    gap: 12px !important;
+  }
+
+  .occ .training-board,
+  .occ .shield-v2-board,
+  .occ .blunder-fix-v2-board,
+  .occ .opening-study-board,
+  .occ .listudy-board-col {
+    width: min(calc(100dvh - 76px), 42vw, 310px) !important;
+    max-width: min(calc(100dvh - 76px), 42vw, 310px) !important;
+  }
+
+  .occ .training-board .cm-board-stage,
+  .occ .shield-v2-board .cm-board-stage,
+  .occ .blunder-fix-v2-board .cm-board-stage,
+  .occ .opening-study-board .cm-board-stage,
+  .occ .listudy-board-col .cm-board-stage,
+  .occ .training-board .board-wrap,
+  .occ .shield-v2-board .board-wrap,
+  .occ .blunder-fix-v2-board .board-wrap,
+  .occ .opening-study-board .board-wrap,
+  .occ .listudy-board-col .board-wrap,
+  .occ .gr-board-frame .board-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .occ .blunder-fix-v2,
+  .occ .shield-v2,
+  .occ .puzzle-session {
+    padding: 8px 10px !important;
+    gap: 8px !important;
+  }
+
+  .occ .blunder-fix-v2-card {
+    padding: 10px 12px !important;
+    gap: 8px !important;
+  }
+  .occ .blunder-fix-v2-card .blunder-played-label {
+    display: none !important;
+  }
+  .occ .blunder-fix-v2-card .blunder-seal {
+    width: 34px !important;
+    height: 34px !important;
+  }
+  .occ .blunder-fix-v2-card .blunder-reason {
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .occ .blunder-repeat-bar {
+    padding: 6px 10px !important;
+    gap: 8px !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+  .occ .blunder-repeat-metrics {
+    display: none !important;
+  }
+  .occ .blunder-repeat-bar .button-row {
+    gap: 6px !important;
+  }
+  .occ .blunder-repeat-bar .button-row button {
+    min-height: 30px !important;
+    padding: 0 10px !important;
+    font-size: 12px !important;
+  }
+
+  /* Keep Analysis Board side-by-side in landscape desktop mode */
+  .occ .ab-screen {
+    --ab-board-size: min(calc(100dvh - 58px), 46vw, 340px);
+    --board-size: var(--ab-board-size);
+    padding: 8px 12px !important;
+  }
+  .occ .ab-layout {
+    grid-template-columns: auto minmax(0, 1fr) !important;
+    align-items: start !important;
+    gap: 12px !important;
+  }
+  .occ .ab-panel {
+    width: 100% !important;
+    max-height: calc(100dvh - 36px) !important;
+    overflow-y: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .occ-mobile-sheet-backdrop,
+  .occ-mobile-sheet {
+    transition: opacity 110ms linear;
+  }
+  @starting-style {
+    .occ-mobile-sheet {
+      transform: none;
+      opacity: 0;
+    }
+  }
+  .occ-mobile-tab:active,
+  .occ-mobile-icon-btn:active,
+  .occ-mobile-sheet-close:active,
+  .occ-mobile-quick-btn:active,
+  .occ-mobile-sheet-item:active {
+    transform: none;
+  }
+}

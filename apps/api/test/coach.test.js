@@ -65,7 +65,7 @@ test('streaming analysis rejects malformed FEN before opening an event stream', 
   assert.match((await response.json()).error, /Invalid FEN/);
 });
 
-test('live Stockfish stream sends changing evaluations and best moves', { skip: !engineStatus().available, timeout: 30000 }, async () => {
+test('live Stockfish stream sends changing evaluations and best moves', { skip: !engineStatus().binaryExists, timeout: 30000 }, async () => {
   const response = await fetch(`${baseUrl}/api/analyze/stream`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

@@ -1,0 +1,146 @@
+/* Account UI review fixes.
+   The settings rows, scope selector, and account-page controls are reviewed at
+   1440 and 1920. Keep this file focused on the account surfaces; it loads before
+   the legacy account.css sheet, so rules use the .occ prefix to win there. */
+
+/* The account settings row is a two-line control: editable fields and primary
+   choice first, the training-inclusion explanation next, actions last. This
+   prevents the long inclusion copy from squeezing the refresh/remove buttons. */
+.occ .rating-account-controls {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(94px, .55fr) minmax(140px, max-content) minmax(0, auto);
+  align-items: end;
+  gap: 12px 14px;
+}
+.occ .rating-account-controls .rating-include-stats {
+  grid-column: 1 / -1;
+  max-width: none;
+  min-height: 44px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--occ-line);
+  border-radius: var(--occ-radius-control, 10px);
+  background: rgba(255, 255, 255, .018);
+}
+.occ .rating-account-controls .rating-include-stats input,
+.occ .rating-primary-choice input[type="radio"] {
+  appearance: auto;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  min-height: 18px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  accent-color: var(--occ-mint);
+}
+.occ .rating-account-controls .rating-include-stats span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 12px;
+}
+.occ .rating-account-controls .rating-include-stats small {
+  font-size: 11px;
+  line-height: 1.4;
+}
+.occ .rating-account-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding-top: 2px;
+}
+.occ .rating-account-actions .rating-account-link { margin-left: 2px; }
+
+.occ .rating-add-label { display: block; line-height: 1.25; }
+.occ .rating-add-label em { color: var(--occ-muted); font-style: normal; font-size: 11px; }
+
+/* Long account names and labels must truncate inside the row rather than push
+   the rating/status columns off the panel. */
+.occ .rating-account-title > span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.occ .account-row-name strong { min-width: 0; }
+.occ .account-row-name > span { max-width: 100%; }
+
+/* Touch targets: the new scope, settings, and account-page controls should not
+   shrink below the project's 44px control target. */
+.occ .training-account-scope select,
+.occ .rating-time-control select,
+.occ .rating-add-account input,
+.occ .rating-add-account select,
+.occ .rating-add-account button,
+.occ .rating-label-edit input,
+.occ .rating-tag-edit select,
+.occ .rating-account-controls button,
+.occ .account-page .account-section-head button,
+.occ .account-page .account-live-selectors select,
+.occ .account-page .account-selectors select,
+.occ .account-page .account-chart-empty button {
+  min-height: 44px;
+}
+.occ .rating-primary-choice { min-height: 44px; }
+.occ .rating-include-stats { min-height: 44px; }
+
+/* Shared press response for the account controls. The shell's generic button
+   transition is ease, not the project's ease-out press curve. */
+.occ.app-shell:not(.review-app) .account-page button,
+.occ.app-shell:not(.review-app) .rating-accounts-settings button {
+  transition: background .15s ease, color .15s ease, border-color .15s ease,
+    transform 160ms var(--occ-ease-out, cubic-bezier(.23, 1, .32, 1)),
+    scale 160ms var(--occ-ease-out, cubic-bezier(.23, 1, .32, 1));
+}
+.occ.app-shell:not(.review-app) .account-page button:not(:disabled):active,
+.occ.app-shell:not(.review-app) .rating-accounts-settings button:not(:disabled):active {
+  transform: none;
+  scale: .97;
+}
+
+/* Pointer-only hover styling. Focus rings stay available on every input mode. */
+@media (hover: hover) and (pointer: fine) {
+  .occ .training-account-scope select:hover,
+  .occ .rating-account-controls .rating-include-stats:hover {
+    border-color: var(--occ-mint);
+  }
+}
+
+.occ .rating-include-stats input:focus-visible,
+.occ .rating-primary-choice input:focus-visible {
+  outline: 2px solid var(--occ-mint);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .occ.app-shell:not(.review-app) .account-page button,
+  .occ.app-shell:not(.review-app) .rating-accounts-settings button {
+    transition: none !important;
+    transform: none !important;
+    scale: none !important;
+  }
+  .occ .training-account-scope select { transition: none; }
+}
+
+@media (max-width: 900px) {
+  .occ .rating-account-controls {
+    grid-template-columns: minmax(150px, 1fr) minmax(94px, .7fr);
+  }
+  .occ .rating-account-controls .rating-primary-choice,
+  .occ .rating-account-actions {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 640px) {
+  .occ .rating-account-controls { grid-template-columns: 1fr; }
+  .occ .rating-account-controls .rating-include-stats,
+  .occ .rating-account-controls .rating-primary-choice,
+  .occ .rating-account-actions {
+    grid-column: 1;
+  }
+}

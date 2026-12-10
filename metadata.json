@@ -1,0 +1,5 @@
+{
+  "name": "OpenChess Coach",
+  "description": "Open-source local-first chess review and training workspace.",
+  "requestFramePermissions": []
+}

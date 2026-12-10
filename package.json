@@ -2,19 +2,48 @@
   "name": "openchesscoach",
   "private": true,
   "version": "0.1.0",
+  "license": "AGPL-3.0-only",
   "description": "Open-source local-first chess review and training workspace.",
   "workspaces": [
     "apps/web",
     "apps/api",
-    "packages/chess-core"
+    "packages/chess-core",
+    "packages/scoresheet-core",
+    "packages/occ-contracts"
   ],
   "scripts": {
-    "dev": "concurrently \"npm run dev --workspace @openchesscoach/api\" \"npm run dev --workspace @openchesscoach/web\"",
+    "dev": "([ -f apps/web/dist/index.html ] || npm run build --workspace @openchesscoach/web) && HOST=0.0.0.0 PORT=${PORT:-3000} node apps/api/src/server.js",
+    "dev:all": "concurrently \"npm run dev --workspace @openchesscoach/api\" \"npm run dev --workspace @openchesscoach/web\"",
     "build": "npm run build --workspace @openchesscoach/web",
     "test": "npm run test --workspaces --if-present",
-    "start": "npm run start --workspace @openchesscoach/api"
+    "test:scripts": "node --test \"scripts/*.test.mjs\"",
+    "check:network": "node scripts/check-network-hosts.mjs",
+    "check:docs": "node scripts/check-doc-numbers.mjs",
+    "check:review": "npm run check:review --workspace @openchesscoach/web",
+    "compare:accuracy": "npm run compare:accuracy --workspace @openchesscoach/api",
+    "calibrate": "npm run calibrate --workspace @openchesscoach/api",
+    "bench:analysis": "npm run bench:analysis --workspace @openchesscoach/api",
+    "calibrate:brilliant": "npm run calibrate:brilliant --workspace @openchesscoach/api",
+    "calibrate:brilliant:audit": "npm run calibrate:brilliant:audit --workspace @openchesscoach/api",
+    "calibrate:brilliant:counterfactual": "npm run calibrate:brilliant:counterfactual --workspace @openchesscoach/api",
+    "calibrate:brilliant:depth22": "npm run calibrate:brilliant:depth22 --workspace @openchesscoach/api",
+    "start": "HOST=0.0.0.0 PORT=${PORT:-3000} node apps/api/src/server.js"
   },
   "devDependencies": {
     "concurrently": "^9.1.2"
+  },
+  "dependencies": {
+    "@fontsource/bricolage-grotesque": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/plus-jakarta-sans": "^5.3.0",
+    "@liqui-design/glass": "^0.8.0",
+    "@react-three/fiber": "8.18.0",
+    "framer-motion": "^15.0.1",
+    "fuse.js": "^7.5.0",
+    "gsap": "^3.15.1",
+    "react-router-dom": "^7.18.7",
+    "stockfish": "^19.0.1",
+    "three": "^0.187.0",
+    "vite-plugin-pwa": "^2.0.0"
   }
 }

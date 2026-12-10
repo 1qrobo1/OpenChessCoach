@@ -1,0 +1,610 @@
+/* ============================================================================
+ * MOBILE SURFACE SYSTEM — LIQUID GLASS ONLY ON BOTTOM BAR
+ * - Bottom Tab Bar + Magnifying Droplet Lens: authentic library-backed Liquid Glass
+ *   (@liqui-design/glass SVG refraction + GSAP elastic scrub + R3F Fresnel rim)
+ * - Every other mobile surface (canvas, cards, segmented controls, Spotlight/More
+ *   sheet, gesture pills, buttons): clean flat previous obsidian (#090A0B / #111214
+ *   / #17181B) with #272A2F hairlines and consistent darker mint #4CC88E.
+ * Strictly scoped to html[data-viewport-mode="mobile"] so desktop stays untouched.
+ * ============================================================================ */
+
+html[data-viewport-mode="mobile"] {
+  --lg-canvas: #090A0B;
+  --lg-card-bg: #111214;
+  --lg-card-elevated: #17181B;
+  --lg-card-border: #272A2F;
+  --lg-card-border-subtle: #202328;
+
+  /* @liqui-design/glass (--lq-*) tokens strictly for the floating bottom bar */
+  --lq-text: #EDEDED;
+  --lq-text-dim: rgba(237, 237, 237, 0.72);
+  --lq-tint: rgba(26, 29, 36, 0.48);
+  --lq-tint-deep: rgba(12, 14, 18, 0.34);
+  --lq-rim-hi: rgba(255, 255, 255, 0.52);
+  --lq-rim-lo: rgba(255, 255, 255, 0.16);
+  --lq-shadow: 0 16px 38px rgba(0, 0, 0, 0.54), 0 4px 14px rgba(0, 0, 0, 0.28);
+
+  --lg-radius-sheet: var(--occ-radius-sheet, 26px);
+  --lg-radius-card: var(--occ-radius-tile, 16px);
+  --lg-radius-inner: var(--occ-radius-control, 12px);
+  --lg-radius-control: var(--occ-radius-control, 12px);
+  --lg-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+}
+
+/* When user selects a niche theme in Style Studio, reflect its full design system on mobile too */
+html[data-viewport-mode="mobile"][data-ui-style]:not([data-ui-style="forest-club"]),
+html[data-viewport-mode="mobile"][data-ui-style]:not([data-ui-style="forest-club"]) .occ {
+  --lg-canvas: var(--occ-bg, #090A0B);
+  --lg-card-bg: var(--occ-tile, #111214);
+  --lg-card-elevated: var(--occ-tile-2, #17181B);
+  --lg-card-border: var(--occ-line, #272A2F);
+  --lg-card-border-subtle: var(--occ-line, #202328);
+  --lg-radius-sheet: var(--occ-radius-sheet, 22px);
+  --lg-radius-card: var(--occ-radius-tile, 16px);
+  --lg-radius-inner: var(--occ-radius-control, 12px);
+  --lg-radius-control: var(--occ-radius-control, 12px);
+  --lq-text: var(--occ-text);
+  --lq-text-dim: var(--occ-muted);
+}
+
+html[data-viewport-mode="mobile"][data-ui-tone="light"] {
+  --lg-canvas: var(--occ-bg, #f2f3f6);
+  --lg-card-bg: var(--occ-tile, #ffffff);
+  --lg-card-elevated: var(--occ-tile-2, #f7f8fa);
+  --lg-card-border: var(--occ-line-strong, rgba(15, 23, 42, 0.14));
+  --lg-card-border-subtle: var(--occ-line, rgba(15, 23, 42, 0.09));
+
+  --lq-text: var(--occ-text, #0f172a);
+  --lq-text-dim: var(--occ-muted, rgba(15, 23, 42, 0.62));
+  --lq-tint: rgba(255, 255, 255, 0.66);
+  --lq-tint-deep: rgba(241, 245, 249, 0.42);
+  --lq-rim-hi: rgba(255, 255, 255, 0.96);
+  --lq-rim-lo: rgba(15, 23, 42, 0.14);
+  --lq-shadow: 0 14px 34px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+/* 1. Mobile Content Canvas (flat obsidian for default; themed backdrop for Style Studio themes) */
+html[data-viewport-mode="mobile"] body,
+html[data-viewport-mode="mobile"] .app-shell.occ {
+  background-color: var(--lg-canvas);
+  background-image: var(--occ-canvas-bg-image, none);
+}
+html[data-viewport-mode="mobile"][data-ui-style="forest-club"] body,
+html[data-viewport-mode="mobile"][data-ui-style="forest-club"] .app-shell.occ {
+  background-image: none;
+}
+
+html[data-viewport-mode="mobile"] .occ .main {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+}
+
+/* 2. LIQUID GLASS BOTTOM BAR (ONLY Liquid Glass surface on mobile) */
+html[data-viewport-mode="mobile"] .occ-mobile-tabbar.liqui-glass {
+  display: block !important;
+  grid-template-columns: none !important;
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  height: 62px;
+  min-height: 62px;
+  padding: 0;
+  border: 0;
+  border-radius: 31px;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: visible;
+  will-change: transform;
+}
+
+html[data-viewport-mode="mobile"] .occ-mobile-tabbar-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  overflow: visible;
+}
+
+html[data-viewport-mode="mobile"] .occ-liquid-r3f-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+html[data-viewport-mode="mobile"] .occ-mobile-tab-lens.liqui-glass {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: var(--lens-x, 10%);
+  width: calc(20% - 8px);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  pointer-events: none;
+  z-index: 1;
+  will-change: left, top, bottom, transform;
+  --lq-tint: rgba(255, 255, 255, 0.16);
+  --lq-tint-deep: rgba(255, 255, 255, 0.05);
+}
+
+html[data-viewport-mode="mobile"][data-ui-tone="light"] .occ-mobile-tab-lens.liqui-glass {
+  --lq-tint: rgba(255, 255, 255, 0.72);
+  --lq-tint-deep: rgba(255, 255, 255, 0.32);
+}
+
+html[data-viewport-mode="mobile"] .occ-mobile-tab-lens.liqui-glass.is-scrubbing {
+  --lq-tint: rgba(255, 255, 255, 0.14);
+  --lq-tint-deep: rgba(255, 255, 255, 0.02);
+  --lq-shadow: 0 14px 32px rgba(0, 0, 0, 0.42), 0 2px 10px rgba(76, 200, 142, 0.18);
+}
+
+html[data-viewport-mode="mobile"] .occ-mobile-tabbar-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+}
+
+html[data-viewport-mode="mobile"] .occ-mobile-tab {
+  position: relative;
+  z-index: 2;
+  height: 52px;
+  min-height: 48px;
+  padding: 4px 2px;
+  border: 0 !important;
+  border-radius: 26px;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: rgba(237, 237, 237, 0.72);
+  gap: 3px;
+  transition: color 150ms ease, transform 200ms var(--lg-spring);
+}
+
+html[data-viewport-mode="mobile"][data-ui-tone="light"] .occ-mobile-tab {
+  color: rgba(15, 23, 42, 0.64);
+}
+
+html[data-viewport-mode="mobile"] .occ-mobile-tab.is-active {
+  color: var(--occ-mint, #4CC88E);
+  font-weight: 700;
+}
+
+html[data-viewport-mode="mobile"][data-ui-tone="light"] .occ-mobile-tab.is-active {
+  color: var(--occ-mint, #0e7a4b);
+}
+
+html[data-viewport-mode="mobile"] .occ-mobile-tabbar.is-scrubbing .occ-mobile-tab.is-active {
+  transform: scale(1.12) translateY(-1px);
+  color: #ffffff;
+}
+
+html[data-viewport-mode="mobile"] .occ-mobile-tab:active {
+  transform: scale(0.92);
+}
+
+/* 3. Content Cards & Surfaces (ZERO glass / ZERO blur; theme-driven border, shadow, radius & sheen) */
+html[data-viewport-mode="mobile"] .occ .dash-card,
+html[data-viewport-mode="mobile"] .occ .dash-mobile-quick-card,
+html[data-viewport-mode="mobile"] .occ .gr-summary-card,
+html[data-viewport-mode="mobile"] .occ .review-summary-side,
+html[data-viewport-mode="mobile"] .occ .ri-block,
+html[data-viewport-mode="mobile"] .occ .summary-key-moment-card,
+html[data-viewport-mode="mobile"] .occ .panel:not(.puzzle-session),
+html[data-viewport-mode="mobile"] .occ .dna-card,
+html[data-viewport-mode="mobile"] .occ .settings-section-card,
+html[data-viewport-mode="mobile"] .occ .puz-card,
+html[data-viewport-mode="mobile"] .occ .puzzle-stage-card {
+  background-color: var(--lg-card-bg);
+  background-image: var(--occ-card-bg-image, none);
+  border: var(--occ-card-border, 1px solid var(--lg-card-border));
+  border-radius: var(--lg-radius-card);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: var(--occ-card-shadow, none);
+}
+
+html[data-viewport-mode="mobile"][data-ui-style="forest-club"] .occ .dash-card,
+html[data-viewport-mode="mobile"][data-ui-style="forest-club"] .occ .dash-mobile-quick-card,
+html[data-viewport-mode="mobile"][data-ui-style="forest-club"] .occ .gr-summary-card,
+html[data-viewport-mode="mobile"][data-ui-style="forest-club"] .occ .review-summary-side,
+html[data-viewport-mode="mobile"][data-ui-style="forest-club"] .occ .ri-block,
+html[data-viewport-mode="mobile"][data-ui-style="forest-club"] .occ .summary-key-moment-card,
+html[data-viewport-mode="mobile"][data-ui-style="forest-club"] .occ .panel:not(.puzzle-session),
+html[data-viewport-mode="mobile"][data-ui-style="forest-club"] .occ .dna-card,
+html[data-viewport-mode="mobile"][data-ui-style="forest-club"] .occ .settings-section-card,
+html[data-viewport-mode="mobile"][data-ui-style="forest-club"] .occ .puz-card,
+html[data-viewport-mode="mobile"][data-ui-style="forest-club"] .occ .puzzle-stage-card {
+  background: var(--lg-card-bg) !important;
+  border: 1px solid var(--lg-card-border) !important;
+  box-shadow: none !important;
+}
+
+/* Generous breathing room between mobile Dashboard & Game Review cards */
+html[data-viewport-mode="mobile"] .occ .dash.dash-mobile {
+  padding: 12px 16px 36px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 18px !important;
+}
+
+html[data-viewport-mode="mobile"] .occ .dash-mobile-stack {
+  gap: 18px !important;
+}
+
+html[data-viewport-mode="mobile"] .occ .dash-mobile-quick-rail {
+  gap: 12px !important;
+}
+
+html[data-viewport-mode="mobile"] .occ .dash-card {
+  padding: 18px 16px !important;
+  gap: 14px !important;
+}
+
+html[data-viewport-mode="mobile"] .occ .dash-mobile-snapshot-links {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  margin-top: 4px;
+  padding-top: 12px !important;
+  border-top: 1px solid var(--lg-card-border-subtle);
+}
+
+html[data-viewport-mode="mobile"] .occ .dash-tasks {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+
+html[data-viewport-mode="mobile"] .occ .gr-game-row {
+  background-color: var(--lg-card-bg);
+  background-image: var(--occ-card-bg-image, none);
+  border: var(--occ-card-border, 1px solid var(--lg-card-border));
+  border-radius: var(--lg-radius-card);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: var(--occ-card-shadow, none);
+}
+
+html[data-viewport-mode="mobile"] .occ .gr-home {
+  gap: 16px !important;
+  padding: 12px 16px 28px !important;
+}
+
+html[data-viewport-mode="mobile"] .occ .gr-summary-card {
+  padding: 18px 16px !important;
+  gap: 14px !important;
+}
+
+html[data-viewport-mode="mobile"] .occ .review-summary {
+  padding: 14px 16px calc(116px + env(safe-area-inset-bottom, 0px)) !important;
+  gap: 18px !important;
+}
+
+html[data-viewport-mode="mobile"] .occ .review-summary-grid {
+  gap: 18px !important;
+}
+
+html[data-viewport-mode="mobile"] .occ .review-summary-side {
+  padding: 18px 16px !important;
+  gap: 16px !important;
+}
+
+html[data-viewport-mode="mobile"] .occ .review-summary-tab-body {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+}
+
+html[data-viewport-mode="mobile"] .occ .review-summary-counts {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+
+html[data-viewport-mode="mobile"] .occ .review-summary-key-moments {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+}
+
+html[data-viewport-mode="mobile"] .occ .dash-mobile-continue-row,
+html[data-viewport-mode="mobile"] .occ .dash-mobile-dna-link,
+html[data-viewport-mode="mobile"] .occ .dash-task-button,
+html[data-viewport-mode="mobile"] .occ .ri-phase-card,
+html[data-viewport-mode="mobile"] .occ .ri-coach-bubble,
+html[data-viewport-mode="mobile"] .occ .ri-stamp {
+  padding: 12px 14px !important;
+  border-radius: var(--lg-radius-inner);
+  border: var(--occ-control-border, 1px solid var(--lg-card-border-subtle));
+  background: var(--lg-card-elevated);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: var(--occ-control-shadow, none);
+}
+
+/* 4. Theme-Driven Mobile Controls (NO glass / NO blur on utility buttons, tabs, or toolbars) */
+html[data-viewport-mode="mobile"] .occ .dash-mobile-util-btn,
+html[data-viewport-mode="mobile"] .occ .gr-phone-add-btn {
+  border-radius: var(--occ-radius-pill, 999px);
+  border: var(--occ-secondary-border, 1px solid var(--lg-card-border));
+  background: var(--occ-secondary-bg, var(--lg-card-elevated));
+  color: var(--occ-secondary-color, var(--occ-text));
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: var(--occ-secondary-shadow, none);
+}
+
+html[data-viewport-mode="mobile"] .occ .dash-mobile-streak-chip {
+  border-radius: var(--occ-radius-pill, 999px);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none;
+}
+
+html[data-viewport-mode="mobile"] .occ .review-side-tablist,
+html[data-viewport-mode="mobile"] .occ .ri-side-toggle,
+html[data-viewport-mode="mobile"] .occ .gr-segmented {
+  height: auto !important;
+  min-height: 44px;
+  padding: 4px !important;
+  align-items: center;
+  border-radius: var(--lg-radius-control);
+  border: var(--occ-control-border, 1px solid var(--lg-card-border));
+  background: var(--lg-card-bg);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: var(--occ-control-shadow, none);
+  overflow: hidden;
+}
+
+html[data-viewport-mode="mobile"] .occ .review-side-tablist button,
+html[data-viewport-mode="mobile"] .occ .ri-side-toggle button,
+html[data-viewport-mode="mobile"] .occ .gr-segmented button {
+  height: 36px !important;
+  min-height: 36px !important;
+  border-radius: var(--occ-radius-sm, 9px);
+  border: 1px solid transparent;
+}
+
+html[data-viewport-mode="mobile"] .occ .review-side-tablist button.is-active,
+html[data-viewport-mode="mobile"] .occ .ri-side-toggle button.is-active,
+html[data-viewport-mode="mobile"] .occ .gr-segmented button.is-active {
+  background: var(--lg-card-elevated) !important;
+  border-color: var(--lg-card-border) !important;
+  box-shadow: none !important;
+  color: var(--occ-mint, #4CC88E) !important;
+}
+
+html[data-viewport-mode="mobile"] .occ button.primary,
+html[data-viewport-mode="mobile"] .occ .gr-primary,
+html[data-viewport-mode="mobile"] .occ .dash-start {
+  border-radius: var(--lg-radius-control, 12px);
+  background: var(--occ-primary-bg, var(--occ-mint, #4CC88E));
+  color: var(--occ-primary-color, var(--occ-mint-ink, #090A0B));
+  border: var(--occ-primary-border, 1px solid transparent);
+  box-shadow: var(--occ-primary-shadow, none);
+}
+
+html[data-viewport-mode="mobile"] .occ button.secondary,
+html[data-viewport-mode="mobile"] .occ .gr-secondary,
+html[data-viewport-mode="mobile"] .occ .gr-icon-button {
+  border-radius: var(--lg-radius-control);
+  border: var(--occ-secondary-border, 1px solid var(--lg-card-border));
+  background: var(--occ-secondary-bg, var(--lg-card-elevated));
+  color: var(--occ-secondary-color, var(--occ-text));
+  box-shadow: var(--occ-secondary-shadow, none);
+}
+
+html[data-viewport-mode="mobile"] .occ .review-board-toolbar {
+  padding: 6px 8px;
+  border-radius: var(--lg-radius-card);
+  border: var(--occ-card-border, 1px solid var(--lg-card-border));
+  background: var(--lg-card-bg);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: var(--occ-card-shadow, none);
+}
+
+/* 5. Unified Spotlight & More Sheet (ZERO glass / ZERO blur) */
+html[data-viewport-mode="mobile"] .occ-palette-backdrop,
+html[data-viewport-mode="mobile"] .ai-onboarding-backdrop {
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-viewport-mode="mobile"] .occ-palette,
+html[data-viewport-mode="mobile"] .ai-onboarding.panel {
+  border-radius: var(--lg-radius-sheet) var(--lg-radius-sheet) 0 0 !important;
+  border: var(--occ-card-border, 1px solid var(--lg-card-border)) !important;
+  border-bottom: 0 !important;
+  background-color: var(--lg-card-bg) !important;
+  background-image: var(--occ-card-bg-image, none);
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: var(--occ-card-shadow, none);
+}
+
+html[data-viewport-mode="mobile"] .occ-palette-drag-pill {
+  width: 40px;
+  height: 4px;
+  border-radius: var(--occ-radius-pill, 999px);
+  background: var(--occ-line-strong, #363A42);
+}
+
+.occ-palette-mobile-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 4px 16px 10px;
+  border-bottom: 1px solid var(--occ-line, #272A2F);
+}
+
+.occ-palette-mobile-head strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--occ-text, #EDEDED);
+}
+
+.occ-palette-mobile-meta {
+  display: block;
+  font-size: 11.5px;
+  color: var(--occ-muted, #A1A1AA);
+}
+
+.occ-palette-mobile-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.occ-palette-mobile-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 11px;
+  border-radius: var(--occ-radius-control, 10px);
+  border: var(--occ-secondary-border, 1px solid var(--occ-line));
+  background: var(--occ-secondary-bg, var(--occ-tile-2));
+  color: var(--occ-secondary-color, var(--occ-text));
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.occ-palette-mobile-close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--occ-radius-control, 10px);
+  border: var(--occ-secondary-border, 1px solid var(--occ-line));
+  background: var(--occ-secondary-bg, var(--occ-tile-2));
+  color: var(--occ-muted);
+  cursor: pointer;
+}
+
+/* 6. Mobile Review Summary Footer */
+html[data-viewport-mode="mobile"] .occ .review-summary {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+html[data-viewport-mode="mobile"] .occ .review-summary-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 12px 14px !important;
+  border-top: 1px solid var(--lg-card-border);
+  border-radius: 0 0 var(--lg-radius-card) var(--lg-radius-card);
+  background: transparent;
+}
+
+html[data-viewport-mode="mobile"] .occ .review-summary-primary-row {
+  position: static !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  z-index: auto !important;
+  width: 100% !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+  display: flex !important;
+  align-items: center;
+  gap: 8px !important;
+}
+
+html[data-viewport-mode="mobile"] .occ .review-summary-primary-row .review-start,
+html[data-viewport-mode="mobile"] .occ .review-summary-primary-row .review-practice-btn {
+  border-radius: var(--lg-radius-control, 12px) !important;
+  min-height: 46px !important;
+  height: 46px !important;
+}
+
+/* 7. Gesture Indicators (Edge-Back & Pull-Down Spotlight) */
+.occ-apple-edge-back,
+.occ-apple-spotlight-pull {
+  display: none;
+}
+
+html[data-viewport-mode="mobile"] .occ-apple-edge-back {
+  position: fixed;
+  top: 50%;
+  left: 8px;
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 42px;
+  padding: 0 14px 0 10px;
+  border: var(--occ-control-border, 1px solid var(--lg-card-border));
+  border-radius: var(--occ-radius-pill, 999px);
+  background: var(--lg-card-elevated);
+  color: var(--occ-text);
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+html[data-viewport-mode="mobile"] .occ-apple-edge-back.is-ready {
+  border-color: var(--occ-mint, #4CC88E);
+  color: var(--occ-mint, #4CC88E);
+}
+
+html[data-viewport-mode="mobile"] .occ-apple-spotlight-pull {
+  position: fixed;
+  top: calc(10px + env(safe-area-inset-top, 0px));
+  left: 50%;
+  z-index: 95;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 16px;
+  border: var(--occ-control-border, 1px solid var(--lg-card-border));
+  border-radius: var(--occ-radius-pill, 999px);
+  background: var(--lg-card-elevated);
+  color: var(--occ-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+html[data-viewport-mode="mobile"] .occ-apple-spotlight-pull.is-ready {
+  border-color: var(--occ-mint, #4CC88E);
+  color: var(--occ-mint, #4CC88E);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-viewport-mode="mobile"] .occ-mobile-tabbar,
+  html[data-viewport-mode="mobile"] .occ-mobile-tab-lens,
+  html[data-viewport-mode="mobile"] .occ-mobile-tab,
+  html[data-viewport-mode="mobile"] .occ button,
+  html[data-viewport-mode="mobile"] .occ-apple-edge-back,
+  html[data-viewport-mode="mobile"] .occ-apple-spotlight-pull {
+    transition: none !important;
+    animation: none !important;
+  }
+}

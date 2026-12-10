@@ -1,0 +1,81 @@
+{
+  "version": "2.0.0",
+  "model": "caps2-geovol-tanh",
+  "accuracy": {
+    "kBase": 0.0024032533699970167,
+    "alpha": -0.14151438632877605,
+    "d0": 0.011153918973097603,
+    "sigma": 0.064628428960841,
+    "sigmaAlpha": -0.0017671051085032187,
+    "gamma": 0.8822017574147673,
+    "geoEps": 11.933185693667472,
+    "wVol": 0.051931096995409945,
+    "volFloor": 0.3492794188852538,
+    "volWindow": 4,
+    "mateDropFloor": 0.02,
+    "includeBookAs100": true,
+    "fastModeAdjustment": {
+      "scale": 0.9705759723913998,
+      "bias": 0.7633700819484324
+    }
+  },
+  "baseline": {
+    "eloMin": 400,
+    "eloMax": 2800,
+    "eloCenter": 1500,
+    "eloScale": 1000,
+    "poly": [
+      76.96507045772688,
+      6.661269006502594,
+      -0.9505464859920952,
+      1.993473491558857
+    ],
+    "timeClassOffsets": {
+      "rapid": {
+        "offset": 0.0,
+        "slope": 0.0
+      },
+      "blitz": {
+        "offset": -1.1395709871481021,
+        "slope": -1.0161877970418056
+      },
+      "bullet": {
+        "offset": -3.9359443695681975,
+        "slope": -2.9122087489321165
+      },
+      "daily": {
+        "offset": 6.110328374040961,
+        "slope": 11.366654694337583
+      }
+    },
+    "fitSides": 6586,
+    "fitMae": 8.545
+  },
+  "gameRating": {
+    "beta0": 40.75960516669368,
+    "amp": 829.4044492357153,
+    "accShift": -1.6542371293642593,
+    "accScale": 14.861659270714808,
+    "betaOpp": 0.3036209801317623,
+    "betaRes": 25.28192855825593,
+    "clampDelta": 850.0,
+    "roundStep": 50,
+    "minRating": 100.0,
+    "maxRating": 3500.0
+  },
+  "validation": {
+    "pubapiCaps2MinYear": 2023,
+    "pubapiTotalGames": 3293,
+    "pubapiEvaluatedGames": 167,
+    "pubapiAccuracyMae": 2.964,
+    "pubapiAccuracyPearsonR": 0.9487,
+    "official19AccuracyMae": 3.314,
+    "official19AccuracyPearsonR": 0.9547,
+    "official19FastModeAccuracyMae": 3.986,
+    "official19FastModeAccuracyPearsonR": 0.9371,
+    "official19GameRatingLogoMaeFromOfficialAcc": 53.95,
+    "official19GameRatingLogoPearsonRFromOfficialAcc": 0.9799,
+    "official19GameRatingLogoMaeEndToEnd": 114.47,
+    "official19GameRatingLogoPearsonREndToEnd": 0.9497
+  }
+}

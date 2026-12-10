@@ -1,0 +1,18 @@
+/* Styles for the data-driven Daily plan and Chess DNA report additions.
+   Owned by the training track and imported from pages/insights.jsx so the
+   shared styles.css stays untouched. */
+
+.daily-task-time {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border: 1px solid var(--stroke);
+  border-radius: var(--occ-radius-pill, 999px);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.trend.experimental { color: var(--clr-mistake); }

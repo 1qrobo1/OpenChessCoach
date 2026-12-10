@@ -148,9 +148,26 @@ test('classifies moves using the shared centipawn thresholds', () => {
     mistakeCentipawnLoss: 250,
     blunderWinningPositionCp: 200,
     blunderAfterMoveCp: 50,
+    blunderMaterialLossCp: 100,
     onlyMoveAlternativeGapCp: 100,
     greatAlternativeGapCp: 50,
-    criticalPositionCp: 250
+    criticalPositionCp: 250,
+    missWinPercentBefore: 0.95,
+    missWinPercentAfter: 0.60,
+    brilliant: {
+      minimumSacrificeCp: 100,
+      maxWinProbabilityGap: 0.05,
+      maxCentipawnLoss: 60,
+      maxWinPercentBefore: 0.90,
+      minWinPercentAfter: 0.70,
+      maxPerGame: 2,
+      minMultiPvLines: 2,
+      maxCaptureSequencePlies: 8
+    },
+    stability: {
+      onlyMoveCentipawnTolerance: 30,
+      brilliantRequiresTwoDepthConfirmation: true
+    }
   });
   const record = { color: 'w', uci: 'a2a3', san: 'a3', prevFen: 'position w', fen: 'position b' };
   const classifyLoss = (centipawnLoss) => classifyMove(record, 20, [record], {

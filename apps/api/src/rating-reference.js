@@ -11,19 +11,19 @@ const LOOKUP_PATH = path.join(DATA_DIRECTORY, PHASE_MODE ? 'rating-pilot-rapid-3
 const MEAN_LOOKUP_PATH = path.join(DATA_DIRECTORY, 'rating-pilot-rapid-300-lookup.json');
 const RESULTS_PATH = path.join(DATA_DIRECTORY, PHASE_MODE ? 'rating-pilot-rapid-300-phase-reference.json' : 'rating-pilot-rapid-300-reference.json');
 const PROGRESS_PATH = path.join(DATA_DIRECTORY, PHASE_MODE ? 'rating-pilot-rapid-300-phase-reference-progress.json' : 'rating-pilot-rapid-300-reference-progress.json');
-const ARCHIVE_URL = 'https://api.chess.com/pub/player/1qschool1/games/2026/09';
+const ARCHIVE_URL = 'https://api.chess.com/pub/player/fixture-player-one/games/2026/09';
 const REFERENCES = [
   {
     gameId: '184162913840',
-    game: '1qschool1 vs Kalrav_OP',
-    white: { name: '1qschool1', actualRating: 1184, chessComEstimate: [1700, 1700] },
+    game: 'fixture-player-one vs Kalrav_OP',
+    white: { name: 'fixture-player-one', actualRating: 1184, chessComEstimate: [1700, 1700] },
     black: { name: 'Kalrav_OP', actualRating: 1161, chessComEstimate: [1800, 1800] }
   },
   {
     gameId: '184269272974',
-    game: 'nityam19 vs 1qschool1',
+    game: 'nityam19 vs fixture-player-one',
     white: { name: 'nityam19', actualRating: 1145, chessComEstimate: [1600, 1700] },
-    black: { name: '1qschool1', actualRating: 1139, chessComEstimate: [1700, 1800] }
+    black: { name: 'fixture-player-one', actualRating: 1139, chessComEstimate: [1700, 1800] }
   }
 ];
 
@@ -57,7 +57,7 @@ function inverseCpl(averageCpl, knots) {
 }
 
 async function main() {
-  if (!engineStatus().available) throw new Error(`Stockfish unavailable: ${engineStatus().path}`);
+  if (!engineStatus().binaryExists) throw new Error(`Stockfish unavailable: ${engineStatus().path}`);
   const lookup = JSON.parse(fs.readFileSync(LOOKUP_PATH, 'utf8'));
   const meanLookup = PHASE_MODE ? JSON.parse(fs.readFileSync(MEAN_LOOKUP_PATH, 'utf8')) : null;
   const response = await fetch(ARCHIVE_URL, { headers: { 'User-Agent': 'OpenChessCoach rating validation' } });

@@ -24,7 +24,7 @@ async function withServer(handler) {
 
 test(
   'review route degrades gracefully when RATING_MODEL_PATH points at a missing model file',
-  { skip: !engineStatus().available, timeout: 30000 },
+  { skip: !engineStatus().binaryExists, timeout: 30000 },
   async () => {
     await withServer(async (baseUrl) => {
       const response = await fetch(`${baseUrl}/api/review`, {

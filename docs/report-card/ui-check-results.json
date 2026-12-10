@@ -1,0 +1,76 @@
+{
+  "base": "http://127.0.0.1:5173",
+  "steps": [
+    {
+      "name": "sidebar navigation",
+      "url": "/report",
+      "title": "Report card — OpenChess Coach"
+    },
+    {
+      "name": "dimensions rendered",
+      "cards": 6,
+      "metric": "Games 962"
+    },
+    {
+      "name": "time-control filter",
+      "before": "Games 962",
+      "after": "Games 253",
+      "ariaPressed": "true"
+    },
+    {
+      "name": "evidence collapsed by default",
+      "hiddenAttribute": true,
+      "display": "none",
+      "visibleItems": 0
+    },
+    {
+      "name": "evidence toggle by keyboard",
+      "focusedLabel": "Show evidence (3)",
+      "ariaExpanded": "true",
+      "label": "Hide evidence (3)",
+      "hiddenAttribute": false,
+      "visibleItems": 3
+    },
+    {
+      "name": "copy FEN",
+      "status": "Copied to clipboard",
+      "clipboardPrefix": "rnb1k1nr/pppp1ppp/1b6/1N2N3/8/5QP1/PPPP1"
+    },
+    {
+      "name": "mobile layout",
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "columns": "282px",
+      "offenders": [
+        {
+          "tag": "TABLE",
+          "cls": "rc-table",
+          "right": 788
+        },
+        {
+          "tag": "THEAD",
+          "cls": "",
+          "right": 788
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 788
+        },
+        {
+          "tag": "TH",
+          "cls": "",
+          "right": 457
+        },
+        {
+          "tag": "TH",
+          "cls": "",
+          "right": 589
+        }
+      ]
+    }
+  ],
+  "consoleErrors": [
+    "Warning: The tag <%s> is unrecognized in this browser. If you meant to render a React component, start its name with an uppercase letter.%s piece \n    at piece\n    at button\n    at div\n    at div\n    "
+  ]
+}

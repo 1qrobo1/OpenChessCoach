@@ -28,10 +28,10 @@ const BANDS = [
   { label: '2200-2399', min: 2200, max: 2399 }
 ];
 const REFERENCES = [
-  { gameId: '184162913840', game: 'Game 1: 1qschool1 vs Kalrav_OP', white: { name: '1qschool1', rating: 1184, estimate: [1700, 1700] }, black: { name: 'Kalrav_OP', rating: 1161, estimate: [1800, 1800] } },
-  { gameId: '184269272974', game: 'Game 2: nityam19 vs 1qschool1', white: { name: 'nityam19', rating: 1145, estimate: [1600, 1700] }, black: { name: '1qschool1', rating: 1139, estimate: [1700, 1800] } },
-  { game: 'Game 3: 1qschool1 vs KBNAIDU', white: { name: '1qschool1', rating: 1155, estimate: [500, 500] }, black: { name: 'KBNAIDU', rating: 1152, estimate: [400, 400] } },
-  { game: 'Game 4: 1qschool1 vs Sarkogian2', white: { name: '1qschool1', rating: 1201, estimate: [1350, 1350] }, black: { name: 'Sarkogian2', rating: 1165, estimate: [650, 650] } }
+  { gameId: '184162913840', game: 'Game 1: fixture-player-one vs Kalrav_OP', white: { name: 'fixture-player-one', rating: 1184, estimate: [1700, 1700] }, black: { name: 'Kalrav_OP', rating: 1161, estimate: [1800, 1800] } },
+  { gameId: '184269272974', game: 'Game 2: nityam19 vs fixture-player-one', white: { name: 'nityam19', rating: 1145, estimate: [1600, 1700] }, black: { name: 'fixture-player-one', rating: 1139, estimate: [1700, 1800] } },
+  { game: 'Game 3: fixture-player-one vs KBNAIDU', white: { name: 'fixture-player-one', rating: 1155, estimate: [500, 500] }, black: { name: 'KBNAIDU', rating: 1152, estimate: [400, 400] } },
+  { game: 'Game 4: fixture-player-one vs Sarkogian2', white: { name: 'fixture-player-one', rating: 1201, estimate: [1350, 1350] }, black: { name: 'Sarkogian2', rating: 1165, estimate: [650, 650] } }
 ];
 
 function playerGameAccuracy(perMoveCpl, color) {

@@ -1,0 +1,12 @@
+[Event "OpenChessCoach training fixture"]
+[Site "Local fixture game"]
+[Date "2026.10.20"]
+[Round "1"]
+[White "FixturePlayer"]
+[Black "TrainingOpponent"]
+[Result "1-0"]
+[WhiteElo "1500"]
+[BlackElo "1450"]
+[TimeControl "300+2"]
+
+1. e4 {[%clk 0:04:59]} e5 {[%clk 0:04:56]} 2. Nf3 {[%clk 0:04:53]} Nc6 {[%clk 0:04:50]} 3. Bc4 {[%clk 0:04:47]} Nf6 {[%clk 0:04:44]} 4. a3 {[%clk 0:04:41]} Nxe4 {[%clk 0:04:38]} 5. d4 {[%clk 0:04:35]} exd4 {[%clk 0:04:32]} 6. Nxd4 {[%clk 0:04:29]} Nc5 {[%clk 0:04:26]} 7. Be3 {[%clk 0:04:23]} Be7 {[%clk 0:04:20]} 8. Qd2 {[%clk 0:04:17]} Rb8 {[%clk 0:04:14]} 1-0

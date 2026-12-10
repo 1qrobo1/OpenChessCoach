@@ -1,0 +1,719 @@
+/* Workspace UI Consistency Layer
+ * Unifies hero proportions, removes dated thick left accent bars, fits Puzzles
+ * cleanly above the fold on 1440x900, and harmonizes controls across workspaces. */
+
+/* 1. Eliminate thick left vertical accent stripe on .hero across all workspaces */
+.occ.app-shell:not(.review-app) .page > .hero::before,
+.page > .hero::before {
+  display: none;
+}
+
+.occ.app-shell:not(.review-app) .page > .hero,
+.page > .hero {
+  padding: 10px 0 14px;
+  gap: 18px;
+  align-items: center;
+}
+
+.occ.app-shell:not(.review-app) .page > .hero h1,
+.occ.app-shell:not(.review-app) .page > .hero h2,
+.page > .hero h1,
+.page > .hero h2 {
+  max-width: 28ch;
+  margin: 4px 0 5px;
+  font-size: clamp(22px, 2.3vw, 32px);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.occ.app-shell:not(.review-app) .page > .hero p,
+.page > .hero p {
+  font-size: 13px;
+  line-height: 1.48;
+}
+
+.occ.app-shell:not(.review-app) .page > .hero .eyebrow::before,
+.page > .hero .eyebrow::before {
+  display: none;
+}
+
+:root {
+  --occ-desktop-board-size: min(560px, calc(100dvh - 200px));
+}
+
+/* 2. Training & Openings workspaces: compact vertical rhythm so full 8x8 boards
+   fit cleanly above the 900px desktop fold without clipping or excessive scroll. */
+.occ.app-shell:not(.review-app) .puzzle-page {
+  padding-top: 10px;
+  padding-bottom: 20px;
+  gap: 10px;
+}
+
+.occ.app-shell:not(.review-app) .puzzle-page > .hero.training-hero {
+  min-height: 0;
+  padding: 2px 0 8px;
+}
+
+.occ.app-shell:not(.review-app) .puzzle-page > .hero.training-hero h1,
+.occ.app-shell:not(.review-app) .puzzle-page > .hero.training-hero h2 {
+  font-size: clamp(22px, 2.1vw, 28px);
+}
+
+.occ.app-shell:not(.review-app) .puzzle-page > .hero .puzzle-rating {
+  width: auto;
+  min-width: 340px;
+  padding: 6px 0 6px 24px;
+  gap: 4px 12px;
+}
+
+.occ.app-shell:not(.review-app) .puzzle-page > .hero .puzzle-rating strong {
+  font-size: 40px;
+}
+
+.occ.app-shell:not(.review-app) .puzzle-page > .hero .puzzle-rating .puzzle-source-toggle {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.occ.app-shell:not(.review-app) .puzzle-page > .hero .puzzle-rating .puzzle-source-toggle button {
+  grid-column: auto;
+  margin-top: 0;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  padding: 0 11px;
+}
+
+.occ.app-shell:not(.review-app) .puzzle-page .puzzle-panel,
+.occ.app-shell:not(.review-app) .puzzle-page .panel.puzzle-stage {
+  padding: 14px 18px;
+}
+
+.occ.app-shell:not(.review-app) .puzzle-page .woodpecker-v2 {
+  gap: 6px;
+  padding: 10px 14px;
+}
+
+.occ.app-shell:not(.review-app) .puzzle-page .woodpecker-v2-time {
+  font-size: 24px;
+}
+
+.occ.app-shell:not(.review-app) .puzzle-page .woodpecker-v2-time small {
+  font-size: 14px;
+}
+
+.occ.app-shell:not(.review-app) .puzzle-page:has(.woodpecker-v2) {
+  padding-top: 8px;
+  padding-bottom: 16px;
+  gap: 8px;
+}
+
+.occ.app-shell:not(.review-app) .puzzle-page:has(.woodpecker-v2) > .hero.training-hero {
+  padding: 2px 0 4px;
+}
+
+.occ.app-shell:not(.review-app) .puzzle-page:has(.woodpecker-v2) > .hero.training-hero h1 {
+  font-size: clamp(20px, 1.9vw, 24px);
+  margin: 2px 0;
+}
+
+.occ.app-shell:not(.review-app) .puzzle-page:has(.woodpecker-v2) > .hero.training-hero p {
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+
+.occ.app-shell:not(.review-app) .puzzle-page:has(.woodpecker-v2) .woodpecker-v2 {
+  padding: 8px 14px;
+  gap: 5px;
+}
+
+.occ.app-shell:not(.review-app) .puzzle-page:has(.woodpecker-v2) .woodpecker-v2-time {
+  font-size: 20px;
+}
+
+.occ.app-shell:not(.review-app) .puzzle-page:has(.woodpecker-v2) .puzzle-session {
+  padding: 10px 16px 12px;
+  gap: 8px;
+}
+
+.occ.app-shell:not(.review-app) .puzzle-page:has(.woodpecker-v2) .puzzle-session-head h3 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.occ.app-shell:not(.review-app) .puzzle-page:has(.woodpecker-v2) .training-meta {
+  padding: 4px 0;
+}
+
+.occ.app-shell:not(.review-app) .puzzle-page:has(.woodpecker-v2) .training-board {
+  width: min(var(--occ-desktop-board-size, 560px), 100%);
+  min-width: 340px;
+  max-width: 100%;
+}
+
+.occ.app-shell:not(.review-app) .puzzle-page:has(.woodpecker-v2) .training-board .board-wrap,
+.occ.app-shell:not(.review-app) .puzzle-page:has(.woodpecker-v2) .puzzle-board-col .board-wrap,
+.occ.app-shell:not(.review-app) .puzzle-page:has(.woodpecker-v2) .puzzle-solver-board .board-wrap {
+  --board-size: min(var(--occ-desktop-board-size, 560px), 100%);
+  max-width: var(--board-size);
+}
+
+.occ.app-shell:not(.review-app) .puzzle-page .blunder-repeat-bar {
+  padding: 10px 14px;
+}
+
+.occ.app-shell:not(.review-app) .puzzle-page .training-board,
+.occ.app-shell:not(.review-app) .puzzle-page .puzzle-board-col .board-wrap,
+.occ.app-shell:not(.review-app) .puzzle-page .puzzle-solver-board .board-wrap,
+.occ.app-shell:not(.review-app) .puzzle-page .shield-v2-board .board-wrap,
+.occ.app-shell:not(.review-app) .puzzle-page .blunder-fix-v2-board .board-wrap {
+  --board-size: min(var(--occ-desktop-board-size, 560px), 100%);
+  max-width: var(--board-size);
+}
+
+.occ.app-shell:not(.review-app) .openings-page,
+.occ.app-shell:not(.review-app) .opening-page {
+  padding-top: 16px;
+  gap: 16px;
+}
+
+.occ.app-shell:not(.review-app) .openings-page .opening-stage .board-wrap,
+.occ.app-shell:not(.review-app) .openings-page .listudy-board-col .board-wrap,
+.occ.app-shell:not(.review-app) .opening-page .opening-study-board .board-wrap,
+.occ.app-shell:not(.review-app) .opening-page .listudy-board-col .board-wrap {
+  --board-size: min(var(--occ-desktop-board-size, 560px), 100%);
+  max-width: var(--board-size);
+}
+
+/* Guarantee ZERO mobile-only artifacts ever appear on desktop viewports */
+html[data-viewport-mode="desktop"] .puzzle-mobile-hud,
+html[data-viewport-mode="desktop"] .occ-mobile-tabbar,
+html[data-viewport-mode="desktop"] .occ-palette-mobile-head,
+html[data-viewport-mode="desktop"] .occ-palette-drag-zone,
+html[data-viewport-mode="desktop"] .occ-apple-edge-back,
+html[data-viewport-mode="desktop"] .occ-apple-spotlight-pull {
+  display: none !important;
+}
+
+/* Remove nested subcard boxes on Puzzles (desktop & mobile) — use clean whitespace + hairlines */
+.occ.app-shell:not(.review-app) .puzzle-page .puzzle-session .puzzle-coach {
+  border: 0 !important;
+  border-left: 1px solid var(--occ-line, #272A2F) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 6px 0 6px 22px !important;
+}
+
+.occ.app-shell:not(.review-app) .puzzle-page .puzzle-session .training-meta {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 4px 0 !important;
+}
+
+.occ.app-shell:not(.review-app) .puzzle-page .puzzle-session .puzzle-wrong,
+.occ.app-shell:not(.review-app) .puzzle-page .puzzle-session .puzzle-hint {
+  border: 0 !important;
+  border-top: 1px solid var(--occ-line, #272A2F) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 10px 0 2px !important;
+}
+
+@media (max-width: 860px) {
+  .occ.app-shell:not(.review-app) .puzzle-page .puzzle-session .puzzle-coach {
+    border-left: 0 !important;
+    padding: 6px 4px 12px !important;
+  }
+}
+
+/* Generous card-to-card spacing on Desktop Dashboard & Game Review */
+.occ .dash.dash-desktop {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.occ .dash-grid.dash-grid-hero,
+.occ .dash-grid.dash-grid-analytics {
+  gap: 20px !important;
+}
+
+.occ .review-summary-screen .review-summary-grid {
+  gap: 20px !important;
+}
+
+.occ .review-summary-screen .review-summary-tab-body {
+  gap: 16px !important;
+}
+
+.occ .review-summary-key-moments.is-tabbed {
+  gap: 12px !important;
+}
+
+/* 3. Openings: compact summary bar + clean unboxed deck metadata (zero pill badges) */
+.occ .listudy-hub-header.is-compact-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+}
+
+.occ .listudy-hub-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.occ .listudy-hub-title strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--occ-text);
+}
+
+.occ .listudy-hub-title span {
+  font-size: 12.5px;
+  color: var(--occ-muted);
+}
+
+.occ .listudy-deck-meta .opening-side-tag {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--occ-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.occ .listudy-deck-meta .opening-side-tag.is-w {
+  color: var(--occ-text);
+}
+
+/* 4. Dashboard Pick Up quick actions & Courses/Resources card CTA alignment */
+.dash-pickup-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.dash-pickup-actions .dash-ghost {
+  flex: 1 1 auto;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.occ .opening-grid .opening-card,
+.occ .resources-grid .opening-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.occ .opening-grid .opening-card .button-row,
+.occ .resources-grid .opening-card .button-row,
+.occ .opening-grid .opening-card > a,
+.occ .resources-grid .opening-card > a {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+/* 5. Analysis desktop sidebar select consistency & quiet status indicator */
+.ab-controls-grid select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+    linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+  background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 26px;
+}
+
+.ab-status-dot {
+  display: none;
+}
+
+/* 6. Pass 1 Foundation — Theme-Driven Surfaces, Borders, Primary CTAs & Tabular Numerals
+ * Keeps Obsidian Default (forest-club + solid) 100% shadow-free with 1px #272A2F hairlines,
+ * while letting every Style Studio theme drive its own borders, shadows, bevels, and CTA finishes. */
+[data-ui-style="forest-club"][data-ui-glass="solid"] .occ *,
+[data-ui-style="forest-club"][data-ui-glass="solid"] .occ *::before,
+[data-ui-style="forest-club"][data-ui-glass="solid"] .occ *::after {
+  box-shadow: none;
+}
+
+.occ .hero,
+.occ .panel,
+.occ .report,
+.occ .dash-card,
+.occ .occ-menu,
+.occ .occ-popover,
+.occ .occ-item-popover,
+.occ .occ-palette,
+.occ .pgn-modal,
+.occ .gr-dialog,
+.occ .review-summary-side,
+.occ .analysis-panel,
+.occ .board-appearance-popover,
+.occ .analysis-shortcuts-popover,
+.occ .eval-graph-tooltip,
+.occ .review-source-tooltip {
+  border: var(--occ-card-border, 1px solid var(--occ-line, #272A2F));
+  box-shadow: var(--occ-card-shadow, none);
+  border-radius: var(--occ-radius-tile, 12px);
+}
+
+.occ .primary,
+.occ .occ-button-primary,
+.occ .dash-start,
+.occ .dash-puzzle-cta,
+.occ .gr-primary,
+.occ .sp-action-btn.is-primary,
+.occ .cmd-module-btn.is-primary {
+  background: var(--occ-primary-bg, var(--occ-mint, #4CC88E));
+  color: var(--occ-primary-color, var(--occ-mint-ink, #090A0B));
+  border: var(--occ-primary-border, 1px solid transparent);
+  box-shadow: var(--occ-primary-shadow, none);
+  border-radius: var(--occ-radius-control, 8px);
+}
+
+/* Tabular numerals across every Elo, clock, accuracy percentage, and engine evaluation */
+.occ .rating-pill,
+.occ .occ-rating,
+.occ .occ-account-item-rating,
+.occ .dash-numbers-row strong,
+.occ .dash-puzzle-rating,
+.occ .dash-weak-row strong,
+.occ .dash-task-minutes,
+.occ .dash-task-number,
+.occ .summary-accuracy-value,
+.occ .summary-count,
+.occ .summary-game-rating-value,
+.occ .summary-key-moment small,
+.occ .review-summary-player small,
+.occ .eval-bar-label,
+.occ .analysis-eval-value,
+.occ .analysis-player-rating,
+.occ .analysis-coach-eval,
+.occ .analysis-key-evals,
+.occ .analysis-tab-count,
+.occ .analysis-mobile-eval-shift,
+.occ .ab-eval-readout,
+.occ .ab-mobile-eval-badge,
+.occ .ab-line-score,
+.occ .maia-move-pct,
+.occ .maia-tag.is-score,
+.occ .puzzle-sequence-clock,
+.occ .puzzle-rating,
+.occ .puzzle-rating strong,
+.occ .woodpecker-v2-time,
+.occ .drill-time,
+.occ .drill-average strong,
+.occ .dna-deep-elo-num,
+.occ .dna-row-score,
+.occ .dna-sample strong,
+.occ .dna-delta,
+.occ .sp-bot-pill-elo,
+.occ .ri-principle-score-wrap,
+.occ .ri-legend-num,
+.occ .gr-game-rating,
+.occ .gr-game-accuracy,
+.occ .gr-game-elo,
+.occ .gr-game-clock,
+.occ .move-score strong,
+.occ .stats-value,
+.occ .stats-count,
+.occ .metric strong,
+.occ .eval-graph-tooltip strong {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Global Navigation: strip fills/borders from inactive tabs; L2 + 1px hairline border only on active */
+.occ .occ-bar-items .occ-pill:not(.is-active):not([aria-current="page"]):not(.is-open),
+.occ .occ-bar-items .occ-folder > .occ-pill:not(.is-active):not([aria-current="page"]):not(.is-open) {
+  background: transparent;
+  border-color: transparent;
+}
+
+.occ .occ-bar-items .occ-pill.is-active,
+.occ .occ-bar-items .occ-pill[aria-current="page"],
+.occ .occ-bar-items .occ-folder > .occ-pill.is-active,
+.occ .occ-bar-items .occ-folder > .occ-pill[aria-current="page"] {
+  background: var(--occ-tile-2, #17181B);
+  border-color: var(--occ-line, #272A2F);
+  color: var(--occ-text, #EDEDED);
+}
+
+.occ .occ-bar-items .occ-pill.is-active svg,
+.occ .occ-bar-items .occ-pill[aria-current="page"] svg {
+  color: var(--occ-mint, #4CC88E);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .occ .occ-bar-items .occ-pill:hover:not(.is-active):not([aria-current="page"]) {
+    background: var(--occ-tile-2, #17181B);
+    border-color: transparent;
+    color: var(--occ-text, #EDEDED);
+  }
+}
+
+/* 7. Interactive Target Ergonomics — 36px desktop minimum, 44px mobile minimum
+ * Ensures sidebar links, segmented tabs, DNA filter pills, puzzle mode controls,
+ * and board utility buttons meet accessible pointer and touch target standards. */
+.occ .occ-sidebar-link,
+.occ .occ-sidebar-rating,
+.occ .puzzle-mode-tabs button,
+.occ .training-mode-tabs button,
+.occ .dna-v2-seg button,
+.occ .dna-filter-pill,
+.occ .dna-subnav-btn,
+.occ .dna-tactics-tab,
+.occ .dna-tab,
+.occ .opening-mode-tabs button,
+.occ .puzzles-external-card .external-link {
+  min-height: 36px;
+}
+
+.occ .board-toolbar button,
+.occ .puzzle-board-actions button,
+.occ .board-footer button,
+.occ .board-footer-actions button,
+.occ .board-appearance-trigger {
+  min-width: 36px;
+  min-height: 36px;
+}
+
+html[data-viewport-mode="mobile"] {
+  .occ .dna-v2-seg button,
+  .occ .gr-sync,
+  .occ .puzzles-external-card .external-link {
+    min-height: 44px;
+  }
+
+  .occ .board-toolbar button,
+  .occ .board-footer button,
+  .occ .board-footer-actions button,
+  .occ .board-footer-actions .board-appearance-trigger,
+  .occ .board-appearance-control .board-appearance-trigger {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    width: 44px !important;
+    height: 44px !important;
+  }
+
+  /* Keep puzzle / drill footer strip compact so board + verdict + actions fit with zero vertical scroll */
+  .occ .puzzle-page .board-footer button,
+  .occ .puzzle-page .board-footer-actions button,
+  .occ .puzzle-page .board-footer-actions .board-appearance-trigger,
+  .occ .puzzle-page .puzzle-board-actions button,
+  .occ .training-page .board-footer button,
+  .occ .training-page .board-footer-actions button,
+  .occ .training-page .board-footer-actions .board-appearance-trigger {
+    min-width: 34px !important;
+    min-height: 34px !important;
+    width: 34px !important;
+    height: 34px !important;
+  }
+}
+
+/* 8. Universal Tactile Button Press & Page-to-Page Transition Motion
+ * - Gives every interactive button a crisp, consistent press compression and
+ *   spring recovery without double-scaling or shifting board geometry.
+ * - Animates buttons cleanly into view on page-to-page route transitions while
+ *   keeping Ctrl+K command palette and arrow-key move-list stepping instant. */
+@keyframes occ-btn-page-enter {
+  0% {
+    opacity: 0;
+    translate: 0 8px;
+    scale: 0.95;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes occ-nav-active-arrive {
+  0% {
+    scale: 0.95;
+  }
+  60% {
+    scale: 1.02;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+.occ.app-shell button:not(:disabled),
+.occ.app-shell [role="button"]:not([aria-disabled="true"]),
+.occ.app-shell a.primary,
+.occ.app-shell a.secondary,
+.occ.app-shell a.dash-start,
+.occ.app-shell a.dash-puzzle-cta {
+  transition-property: background-color, border-color, color, opacity, filter, transform, scale, translate;
+  transition-duration: 150ms, 150ms, 150ms, 150ms, 130ms, 180ms, 180ms, 180ms;
+  transition-timing-function:
+    var(--occ-ease-out, cubic-bezier(.23, 1, .32, 1)),
+    var(--occ-ease-out, cubic-bezier(.23, 1, .32, 1)),
+    var(--occ-ease-out, cubic-bezier(.23, 1, .32, 1)),
+    var(--occ-ease-out, cubic-bezier(.23, 1, .32, 1)),
+    var(--occ-ease-out, cubic-bezier(.23, 1, .32, 1)),
+    var(--occ-ease-spring, cubic-bezier(0.22, 1.4, 0.36, 1)),
+    var(--occ-ease-spring, cubic-bezier(0.22, 1.4, 0.36, 1)),
+    var(--occ-ease-spring, cubic-bezier(0.22, 1.4, 0.36, 1));
+}
+
+.occ.app-shell button:not(:disabled):active,
+.occ.app-shell [role="button"]:not([aria-disabled="true"]):active,
+.occ.app-shell a.primary:active,
+.occ.app-shell a.secondary:active,
+.occ.app-shell a.dash-start:active,
+.occ.app-shell a.dash-puzzle-cta:active {
+  transform: none !important;
+  scale: 0.96;
+  translate: 0 1px;
+  filter: brightness(0.95);
+  transition-duration: 75ms;
+}
+
+.occ .workspace-screen button:not(.move-entry):not(.pgn-move):not(.ab-move-cell):not(.strip-move):not(.square),
+.occ .workspace-screen a.primary,
+.occ .workspace-screen a.secondary,
+.occ .workspace-screen a.dash-start,
+.occ .workspace-screen a.dash-puzzle-cta,
+.occ .occ-export-toast-cta {
+  animation-name: occ-btn-page-enter;
+  animation-duration: 240ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: backwards;
+  animation-delay: 20ms;
+}
+
+.occ .workspace-screen button:not(.move-entry):not(.pgn-move):not(.ab-move-cell):not(.strip-move):not(.square):nth-of-type(2n) {
+  animation-delay: 55ms;
+}
+
+.occ .workspace-screen button:not(.move-entry):not(.pgn-move):not(.ab-move-cell):not(.strip-move):not(.square):nth-of-type(3n) {
+  animation-delay: 85ms;
+}
+
+.occ .workspace-screen button:not(.move-entry):not(.pgn-move):not(.ab-move-cell):not(.strip-move):not(.square):nth-of-type(4n) {
+  animation-delay: 115ms;
+}
+
+.occ .occ-sidebar-link.is-active,
+.occ .occ-pill.is-active,
+.occ .occ-pill[aria-current="page"],
+.occ .occ-rail-btn.is-active,
+.occ .occ-dock-item.is-active,
+.occ .occ-mobile-tab.is-active,
+.occ .occ-editorial-tab.is-active {
+  animation: occ-nav-active-arrive 220ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.occ .occ-palette button {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .occ.app-shell button:not(:disabled):active,
+  .occ.app-shell [role="button"]:not([aria-disabled="true"]):active,
+  .occ.app-shell a.primary:active,
+  .occ.app-shell a.secondary:active,
+  .occ.app-shell a.dash-start:active,
+  .occ.app-shell a.dash-puzzle-cta:active {
+    transform: none !important;
+    scale: none !important;
+    translate: none !important;
+    filter: none !important;
+  }
+
+  .occ .workspace-screen button,
+  .occ .workspace-screen a.primary,
+  .occ .workspace-screen a.secondary,
+  .occ .workspace-screen a.dash-start,
+  .occ .workspace-screen a.dash-puzzle-cta,
+  .occ .occ-export-toast-cta,
+  .occ .occ-sidebar-link.is-active,
+  .occ .occ-pill.is-active,
+  .occ .occ-pill[aria-current="page"],
+  .occ .occ-rail-btn.is-active,
+  .occ .occ-dock-item.is-active,
+  .occ .occ-mobile-tab.is-active,
+  .occ .occ-editorial-tab.is-active {
+    animation: none !important;
+  }
+}
+
+/* 3. Desktop density pass: page headings and library rows carried too much
+   height for the information they show. Keep them compact on wide screens so
+   real content sits higher on every page. Mobile keeps its own scale. */
+@media (min-width: 1001px) {
+  .occ.app-shell:not(.review-app) .page {
+    gap: 14px;
+  }
+
+  .occ.app-shell:not(.review-app) .page > .hero,
+  .occ.app-shell:not(.review-app) .page > .hero.training-hero,
+  .occ.app-shell:not(.review-app) .page > .hero.opening-hero,
+  .occ.app-shell:not(.review-app) .page > .hero.daily-hero {
+    min-height: 0;
+    padding: 6px 0 12px;
+    gap: 14px;
+  }
+
+  .occ.app-shell:not(.review-app) .page > .hero h1,
+  .occ.app-shell:not(.review-app) .page > .hero h2 {
+    max-width: 52ch;
+    margin: 2px 0 4px;
+    font-size: clamp(20px, 1.6vw, 25px);
+    line-height: 1.14;
+    letter-spacing: -.015em;
+  }
+
+  .occ.app-shell:not(.review-app) .page > .hero p {
+    max-width: 96ch;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .occ.app-shell:not(.review-app) .page > .hero .eyebrow {
+    font-size: 10px;
+  }
+
+  /* Every workspace title, not only the .hero ones. Long display headings on
+     Review, Puzzles, Styles, Endgames and the drill pages ate the first screen. */
+  .occ.app-shell main h1 {
+    font-size: clamp(20px, 1.6vw, 25px);
+    line-height: 1.15;
+    letter-spacing: -.015em;
+  }
+
+  .occ.app-shell:not(.review-app) .page .library-row {
+    padding: 12px 18px;
+  }
+
+  .occ.app-shell:not(.review-app) .page .library-row strong {
+    font-size: 17px;
+    line-height: 1.25;
+  }
+
+  .occ.app-shell:not(.review-app) .page .library-row span {
+    margin-top: 3px;
+    font-size: 11px;
+  }
+}
+

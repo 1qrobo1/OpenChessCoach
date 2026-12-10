@@ -119,7 +119,7 @@ test('lichess import aborts when the upstream stream exceeds the size cap', asyn
 
 test(
   'SSE stream emits heartbeat comments before the final event',
-  { skip: !engineStatus().available, timeout: 60000 },
+  { skip: !engineStatus().binaryExists, timeout: 60000 },
   async () => {
     await withServer(async (baseUrl) => {
       const response = await fetch(`${baseUrl}/api/analyze/stream`, {

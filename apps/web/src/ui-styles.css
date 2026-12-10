@@ -1,0 +1,2481 @@
+/* Multi-Style UI/UX Design Systems, 5 Structural Navigation Shells,
+   3 Spacing Densities & Apple Liquid Glass Surface Material Engine.
+   Every visual surface, border, shadow, radius, button finish, input, and font
+   is driven by semantic --occ-* custom properties set on both html[data-ui-style]
+   and [data-ui-style] .occ so zero Obsidian defaults bleed into other themes. */
+
+/* =========================================================================
+   UNIVERSAL ALIAS PROPAGATION (html + body + .occ + portals/modals/toasts)
+   ========================================================================= */
+html[data-ui-style] {
+  background-color: var(--occ-bg, #090A0B);
+  color: var(--occ-text, #EDEDED);
+  font-family: var(--font-sans, "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif);
+}
+
+html[data-ui-style] body {
+  background-color: var(--occ-bg, #090A0B);
+  color: var(--occ-text, #EDEDED);
+  font-family: var(--font-sans, "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif);
+}
+
+html[data-ui-style],
+[data-ui-style] .occ {
+  --occ-surface: var(--occ-tile);
+  --panel: var(--occ-tile);
+  --bg-app: var(--occ-bg);
+  --bg-inset: var(--occ-bg-deep);
+  --bg-deep: var(--occ-bg-deep);
+  --bg-well: var(--occ-bg-deep);
+  --bg-panel: var(--occ-tile);
+  --bg-panel-2: var(--occ-tile);
+  --bg-raise: var(--occ-tile-2);
+  --stroke: var(--occ-line);
+  --stroke-strong: var(--occ-line-strong);
+  --text-hi: var(--occ-text);
+  --text: var(--occ-text);
+  --text-soft: var(--occ-text-soft, var(--occ-text));
+  --text-muted: var(--occ-muted);
+  --text-dim: var(--occ-dim, var(--occ-muted));
+  --accent: var(--occ-mint);
+  --accent-hi: var(--occ-mint);
+  --accent-deep: var(--occ-mint);
+  --accent-tint: var(--occ-mint-tint);
+  --status-ok: var(--occ-mint);
+  --clr-danger: var(--occ-error);
+  --clr-danger-text: var(--occ-error);
+  --radius-xl: var(--occ-radius-tile);
+  --radius-lg: var(--occ-radius-control);
+  --radius-md: var(--occ-radius-sm);
+  --radius-sm: var(--occ-radius-xs);
+  --shadow-sm: var(--occ-control-shadow, none);
+  --shadow-md: var(--occ-card-shadow, none);
+  --shadow-lg: var(--occ-card-shadow, none);
+  --clr-brilliant: #26C2A3;
+  --clr-brilliant-ink: #000000;
+  --clr-great: #5C8BB0;
+  --clr-great-ink: #000000;
+  --clr-only-move: #5B9BD5;
+  --clr-only-move-ink: #000000;
+  --clr-best: #81B64C;
+  --clr-best-ink: #000000;
+  --clr-excellent: #96BC4B;
+  --clr-excellent-ink: #000000;
+  --clr-good: #96AF8B;
+  --clr-good-ink: #000000;
+  --clr-book: #A88865;
+  --clr-book-ink: #000000;
+  --clr-inaccuracy: #F7C631;
+  --clr-inaccuracy-ink: #000000;
+  --clr-mistake: #E6912C;
+  --clr-mistake-ink: #000000;
+  --clr-miss: #FF7769;
+  --clr-miss-ink: #000000;
+  --clr-blunder: #CA3431;
+  --clr-blunder-ink: #FFFFFF;
+}
+
+/* =========================================================================
+   0. OBSIDIAN DEFAULT (Dark — Pure Neutral Obsidian & Brand Mint)
+   ========================================================================= */
+html[data-ui-style="forest-club"],
+[data-ui-style="forest-club"] .occ {
+  --occ-bg: #090A0B;
+  --occ-bg-deep: #090A0B;
+  --occ-tile: #111214;
+  --occ-tile-2: #17181B;
+  --occ-line: #272A2F;
+  --occ-line-strong: #363A42;
+  --occ-text: #EDEDED;
+  --occ-text-soft: #D4D4D8;
+  --occ-muted: #A1A1AA;
+  --occ-dim: #8E929B;
+  --occ-mint: #4CC88E;
+  --occ-mint-ink: #090A0B;
+  --occ-mint-tint: rgba(76, 200, 142, 0.15);
+  --occ-secondary-accent: #7FBBB3;
+  --occ-warn: #F4CA64;
+  --occ-error: #FF7570;
+  --occ-steel: #7FBBB3;
+  --occ-maia: #7A8478;
+  --occ-stockfish: #4CC88E;
+  --occ-radius-tile: 12px;
+  --occ-radius-control: 8px;
+  --occ-radius-sm: 6px;
+  --occ-radius-xs: 4px;
+  --occ-radius-pill: 999px;
+  --occ-radius-sheet: 24px;
+  --occ-border-width: 1px;
+  --occ-card-border: 1px solid #272A2F;
+  --occ-control-border: 1px solid #363A42;
+  --occ-card-shadow: none;
+  --occ-control-shadow: none;
+  --occ-card-bg-image: none;
+  --occ-canvas-bg-image: none;
+  --occ-primary-bg: #4CC88E;
+  --occ-primary-color: #090A0B;
+  --occ-primary-border: 1px solid transparent;
+  --occ-primary-shadow: none;
+  --occ-secondary-bg: #17181B;
+  --occ-secondary-color: #EDEDED;
+  --occ-secondary-border: 1px solid #363A42;
+  --occ-secondary-shadow: none;
+  --occ-eyebrow-color: #8E929B;
+  --occ-heading-shadow: none;
+  --font-display: Fraunces, "Fraunces Soft", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --dna-accent-amber: #4CC88E;
+  --dna-accent-green: #7FBBB3;
+  --glass-tint-rgb: 17, 18, 20;
+  --glass-glow-a: rgba(76, 200, 142, 0.12);
+  --glass-glow-b: rgba(127, 187, 179, 0.06);
+}
+
+/* =========================================================================
+   0b. WARM STUDY / CALM BOTANICAL (Optional Secondary Theme — Everforest)
+   ========================================================================= */
+html[data-ui-style="warm-study"],
+[data-ui-style].theme-warm-study .occ,
+.theme-warm-study .occ,
+.occ.theme-warm-study,
+[data-ui-style="warm-study"] .occ {
+  --occ-bg: #1E2326;
+  --occ-bg-deep: #1E2326;
+  --occ-tile: #272E33;
+  --occ-tile-2: #2E383C;
+  --occ-line: #3A454A;
+  --occ-line-strong: #4A585E;
+  --occ-text: #D3C6AA;
+  --occ-text-soft: #B8B49E;
+  --occ-muted: #98A49B;
+  --occ-dim: #96A394;
+  --occ-mint: #83C092;
+  --occ-mint-ink: #1E2326;
+  --occ-mint-tint: rgba(131, 192, 146, 0.14);
+  --occ-secondary-accent: #7FBBB3;
+  --occ-warn: #DBBC7F;
+  --occ-error: #FF7570;
+  --occ-steel: #7FBBB3;
+  --occ-maia: #7A8478;
+  --occ-stockfish: #83C092;
+  --occ-radius-tile: 12px;
+  --occ-radius-control: 8px;
+  --occ-radius-sm: 6px;
+  --occ-radius-xs: 4px;
+  --occ-radius-pill: 999px;
+  --occ-radius-sheet: 24px;
+  --occ-border-width: 1px;
+  --occ-card-border: 1px solid #3A454A;
+  --occ-control-border: 1px solid #4A585E;
+  --occ-card-shadow: none;
+  --occ-control-shadow: none;
+  --occ-card-bg-image: none;
+  --occ-canvas-bg-image: none;
+  --occ-primary-bg: #83C092;
+  --occ-primary-color: #1E2326;
+  --occ-primary-border: 1px solid transparent;
+  --occ-primary-shadow: none;
+  --occ-secondary-bg: #2E383C;
+  --occ-secondary-color: #D3C6AA;
+  --occ-secondary-border: 1px solid #4A585E;
+  --occ-secondary-shadow: none;
+  --occ-eyebrow-color: #96A394;
+  --occ-heading-shadow: none;
+  --dna-accent-amber: #83C092;
+  --dna-accent-green: #7FBBB3;
+  --glass-tint-rgb: 39, 46, 51;
+  --glass-glow-a: rgba(131, 192, 146, 0.12);
+  --glass-glow-b: rgba(127, 187, 179, 0.06);
+}
+
+/* =========================================================================
+   1. Y2K CYBER CHROME (Dark — Liquid Mercury Metallic & Electric Ice-Cyan)
+   ========================================================================= */
+html[data-ui-style="y2k-chrome"],
+[data-ui-style="y2k-chrome"] .occ {
+  --occ-bg: #0c1018;
+  --occ-bg-deep: #080b11;
+  --occ-tile: #161c28;
+  --occ-tile-2: #202838;
+  --occ-line: rgba(186, 214, 245, 0.28);
+  --occ-line-strong: rgba(214, 234, 255, 0.48);
+  --occ-text: #ecf6ff;
+  --occ-text-soft: #bfd5ec;
+  --occ-muted: #9db4ce;
+  --occ-dim: #829bb8;
+  --occ-mint: #38e8ff;
+  --occ-mint-ink: #04131c;
+  --occ-mint-tint: rgba(56, 232, 255, 0.16);
+  --occ-secondary-accent: #5cffb8;
+  --occ-warn: #5cffb8;
+  --occ-error: #ff5c8a;
+  --occ-radius-tile: 20px;
+  --occ-radius-control: 14px;
+  --occ-radius-sm: 10px;
+  --occ-radius-xs: 6px;
+  --occ-radius-pill: 999px;
+  --occ-radius-sheet: 26px;
+  --occ-border-width: 1px;
+  --occ-card-border: 1px solid rgba(186, 214, 245, 0.34);
+  --occ-control-border: 1px solid rgba(206, 230, 255, 0.36);
+  --occ-card-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(56, 232, 255, 0.18),
+    0 10px 28px rgba(0, 0, 0, 0.36);
+  --occ-control-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 2px 8px rgba(0, 0, 0, 0.24);
+  --occ-card-bg-image: linear-gradient(
+    165deg,
+    rgba(220, 236, 255, 0.16) 0%,
+    rgba(130, 160, 200, 0.05) 38%,
+    rgba(12, 16, 24, 0.18) 100%
+  );
+  --occ-canvas-bg-image:
+    radial-gradient(ellipse 72% 48% at 14% 0%, rgba(56, 232, 255, 0.18), transparent 64%),
+    radial-gradient(ellipse 62% 45% at 88% 92%, rgba(180, 210, 255, 0.14), transparent 64%),
+    linear-gradient(145deg, #151d2c 0%, #0c1018 58%, #0c1724 100%);
+  --occ-primary-bg: linear-gradient(180deg, #9cf5ff 0%, #38e8ff 52%, #1cc7e8 100%);
+  --occ-primary-color: #04131c;
+  --occ-primary-border: 1px solid rgba(255, 255, 255, 0.52);
+  --occ-primary-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 4px 16px rgba(56, 232, 255, 0.28);
+  --occ-secondary-bg: linear-gradient(180deg, rgba(220, 236, 255, 0.14) 0%, rgba(32, 40, 56, 0.92) 100%);
+  --occ-secondary-color: #ecf6ff;
+  --occ-secondary-border: 1px solid rgba(196, 224, 255, 0.34);
+  --occ-secondary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --occ-eyebrow-color: #38e8ff;
+  --occ-heading-shadow: none;
+  --font-display: "Outfit", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Outfit", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, monospace;
+  --dna-accent-amber: #38e8ff;
+  --dna-accent-green: #5cffb8;
+  --glass-tint-rgb: 26, 34, 48;
+  --glass-glow-a: rgba(56, 232, 255, 0.24);
+  --glass-glow-b: rgba(190, 218, 255, 0.16);
+}
+
+/* =========================================================================
+   2. CASSETTE FUTURISM '79 (Dark — Nostromo Olive-Charcoal & Tungsten Amber)
+   ========================================================================= */
+html[data-ui-style="cassette-futurism"],
+[data-ui-style="cassette-futurism"] .occ {
+  --occ-bg: #111411;
+  --occ-bg-deep: #0b0d0b;
+  --occ-tile: #191e19;
+  --occ-tile-2: #222922;
+  --occ-line: #3d4b3d;
+  --occ-line-strong: #566b56;
+  --occ-text: #e7e9df;
+  --occ-text-soft: #c5cdbc;
+  --occ-muted: #9aa796;
+  --occ-dim: #81917d;
+  --occ-mint: #ff9e2c;
+  --occ-mint-ink: #170f03;
+  --occ-mint-tint: rgba(255, 158, 44, 0.16);
+  --occ-secondary-accent: #5ce68a;
+  --occ-warn: #ff9e2c;
+  --occ-error: #f06553;
+  --occ-radius-tile: 4px;
+  --occ-radius-control: 3px;
+  --occ-radius-sm: 2px;
+  --occ-radius-xs: 2px;
+  --occ-radius-pill: 4px;
+  --occ-radius-sheet: 4px;
+  --occ-border-width: 1px;
+  --occ-card-border: 1px solid #3d4b3d;
+  --occ-control-border: 1px solid #4e614e;
+  --occ-card-shadow:
+    inset 0 1px 0 rgba(231, 233, 223, 0.10),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.50);
+  --occ-control-shadow:
+    inset 0 1px 0 rgba(231, 233, 223, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+  --occ-card-bg-image: none;
+  --occ-canvas-bg-image: none;
+  --occ-primary-bg: #ff9e2c;
+  --occ-primary-color: #170f03;
+  --occ-primary-border: 1px solid #ffbd6b;
+  --occ-primary-shadow:
+    inset 0 1px 0 rgba(255, 240, 210, 0.45),
+    inset 0 -2px 0 rgba(120, 62, 0, 0.55);
+  --occ-secondary-bg: #222922;
+  --occ-secondary-color: #e7e9df;
+  --occ-secondary-border: 1px solid #4e614e;
+  --occ-secondary-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+  --occ-eyebrow-color: #5ce68a;
+  --occ-heading-shadow: none;
+  --font-display: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace;
+  --dna-accent-amber: #ff9e2c;
+  --dna-accent-green: #5ce68a;
+  --glass-tint-rgb: 25, 30, 25;
+  --glass-glow-a: rgba(255, 158, 44, 0.14);
+  --glass-glow-b: rgba(92, 230, 138, 0.08);
+}
+
+[data-ui-style="cassette-futurism"] .occ .eyebrow,
+[data-ui-style="cassette-futurism"] .occ .dash-eyebrow,
+[data-ui-style="cassette-futurism"] .occ .occ-set-group-title,
+[data-ui-style="cassette-futurism"] .occ .occ-sidebar-group-title {
+  font-family: var(--font-mono);
+  letter-spacing: 0.14em;
+  color: #5ce68a;
+}
+
+/* =========================================================================
+   3. VAPORWAVE 1994 (Dark — Midnight Plum, Sunset Magenta & Pool Turquoise)
+   ========================================================================= */
+html[data-ui-style="vaporwave-94"],
+[data-ui-style="vaporwave-94"] .occ {
+  --occ-bg: #120a20;
+  --occ-bg-deep: #0b0614;
+  --occ-tile: #1d1133;
+  --occ-tile-2: #281845;
+  --occ-line: rgba(255, 92, 168, 0.30);
+  --occ-line-strong: rgba(46, 230, 214, 0.48);
+  --occ-text: #fceeff;
+  --occ-text-soft: #dfcaf5;
+  --occ-muted: #c0a6db;
+  --occ-dim: #a488c4;
+  --occ-mint: #ff5ca8;
+  --occ-mint-ink: #1a0514;
+  --occ-mint-tint: rgba(255, 92, 168, 0.18);
+  --occ-secondary-accent: #2ee6d6;
+  --occ-warn: #2ee6d6;
+  --occ-error: #ff5c7c;
+  --occ-radius-tile: 14px;
+  --occ-radius-control: 10px;
+  --occ-radius-sm: 8px;
+  --occ-radius-xs: 5px;
+  --occ-radius-pill: 999px;
+  --occ-radius-sheet: 22px;
+  --occ-border-width: 1px;
+  --occ-card-border: 1px solid rgba(255, 92, 168, 0.32);
+  --occ-control-border: 1px solid rgba(46, 230, 214, 0.34);
+  --occ-card-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 10px 28px rgba(8, 2, 20, 0.42);
+  --occ-control-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --occ-card-bg-image: linear-gradient(
+    155deg,
+    rgba(255, 92, 168, 0.08) 0%,
+    rgba(29, 17, 51, 0) 55%,
+    rgba(46, 230, 214, 0.07) 100%
+  );
+  --occ-canvas-bg-image:
+    radial-gradient(ellipse 75% 45% at 15% 0%, rgba(255, 92, 168, 0.22), transparent 62%),
+    radial-gradient(ellipse 65% 45% at 88% 100%, rgba(46, 230, 214, 0.18), transparent 64%),
+    linear-gradient(135deg, #120a20 0%, #1d0e36 55%, #111e36 100%);
+  --occ-primary-bg: linear-gradient(180deg, #ff85c0 0%, #ff5ca8 55%, #e63e8c 100%);
+  --occ-primary-color: #1a0514;
+  --occ-primary-border: 1px solid rgba(255, 198, 227, 0.45);
+  --occ-primary-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 4px 16px rgba(255, 92, 168, 0.28);
+  --occ-secondary-bg: #281845;
+  --occ-secondary-color: #fceeff;
+  --occ-secondary-border: 1px solid rgba(46, 230, 214, 0.36);
+  --occ-secondary-shadow: none;
+  --occ-eyebrow-color: #2ee6d6;
+  --occ-heading-shadow: none;
+  --font-display: "Outfit", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Outfit", "Plus Jakarta Sans", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --dna-accent-amber: #ff5ca8;
+  --dna-accent-green: #2ee6d6;
+  --glass-tint-rgb: 34, 19, 60;
+  --glass-glow-a: rgba(255, 92, 168, 0.24);
+  --glass-glow-b: rgba(46, 230, 214, 0.18);
+}
+
+/* =========================================================================
+   4. AMBER CRT PHOSPHOR (Dark — 1983 P3 Amber Terminal + Scanline Grid)
+   ========================================================================= */
+html[data-ui-style="crt-phosphor"],
+[data-ui-style="crt-phosphor"] .occ {
+  --occ-bg: #090703;
+  --occ-bg-deep: #050401;
+  --occ-tile: #141007;
+  --occ-tile-2: #1e170a;
+  --occ-line: #4d3912;
+  --occ-line-strong: #85621e;
+  --occ-text: #ffe6b3;
+  --occ-text-soft: #e6c278;
+  --occ-muted: #c9a152;
+  --occ-dim: #a8833b;
+  --occ-mint: #ffb000;
+  --occ-mint-ink: #140d00;
+  --occ-mint-tint: rgba(255, 176, 0, 0.16);
+  --occ-secondary-accent: #ffd166;
+  --occ-warn: #ffd166;
+  --occ-error: #ff6b4a;
+  --occ-radius-tile: 2px;
+  --occ-radius-control: 2px;
+  --occ-radius-sm: 2px;
+  --occ-radius-xs: 1px;
+  --occ-radius-pill: 2px;
+  --occ-radius-sheet: 2px;
+  --occ-border-width: 1px;
+  --occ-card-border: 1px solid #6e5118;
+  --occ-control-border: 1px solid #85621e;
+  --occ-card-shadow:
+    inset 0 0 18px rgba(255, 176, 0, 0.06),
+    0 0 0 1px rgba(255, 176, 0, 0.12);
+  --occ-control-shadow: inset 0 0 8px rgba(255, 176, 0, 0.08);
+  --occ-card-bg-image: none;
+  --occ-canvas-bg-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 176, 0, 0.045) 0px,
+    rgba(255, 176, 0, 0.045) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  --occ-primary-bg: #ffb000;
+  --occ-primary-color: #140d00;
+  --occ-primary-border: 1px solid #ffd166;
+  --occ-primary-shadow: 0 0 12px rgba(255, 176, 0, 0.28);
+  --occ-secondary-bg: #1e170a;
+  --occ-secondary-color: #ffe6b3;
+  --occ-secondary-border: 1px solid #6e5118;
+  --occ-secondary-shadow: none;
+  --occ-eyebrow-color: #ffb000;
+  --occ-heading-shadow: 0 0 10px rgba(255, 176, 0, 0.28);
+  --font-display: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --dna-accent-amber: #ffb000;
+  --dna-accent-green: #ffd166;
+  --glass-tint-rgb: 20, 16, 7;
+  --glass-glow-a: rgba(255, 176, 0, 0.14);
+  --glass-glow-b: rgba(255, 209, 102, 0.06);
+}
+
+[data-ui-style="crt-phosphor"] .occ h1,
+[data-ui-style="crt-phosphor"] .occ h2,
+[data-ui-style="crt-phosphor"] .occ .occ-brand-word-accent {
+  text-shadow: var(--occ-heading-shadow);
+}
+
+/* =========================================================================
+   5. SOLARPUNK CONSERVATORY (Dark — Botanical Glasshouse & Sunlit Chlorophyll)
+   ========================================================================= */
+html[data-ui-style="solarpunk-botanical"],
+[data-ui-style="solarpunk-botanical"] .occ {
+  --occ-bg: #0a1611;
+  --occ-bg-deep: #06100c;
+  --occ-tile: #12241c;
+  --occ-tile-2: #183126;
+  --occ-line: #274a3a;
+  --occ-line-strong: #396b54;
+  --occ-text: #edf7f1;
+  --occ-text-soft: #c5dfd0;
+  --occ-muted: #9cc0ad;
+  --occ-dim: #80a893;
+  --occ-mint: #52e09b;
+  --occ-mint-ink: #061a10;
+  --occ-mint-tint: rgba(82, 224, 155, 0.16);
+  --occ-secondary-accent: #2dd4bf;
+  --occ-warn: #2dd4bf;
+  --occ-error: #f27c72;
+  --occ-radius-tile: 18px;
+  --occ-radius-control: 12px;
+  --occ-radius-sm: 9px;
+  --occ-radius-xs: 6px;
+  --occ-radius-pill: 999px;
+  --occ-radius-sheet: 24px;
+  --occ-border-width: 1px;
+  --occ-card-border: 1px solid #2e5946;
+  --occ-control-border: 1px solid #396b54;
+  --occ-card-shadow:
+    inset 0 1px 0 rgba(168, 245, 208, 0.16),
+    0 10px 26px rgba(3, 12, 8, 0.34);
+  --occ-control-shadow: inset 0 1px 0 rgba(168, 245, 208, 0.10);
+  --occ-card-bg-image: linear-gradient(
+    160deg,
+    rgba(82, 224, 155, 0.07) 0%,
+    rgba(18, 36, 28, 0) 60%
+  );
+  --occ-canvas-bg-image:
+    radial-gradient(ellipse 70% 48% at 12% 0%, rgba(82, 224, 155, 0.15), transparent 64%),
+    radial-gradient(ellipse 60% 45% at 88% 95%, rgba(45, 212, 191, 0.12), transparent 64%);
+  --occ-primary-bg: linear-gradient(180deg, #74ebb0 0%, #52e09b 56%, #39c983 100%);
+  --occ-primary-color: #061a10;
+  --occ-primary-border: 1px solid rgba(180, 255, 218, 0.42);
+  --occ-primary-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.50),
+    0 4px 14px rgba(82, 224, 155, 0.22);
+  --occ-secondary-bg: #183126;
+  --occ-secondary-color: #edf7f1;
+  --occ-secondary-border: 1px solid #396b54;
+  --occ-secondary-shadow: none;
+  --occ-eyebrow-color: #2dd4bf;
+  --occ-heading-shadow: none;
+  --font-display: Fraunces, Georgia, "Iowan Old Style", serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --dna-accent-amber: #52e09b;
+  --dna-accent-green: #2dd4bf;
+  --glass-tint-rgb: 18, 38, 29;
+  --glass-glow-a: rgba(82, 224, 155, 0.18);
+  --glass-glow-b: rgba(45, 212, 191, 0.12);
+}
+
+/* =========================================================================
+   6. FRUTIGER AERO 2007 (Light — Glossy Aqua Glass & Sunlit Meadow)
+   ========================================================================= */
+html[data-ui-style="frutiger-aero"],
+[data-ui-style="frutiger-aero"] .occ {
+  --occ-bg: #e4f3ff;
+  --occ-bg-deep: #d4ecff;
+  --occ-tile: #ffffff;
+  --occ-tile-2: #edf7ff;
+  --occ-line: #a7d4f2;
+  --occ-line-strong: #6cb7e8;
+  --occ-text: #0b253a;
+  --occ-text-soft: #264d6b;
+  --occ-muted: #355d7a;
+  --occ-dim: #467291;
+  --occ-mint: #0284c7;
+  --occ-mint-ink: #ffffff;
+  --occ-mint-tint: rgba(2, 132, 199, 0.12);
+  --occ-secondary-accent: #059669;
+  --occ-warn: #059669;
+  --occ-error: #dc2626;
+  --occ-radius-tile: 18px;
+  --occ-radius-control: 14px;
+  --occ-radius-sm: 10px;
+  --occ-radius-xs: 6px;
+  --occ-radius-pill: 999px;
+  --occ-radius-sheet: 26px;
+  --occ-border-width: 1px;
+  --occ-card-border: 1px solid #96ccf0;
+  --occ-control-border: 1px solid #7ec0ec;
+  --occ-card-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    0 8px 24px rgba(2, 132, 199, 0.12);
+  --occ-control-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 2px 6px rgba(2, 132, 199, 0.10);
+  --occ-card-bg-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(241, 250, 255, 0.88) 100%
+  );
+  --occ-canvas-bg-image: linear-gradient(180deg, #ccebff 0%, #e4f3ff 52%, #dff8ee 100%);
+  --occ-primary-bg: linear-gradient(180deg, #5fd0ff 0%, #0ea5e9 48%, #0284c7 100%);
+  --occ-primary-color: #ffffff;
+  --occ-primary-border: 1px solid #0270ad;
+  --occ-primary-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.72),
+    0 4px 12px rgba(2, 132, 199, 0.28);
+  --occ-secondary-bg: linear-gradient(180deg, #ffffff 0%, #eaf6ff 100%);
+  --occ-secondary-color: #0b253a;
+  --occ-secondary-border: 1px solid #7ec0ec;
+  --occ-secondary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --occ-eyebrow-color: #059669;
+  --occ-heading-shadow: none;
+  --font-display: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --dna-accent-amber: #0284c7;
+  --dna-accent-green: #059669;
+  --glass-tint-rgb: 255, 255, 255;
+  --glass-glow-a: rgba(56, 189, 248, 0.28);
+  --glass-glow-b: rgba(52, 211, 153, 0.22);
+}
+
+/* =========================================================================
+   7. RISOGRAPH ZINE (Light — Rice Paper, Fluorescent Coral & Cobalt Duotone)
+   ========================================================================= */
+html[data-ui-style="risograph-tokyo"],
+[data-ui-style="risograph-tokyo"] .occ {
+  --occ-bg: #f6efe2;
+  --occ-bg-deep: #eae0ce;
+  --occ-tile: #fffdf8;
+  --occ-tile-2: #eee4d2;
+  --occ-line: #1d4ed8;
+  --occ-line-strong: #1d4ed8;
+  --occ-text: #1c1917;
+  --occ-text-soft: #403831;
+  --occ-muted: #574e46;
+  --occ-dim: #63584f;
+  --occ-mint: #e11d48;
+  --occ-mint-ink: #ffffff;
+  --occ-mint-tint: rgba(225, 29, 72, 0.11);
+  --occ-secondary-accent: #1d4ed8;
+  --occ-warn: #1d4ed8;
+  --occ-error: #be123c;
+  --occ-radius-tile: 3px;
+  --occ-radius-control: 3px;
+  --occ-radius-sm: 2px;
+  --occ-radius-xs: 2px;
+  --occ-radius-pill: 3px;
+  --occ-radius-sheet: 3px;
+  --occ-border-width: 1.5px;
+  --occ-card-border: 1.5px solid #1d4ed8;
+  --occ-control-border: 1.5px solid #1d4ed8;
+  --occ-card-shadow: 3px 3px 0 rgba(225, 29, 72, 0.28);
+  --occ-control-shadow: 2px 2px 0 rgba(225, 29, 72, 0.20);
+  --occ-card-bg-image: none;
+  --occ-canvas-bg-image: radial-gradient(rgba(29, 78, 216, 0.08) 0.75px, transparent 0.75px);
+  --occ-primary-bg: #e11d48;
+  --occ-primary-color: #ffffff;
+  --occ-primary-border: 1.5px solid #1d4ed8;
+  --occ-primary-shadow: 3px 3px 0 rgba(29, 78, 216, 0.30);
+  --occ-secondary-bg: #fffdf8;
+  --occ-secondary-color: #1c1917;
+  --occ-secondary-border: 1.5px solid #1d4ed8;
+  --occ-secondary-shadow: 2px 2px 0 rgba(225, 29, 72, 0.22);
+  --occ-eyebrow-color: #1d4ed8;
+  --occ-heading-shadow: none;
+  --font-display: Fraunces, Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --dna-accent-amber: #e11d48;
+  --dna-accent-green: #1d4ed8;
+  --glass-tint-rgb: 255, 253, 248;
+  --glass-glow-a: rgba(225, 29, 72, 0.10);
+  --glass-glow-b: rgba(29, 78, 216, 0.10);
+}
+
+[data-ui-style="risograph-tokyo"] .occ {
+  background-size: 16px 16px;
+}
+
+/* =========================================================================
+   8. BAUHAUS 1925 (Light — Drafting Cream, 2px Structural Ink & Strict 0px)
+   ========================================================================= */
+html[data-ui-style="bauhaus-1925"],
+[data-ui-style="bauhaus-1925"] .occ {
+  --occ-bg: #f4efe3;
+  --occ-bg-deep: #e8e0cf;
+  --occ-tile: #ffffff;
+  --occ-tile-2: #ebe4d4;
+  --occ-line: #141414;
+  --occ-line-strong: #141414;
+  --occ-text: #141414;
+  --occ-text-soft: #302e2a;
+  --occ-muted: #45433e;
+  --occ-dim: #524f49;
+  --occ-mint: #c81e1e;
+  --occ-mint-ink: #ffffff;
+  --occ-mint-tint: rgba(200, 30, 30, 0.12);
+  --occ-secondary-accent: #1d4ed8;
+  --occ-warn: #1d4ed8;
+  --occ-error: #b91c1c;
+  --occ-radius-tile: 0px;
+  --occ-radius-control: 0px;
+  --occ-radius-sm: 0px;
+  --occ-radius-xs: 0px;
+  --occ-radius-pill: 0px;
+  --occ-radius-sheet: 0px;
+  --occ-border-width: 2px;
+  --occ-card-border: 2px solid #141414;
+  --occ-control-border: 2px solid #141414;
+  --occ-card-shadow: 4px 4px 0 #141414;
+  --occ-control-shadow: 2px 2px 0 #141414;
+  --occ-card-bg-image: none;
+  --occ-canvas-bg-image: none;
+  --occ-primary-bg: #c81e1e;
+  --occ-primary-color: #ffffff;
+  --occ-primary-border: 2px solid #141414;
+  --occ-primary-shadow: 3px 3px 0 #141414;
+  --occ-secondary-bg: #ffffff;
+  --occ-secondary-color: #141414;
+  --occ-secondary-border: 2px solid #141414;
+  --occ-secondary-shadow: 2px 2px 0 #141414;
+  --occ-eyebrow-color: #1d4ed8;
+  --occ-heading-shadow: none;
+  --font-display: "Space Grotesk", Inter, system-ui, sans-serif;
+  --font-sans: "Space Grotesk", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --dna-accent-amber: #c81e1e;
+  --dna-accent-green: #1d4ed8;
+  --glass-tint-rgb: 255, 255, 255;
+  --glass-glow-a: rgba(200, 30, 30, 0.08);
+  --glass-glow-b: rgba(29, 78, 216, 0.08);
+}
+
+[data-ui-style="bauhaus-1925"] .occ .occ-editorial-tab.is-active {
+  border-bottom: 3px solid #c81e1e;
+  background: rgba(200, 30, 30, 0.10);
+}
+
+/* =========================================================================
+   9. MEMPHIS MILANO '84 (Light — Gallery Chalk, 2px Ink & Teal/Coral Pop)
+   ========================================================================= */
+html[data-ui-style="memphis-84"],
+[data-ui-style="memphis-84"] .occ {
+  --occ-bg: #fbf7ee;
+  --occ-bg-deep: #efe8d8;
+  --occ-tile: #ffffff;
+  --occ-tile-2: #f2ece0;
+  --occ-line: #16161a;
+  --occ-line-strong: #16161a;
+  --occ-text: #16161a;
+  --occ-text-soft: #34333c;
+  --occ-muted: #4b4a54;
+  --occ-dim: #575663;
+  --occ-mint: #008f80;
+  --occ-mint-ink: #ffffff;
+  --occ-mint-tint: rgba(0, 143, 128, 0.14);
+  --occ-secondary-accent: #e8436a;
+  --occ-warn: #e8436a;
+  --occ-error: #dc2626;
+  --occ-radius-tile: 10px;
+  --occ-radius-control: 8px;
+  --occ-radius-sm: 6px;
+  --occ-radius-xs: 4px;
+  --occ-radius-pill: 10px;
+  --occ-radius-sheet: 12px;
+  --occ-border-width: 2px;
+  --occ-card-border: 2px solid #16161a;
+  --occ-control-border: 2px solid #16161a;
+  --occ-card-shadow: 4px 4px 0 #008f80;
+  --occ-control-shadow: 2px 2px 0 #008f80;
+  --occ-card-bg-image: none;
+  --occ-canvas-bg-image: none;
+  --occ-primary-bg: #008f80;
+  --occ-primary-color: #ffffff;
+  --occ-primary-border: 2px solid #16161a;
+  --occ-primary-shadow: 3px 3px 0 #16161a;
+  --occ-secondary-bg: #ffffff;
+  --occ-secondary-color: #16161a;
+  --occ-secondary-border: 2px solid #16161a;
+  --occ-secondary-shadow: 2px 2px 0 #e8436a;
+  --occ-eyebrow-color: #e8436a;
+  --occ-heading-shadow: none;
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --dna-accent-amber: #e8436a;
+  --dna-accent-green: #008f80;
+  --glass-tint-rgb: 255, 255, 255;
+  --glass-glow-a: rgba(0, 143, 128, 0.10);
+  --glass-glow-b: rgba(232, 67, 106, 0.10);
+}
+
+/* =========================================================================
+   10. CUSTOM THEME STUDIO (Dynamic inline CSS custom properties + wallpaper)
+   ========================================================================= */
+html[data-ui-style="custom"][data-custom-bg="image"] {
+  background-color: var(--occ-bg, #0E1118);
+}
+
+html[data-ui-style="custom"][data-custom-bg="image"] body {
+  background-color: transparent;
+}
+
+html[data-ui-style="custom"][data-custom-bg="image"] .occ {
+  position: relative;
+  isolation: isolate;
+  background-color: transparent;
+  background-image: none;
+}
+
+html[data-ui-style="custom"][data-custom-bg="image"] .occ::before {
+  content: "";
+  position: fixed;
+  inset: -24px;
+  z-index: -2;
+  background-image: var(--occ-custom-bg-image, none);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(var(--occ-custom-bg-blur, 0px));
+  pointer-events: none;
+}
+
+html[data-ui-style="custom"][data-custom-bg="image"] .occ::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--occ-custom-bg-scrim, rgba(14, 17, 24, 0.42));
+  pointer-events: none;
+}
+
+/* =========================================================================
+   UNIVERSAL THEME-DRIVEN COMPONENT SURFACE, BUTTON & CONTROL BINDINGS
+   Connects every card, button, input, segmented control, nav shell, and toast
+   across all pages to the active theme's variables.
+   ========================================================================= */
+[data-ui-style] .occ {
+  background-color: var(--occ-bg);
+  background-image: var(--occ-canvas-bg-image, none);
+  background-attachment: fixed;
+  color: var(--occ-text);
+  font-family: var(--font-sans);
+}
+
+[data-ui-style] .occ h1,
+[data-ui-style] .occ h2,
+[data-ui-style] .occ h3,
+[data-ui-style] .occ .dash-card-title,
+[data-ui-style] .occ .settings-head h1 {
+  font-family: var(--font-display, var(--font-sans));
+}
+
+[data-ui-style] .occ .eyebrow,
+[data-ui-style] .occ .dash-eyebrow {
+  color: var(--occ-eyebrow-color, var(--occ-muted));
+}
+
+/* Cards, Panels, Settings Cards, Command Modules & Dialogs */
+[data-ui-style] .occ .panel,
+[data-ui-style] .occ .dash-card,
+[data-ui-style] .occ .ri-block,
+[data-ui-style] .occ .occ-set-card,
+[data-ui-style] .occ .style-card,
+[data-ui-style] .occ .style-studio-bar,
+[data-ui-style] .occ .style-arch-controls,
+[data-ui-style] .occ .custom-theme-studio,
+[data-ui-style] .occ .settings-subnav,
+[data-ui-style] .occ .gr-summary-card,
+[data-ui-style] .occ .gr-dialog,
+[data-ui-style] .occ .occ-module-header,
+[data-ui-style] .occ .occ-module-spec-item,
+[data-ui-style] .occ .occ-drill-head,
+[data-ui-style] .occ .occ-drill-panel,
+[data-ui-style] .occ .occ-drill-card,
+[data-ui-style] .occ .occ-drill-sidebar,
+[data-ui-style] .occ .occ-kpi-card,
+[data-ui-style] .occ .occ-endgame-stat-card,
+[data-ui-style] .occ .occ-blunder-card,
+[data-ui-style] .occ .occ-palette,
+[data-ui-style] .occ .occ-menu,
+[data-ui-style] .occ .occ-popover,
+[data-ui-style] .occ .occ-export-toast,
+[data-ui-style] .occ .review-summary-side,
+[data-ui-style] .occ .analysis-panel,
+[data-ui-style] .occ .pgn-modal {
+  border: var(--occ-card-border, 1px solid var(--occ-line));
+  border-radius: var(--occ-radius-tile);
+  box-shadow: var(--occ-card-shadow, none);
+  background-image: var(--occ-card-bg-image, none);
+}
+
+/* Primary CTAs across all pages */
+[data-ui-style] .occ button.primary,
+[data-ui-style] .occ a.primary,
+[data-ui-style] .occ .primary,
+[data-ui-style] .occ .dash-start,
+[data-ui-style] .occ .dash-puzzle-cta,
+[data-ui-style] .occ .gr-primary,
+[data-ui-style] .occ .occ-export-toast-cta,
+[data-ui-style] .occ .sp-action-btn.is-primary,
+[data-ui-style] .occ .cmd-module-btn.is-primary {
+  background: var(--occ-primary-bg, var(--occ-mint));
+  color: var(--occ-primary-color, var(--occ-mint-ink));
+  border: var(--occ-primary-border, 1px solid transparent);
+  box-shadow: var(--occ-primary-shadow, none);
+  border-radius: var(--occ-radius-control);
+}
+
+[data-ui-style] .occ button.primary:not(:disabled):hover,
+[data-ui-style] .occ a.primary:not(:disabled):hover,
+[data-ui-style] .occ .primary:not(:disabled):hover,
+[data-ui-style] .occ .dash-start:not(:disabled):hover,
+[data-ui-style] .occ .gr-primary:not(:disabled):hover,
+[data-ui-style] .occ .occ-export-toast-cta:not(:disabled):hover {
+  filter: brightness(1.06);
+}
+
+/* Secondary & Ghost Controls across all pages */
+[data-ui-style] .occ button.secondary,
+[data-ui-style] .occ a.secondary,
+[data-ui-style] .occ .secondary,
+[data-ui-style] .occ .dash-ghost,
+[data-ui-style] .occ .gr-secondary,
+[data-ui-style] .occ .gr-sync,
+[data-ui-style] .occ .gr-icon-button,
+[data-ui-style] .occ .ab-ghost-btn,
+[data-ui-style] .occ .ab-preset-btn,
+[data-ui-style] .occ .occ-editorial-util-btn,
+[data-ui-style] .occ .occ-sidebar-search,
+[data-ui-style] .occ .occ-sidebar-rating,
+[data-ui-style] .occ .occ-sidebar-icon-btn,
+[data-ui-style] .occ .occ-board-preset-btn,
+[data-ui-style] .occ .occ-piece-set-btn,
+[data-ui-style] .occ .review-practice-btn {
+  background: var(--occ-secondary-bg, var(--occ-tile-2));
+  color: var(--occ-secondary-color, var(--occ-text));
+  border: var(--occ-secondary-border, 1px solid var(--occ-line-strong));
+  box-shadow: var(--occ-secondary-shadow, none);
+  border-radius: var(--occ-radius-control);
+}
+
+/* Inputs, Selects, Textareas, Steppers, Segmented Controls */
+[data-ui-style] .occ .occ-set-select,
+[data-ui-style] .occ .occ-set-input,
+[data-ui-style] .occ .occ-stepper,
+[data-ui-style] .occ .occ-seg,
+[data-ui-style] .occ .gr-segmented,
+[data-ui-style] .occ .dna-v2-seg,
+[data-ui-style] .occ .occ-account-add-form select,
+[data-ui-style] .occ .occ-account-add-form input,
+[data-ui-style] .occ .occ-account-item-fields input,
+[data-ui-style] .occ .occ-account-item-fields select,
+[data-ui-style] .occ .occ-field-row input,
+[data-ui-style] .occ .occ-field-row select,
+[data-ui-style] .occ .gm-live-controls select,
+[data-ui-style] .occ .gm-search-wrap input,
+[data-ui-style] .occ .eco-db-controls input {
+  border: var(--occ-control-border, 1px solid var(--occ-line-strong));
+  border-radius: var(--occ-radius-control);
+  box-shadow: var(--occ-control-shadow, none);
+}
+
+[data-ui-style] .occ .occ-seg button,
+[data-ui-style] .occ .gr-segmented button,
+[data-ui-style] .occ .dna-v2-seg button {
+  border-radius: var(--occ-radius-sm);
+}
+
+/* Navigation Shells inherit active theme's borders, radii & elevation */
+[data-ui-style] .occ .occ-sidebar {
+  border-right: var(--occ-border-width, 1px) solid var(--occ-line);
+  background-color: var(--occ-tile);
+  background-image: var(--occ-card-bg-image, none);
+}
+
+[data-ui-style] .occ .occ-bar {
+  border-bottom: var(--occ-border-width, 1px) solid var(--occ-line);
+  background-color: var(--occ-tile);
+  background-image: var(--occ-card-bg-image, none);
+}
+
+[data-ui-style] .occ .occ-dock-bar {
+  border: var(--occ-card-border, 1px solid var(--occ-line-strong));
+  border-radius: var(--occ-radius-tile);
+  background-color: color-mix(in srgb, var(--occ-tile) 86%, transparent);
+  background-image: var(--occ-card-bg-image, none);
+  box-shadow: var(--occ-card-shadow, none);
+}
+
+[data-ui-style] .occ .occ-dock-item,
+[data-ui-style] .occ .occ-pill,
+[data-ui-style] .occ .occ-sidebar-link,
+[data-ui-style] .occ .occ-sidebar-collapse-btn,
+[data-ui-style] .occ .occ-rail-btn,
+[data-ui-style] .occ .settings-subnav-item,
+[data-ui-style] .occ .gr-game-row {
+  border-radius: var(--occ-radius-control);
+}
+
+[data-ui-style] .occ .occ-rail-flyout,
+[data-ui-style] .occ .occ-dock-flyout {
+  border: var(--occ-card-border, 1px solid var(--occ-line-strong));
+  border-radius: var(--occ-radius-tile);
+  box-shadow: var(--occ-card-shadow, none);
+}
+
+/* Keep review summary secondary text-links quiet and borderless */
+[data-ui-style] .occ .review-summary-secondary-row .secondary {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+  color: var(--occ-muted);
+}
+
+/* Strict square geometry safeguard for Bauhaus 1925 and Custom 0px radius */
+:is([data-ui-style="bauhaus-1925"], [data-ui-style="custom"][data-custom-square="true"]) .occ :where(
+  .panel, .dash-card, .hero, .report, .ri-block, .occ-set-card, .style-card,
+  .style-studio-bar, .style-arch-controls, .custom-theme-studio, .settings-subnav, .settings-subnav-item,
+  .settings-shell-card, .settings-shell-mini, .occ-sidebar-link, .occ-sidebar-search,
+  .occ-sidebar-rating, .occ-sidebar-icon-btn, .occ-sidebar-collapse-btn, .occ-brand-mark, .occ-rail-brand,
+  .occ-rail-btn, .occ-rail-flyout, .occ-dock-bar, .occ-dock-brand, .occ-dock-item,
+  .occ-dock-flyout, .occ-pill, .occ-menu, .occ-popover, .occ-palette, .occ-kbd,
+  .occ-seg, .occ-seg button, .occ-stepper, .occ-set-select, .occ-set-input,
+  .occ-switch-track, .occ-switch-thumb, .occ-toggle-chip, .occ-sync-cap-badge,
+  .occ-set-status-banner, .occ-board-preset-btn, .occ-piece-set-btn, .occ-board-prefs-stage,
+  .occ-export-toast, .occ-export-toast-icon, .occ-export-toast-cta, .occ-export-toast-dismiss,
+  .gr-summary-card, .gr-segmented, .gr-segmented button, .gr-game-row, .gr-dialog,
+  .dna-v2-seg, .dna-v2-seg button, .dna-card, .dna-filter-pill, .dna-status-tag,
+  .review-summary-side, .analysis-panel, .eval-graph, .eval-bar, .cm-chessboard,
+  .occ-module-header, .occ-module-icon-wrap, .occ-module-spec-item, .occ-step-pill,
+  .occ-move-chip, .occ-eval-symbol-btn, .occ-eval-big-btn, .occ-eval-btn,
+  .occ-result-banner, .occ-feedback-box, .occ-pgn-box, .occ-bar-track,
+  .style-tone-tag, .style-card-swatches i, .custom-color-swatch, .custom-board-mini,
+  button, input, select, textarea
+) {
+  border-radius: 0px;
+}
+
+/* =========================================================================
+   SHARED LIGHT-TONE SEMANTIC CONTRAST FOUNDATION
+   ========================================================================= */
+html[data-ui-tone="light"],
+[data-ui-tone="light"] .occ {
+  --stroke-soft: rgba(15, 23, 42, .08);
+  --dna-surface-subtle: rgba(15, 23, 42, .035);
+  --dna-track: rgba(15, 23, 42, .12);
+  --dna-peer-tick: rgba(15, 23, 42, .78);
+  --dna-zone-fill: rgba(15, 23, 42, .07);
+}
+
+[data-ui-tone="light"] .occ .occ-mobile-tabbar {
+  background: color-mix(in srgb, var(--occ-tile) 92%, transparent);
+  border-top: var(--occ-border-width, 1px) solid var(--occ-line-strong);
+}
+[data-ui-tone="light"] .occ .occ-mobile-tab {
+  color: var(--occ-muted);
+}
+[data-ui-tone="light"] .occ .occ-mobile-tab.is-active {
+  color: var(--occ-mint);
+  background: var(--occ-mint-tint);
+}
+
+[data-ui-tone="light"] .occ .occ-pill { color: var(--occ-text); }
+[data-ui-tone="light"] .occ .occ-pill[aria-current="page"],
+[data-ui-tone="light"] .occ .occ-pill.is-active {
+  background: var(--occ-mint);
+  color: var(--occ-mint-ink);
+  border-color: var(--occ-mint);
+}
+
+[data-ui-tone="light"] .occ .occ-menu,
+[data-ui-tone="light"] .occ .occ-popover,
+[data-ui-tone="light"] .occ .analysis-shortcuts-popover,
+[data-ui-tone="light"] .occ .eval-graph-tooltip,
+[data-ui-tone="light"] .occ .review-source-tooltip {
+  background: var(--occ-tile);
+  color: var(--occ-text);
+  border: var(--occ-card-border, 1px solid var(--occ-line-strong));
+  box-shadow: var(--occ-card-shadow, 0 12px 30px rgba(15, 23, 42, .12));
+}
+
+[data-ui-tone="light"] .occ .dna-v2-seg,
+[data-ui-tone="light"] .occ .occ-seg,
+[data-ui-tone="light"] .occ .gr-segmented {
+  background: var(--occ-tile-2);
+}
+[data-ui-tone="light"] .occ .dna-v2-seg button,
+[data-ui-tone="light"] .occ .occ-seg button,
+[data-ui-tone="light"] .occ .gr-segmented button {
+  color: var(--occ-muted);
+}
+[data-ui-tone="light"] .occ .dna-v2-seg button.is-active,
+[data-ui-tone="light"] .occ .occ-seg button.is-active,
+[data-ui-tone="light"] .occ .gr-segmented button.is-active {
+  background: var(--occ-tile);
+  color: var(--occ-text);
+}
+
+[data-ui-tone="light"] .occ .dna-gauge-track { stroke: rgba(15, 23, 42, .12); }
+[data-ui-tone="light"] .occ .dna-gauge-value,
+[data-ui-tone="light"] .occ .dna-spark-callout { fill: var(--occ-text); }
+[data-ui-tone="light"] .occ .dna-gauge-tick-label,
+[data-ui-tone="light"] .occ .dna-gauge-caption,
+[data-ui-tone="light"] .occ .dna-spark-axis { fill: var(--occ-muted); }
+[data-ui-tone="light"] .occ .dna-spark-grid { stroke: rgba(15, 23, 42, .10); }
+[data-ui-tone="light"] .occ .dna-pillar-track,
+[data-ui-tone="light"] .occ .dna-track { background: rgba(15, 23, 42, .09); }
+[data-ui-tone="light"] .occ .dna-baseline-rule { background: rgba(15, 23, 42, .45); }
+[data-ui-tone="light"] .occ .dna-heat-cell.lvl-0 { background: rgba(15, 23, 42, .07); }
+
+[data-ui-tone="light"] .occ .dna-elo-delta.up,
+[data-ui-tone="light"] .occ .dna-status-tag.is-strong,
+[data-ui-tone="light"] .occ .dna-mini-badge.is-win {
+  color: #15803d;
+  background: rgba(21, 128, 61, .13);
+}
+[data-ui-tone="light"] .occ .dna-elo-delta.down,
+[data-ui-tone="light"] .occ .dna-status-tag.is-needs-work,
+[data-ui-tone="light"] .occ .dna-mini-badge.is-loss {
+  color: #b91c1c;
+  background: rgba(185, 28, 28, .12);
+}
+
+[data-ui-tone="light"] .occ .occ-kbd {
+  background: var(--occ-tile-2);
+  color: var(--occ-muted);
+  border: 1px solid var(--occ-line);
+}
+
+[data-ui-tone="light"] .occ .occ-sync-cap-badge,
+html[data-ui-tone="light"] .occ .dash-mobile-streak-chip,
+html[data-viewport-mode="mobile"][data-ui-tone="light"] .occ .dash-mobile-streak-chip {
+  color: #92400e;
+  border-color: rgba(180, 83, 9, 0.42);
+  background: rgba(245, 158, 11, 0.14);
+}
+
+[data-ui-tone="light"] .occ .settings-subnav-item.is-active,
+[data-ui-tone="light"] .occ .occ-board-preset-btn.is-active,
+[data-ui-tone="light"] .occ .occ-piece-set-btn.is-active,
+[data-ui-tone="light"] .occ .occ-toggle-chip.is-active,
+[data-ui-tone="light"] .occ .occ-custom-piece-item.is-active .occ-custom-piece-select {
+  color: color-mix(in srgb, var(--occ-mint) 64%, #000000);
+  border-color: color-mix(in srgb, var(--occ-mint) 68%, #000000);
+}
+
+[data-ui-tone="light"] .occ .summary-player-dot.w,
+[data-ui-tone="light"] .occ .analysis-colour-dot.w,
+[data-ui-tone="light"] .occ .gr-player-strip.white .gr-color-square {
+  border: 1px solid var(--occ-line-strong);
+}
+
+[data-ui-tone="light"] .occ .review-summary-screen .summary-count:not(.is-zero) {
+  color: var(--occ-text);
+  font-weight: 700;
+}
+[data-ui-tone="light"] .occ .review-summary-screen .summary-count.is-zero {
+  color: var(--occ-muted);
+  opacity: 0.65;
+}
+[data-ui-tone="light"] .occ .review-summary-screen .eval-graph-half-black {
+  fill: rgba(15, 23, 42, 0.08);
+}
+[data-ui-tone="light"] .occ .review-summary-screen .eval-graph-area-black {
+  fill: rgba(15, 23, 42, 0.16);
+}
+[data-ui-tone="light"] .occ .occ-mobile-sheet-backdrop,
+[data-ui-tone="light"] .occ .occ-palette-backdrop,
+[data-ui-tone="light"] .occ .gr-dialog-backdrop {
+  background: rgba(15, 23, 42, 0.36);
+}
+
+/* =========================================================================
+   APPLE LIQUID GLASS & FROSTED GLASS MATERIAL SYSTEM
+   Respects each theme's exact palette & corner radius — zero color/radius drift!
+   ========================================================================= */
+[data-ui-glass="frosted"]:not([data-custom-bg="image"]) .occ {
+  background-image:
+    radial-gradient(ellipse 70% 50% at 15% 0%, var(--glass-glow-a, rgba(110, 231, 183, 0.14)), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 85% 100%, var(--glass-glow-b, rgba(52, 211, 153, 0.08)), transparent 70%),
+    var(--occ-canvas-bg-image, none);
+  background-attachment: fixed;
+}
+
+[data-ui-glass="frosted"] .occ .panel,
+[data-ui-glass="frosted"] .occ .dash-card,
+[data-ui-glass="frosted"] .occ .ri-block,
+[data-ui-glass="frosted"] .occ .occ-set-card,
+[data-ui-glass="frosted"] .occ .style-card,
+[data-ui-glass="frosted"] .occ .style-studio-bar,
+[data-ui-glass="frosted"] .occ .custom-theme-studio,
+[data-ui-glass="frosted"] .occ .settings-subnav,
+[data-ui-glass="frosted"] .occ .occ-palette,
+[data-ui-glass="frosted"] .occ .occ-bar,
+[data-ui-glass="frosted"] .occ .occ-mobile-tabbar,
+[data-ui-glass="frosted"] .occ .occ-mobile-sheet,
+[data-ui-glass="frosted"] .occ .occ-sidebar,
+[data-ui-glass="frosted"] .occ .occ-dock-bar,
+[data-ui-glass="frosted"] .occ .occ-export-toast {
+  background: rgba(var(--glass-tint-rgb, 21, 31, 26), 0.78) !important;
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 28px rgba(0, 0, 0, 0.22);
+}
+
+[data-ui-glass="liquid-glass"]:not([data-custom-bg="image"]) .occ {
+  background-image:
+    radial-gradient(ellipse 75% 55% at 12% 4%, var(--glass-glow-a, rgba(92, 200, 255, 0.22)), transparent 65%),
+    radial-gradient(ellipse 65% 50% at 88% 18%, var(--glass-glow-b, rgba(56, 189, 248, 0.12)), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 50% 96%, var(--glass-glow-a, rgba(92, 200, 255, 0.14)), transparent 70%),
+    var(--occ-canvas-bg-image, none);
+  background-attachment: fixed;
+}
+
+[data-ui-glass="liquid-glass"] .occ .panel,
+[data-ui-glass="liquid-glass"] .occ .dash-card,
+[data-ui-glass="liquid-glass"] .occ .ri-block,
+[data-ui-glass="liquid-glass"] .occ .occ-set-card,
+[data-ui-glass="liquid-glass"] .occ .style-card,
+[data-ui-glass="liquid-glass"] .occ .style-studio-bar,
+[data-ui-glass="liquid-glass"] .occ .custom-theme-studio,
+[data-ui-glass="liquid-glass"] .occ .settings-subnav,
+[data-ui-glass="liquid-glass"] .occ .occ-palette,
+[data-ui-glass="liquid-glass"] .occ .occ-bar,
+[data-ui-glass="liquid-glass"] .occ .occ-mobile-tabbar,
+[data-ui-glass="liquid-glass"] .occ .occ-mobile-sheet,
+[data-ui-glass="liquid-glass"] .occ .occ-sidebar,
+[data-ui-glass="liquid-glass"] .occ .occ-dock-bar,
+[data-ui-glass="liquid-glass"] .occ .review-summary-side,
+[data-ui-glass="liquid-glass"] .occ .occ-export-toast {
+  background: linear-gradient(
+    145deg,
+    rgba(var(--glass-tint-rgb, 22, 38, 66), 0.74) 0%,
+    rgba(var(--glass-tint-rgb, 22, 38, 66), 0.56) 100%
+  ) !important;
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 14px 36px rgba(0, 0, 0, 0.28);
+}
+
+[data-ui-tone="light"][data-ui-glass="liquid-glass"] .occ .panel,
+[data-ui-tone="light"][data-ui-glass="liquid-glass"] .occ .dash-card,
+[data-ui-tone="light"][data-ui-glass="liquid-glass"] .occ .ri-block,
+[data-ui-tone="light"][data-ui-glass="liquid-glass"] .occ .occ-set-card,
+[data-ui-tone="light"][data-ui-glass="liquid-glass"] .occ .style-card,
+[data-ui-tone="light"][data-ui-glass="liquid-glass"] .occ .style-studio-bar,
+[data-ui-tone="light"][data-ui-glass="liquid-glass"] .occ .custom-theme-studio,
+[data-ui-tone="light"][data-ui-glass="liquid-glass"] .occ .settings-subnav,
+[data-ui-tone="light"][data-ui-glass="liquid-glass"] .occ .occ-palette,
+[data-ui-tone="light"][data-ui-glass="liquid-glass"] .occ .occ-bar,
+[data-ui-tone="light"][data-ui-glass="liquid-glass"] .occ .occ-mobile-tabbar,
+[data-ui-tone="light"][data-ui-glass="liquid-glass"] .occ .occ-mobile-sheet,
+[data-ui-tone="light"][data-ui-glass="liquid-glass"] .occ .occ-sidebar,
+[data-ui-tone="light"][data-ui-glass="liquid-glass"] .occ .occ-dock-bar,
+[data-ui-tone="light"][data-ui-glass="liquid-glass"] .occ .review-summary-side,
+[data-ui-tone="light"][data-ui-glass="liquid-glass"] .occ .occ-export-toast {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(255, 255, 255, 0.68) 100%
+  ) !important;
+  border-color: rgba(126, 192, 236, 0.62);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(2, 132, 199, 0.08),
+    0 12px 32px rgba(2, 132, 199, 0.12);
+}
+
+[data-ui-glass="liquid-glass"] .occ .occ-dock-bar {
+  border-radius: var(--occ-radius-tile);
+}
+
+/* =========================================================================
+   SPACING DENSITY MODES
+   ========================================================================= */
+[data-ui-density="compact"] .occ .page {
+  padding-top: 14px;
+  padding-bottom: 24px;
+}
+[data-ui-density="compact"] .occ .panel,
+[data-ui-density="compact"] .occ .dash-card {
+  padding: 14px 16px;
+}
+
+[data-ui-density="spacious"] .occ .page {
+  padding-top: 28px;
+  padding-bottom: 44px;
+}
+[data-ui-density="spacious"] .occ .panel,
+[data-ui-density="spacious"] .occ .dash-card {
+  padding: 24px 26px;
+}
+
+/* =========================================================================
+   3 STRUCTURAL NAVIGATION SHELL ARCHITECTURES
+   (Collapsible Left Sidebar, Top Bar, Floating Dock)
+   ========================================================================= */
+
+/* --- Shell 1: Collapsible Left Sidebar (236px expanded <-> 72px collapsed) --- */
+[data-nav-shell="sidebar"] .occ.app-shell {
+  --occ-bar-height: 0px;
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+[data-nav-shell="sidebar"][data-sidebar-collapsed="true"] .occ.app-shell {
+  grid-template-columns: 72px minmax(0, 1fr);
+}
+
+[data-nav-shell="sidebar"] .occ.app-shell > .main {
+  min-width: 0;
+  grid-column: 2;
+}
+
+.occ .occ-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 12px 14px;
+  background: var(--occ-tile);
+  border-right: 1px solid var(--occ-line);
+  z-index: 45;
+  overflow: hidden;
+}
+
+.occ .occ-sidebar.is-collapsed {
+  align-items: center;
+  gap: 8px;
+  padding: 14px 8px;
+}
+
+.occ .occ-sidebar-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.occ .occ-sidebar-head.is-collapsed {
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.occ .occ-sidebar-collapse-btn {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--occ-line);
+  border-radius: var(--occ-radius-control, 9px);
+  background: transparent;
+  color: var(--occ-muted);
+  cursor: pointer;
+  transition:
+    background-color 140ms var(--occ-ease-out),
+    color 140ms var(--occ-ease-out),
+    border-color 140ms var(--occ-ease-out),
+    transform 180ms var(--occ-ease-spring);
+}
+
+.occ .occ-sidebar-collapse-btn:active {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .occ .occ-sidebar-collapse-btn:hover {
+    background: var(--occ-tile-2);
+    color: var(--occ-text);
+    border-color: var(--occ-line-strong);
+  }
+}
+
+.occ .occ-sidebar-brand {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--occ-text);
+  font-family: var(--font-display, inherit);
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+
+.occ .occ-brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--occ-radius-sm, 8px);
+  display: grid;
+  place-items: center;
+  background: var(--occ-mint);
+  color: var(--occ-mint-ink);
+  font-size: 15px;
+  flex: none;
+}
+
+.occ .occ-sidebar-search {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--occ-line);
+  border-radius: var(--occ-radius-control, 9px);
+  background: var(--occ-tile-2);
+  color: var(--occ-muted);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition:
+    background-color 140ms var(--occ-ease-out),
+    border-color 140ms var(--occ-ease-out),
+    color 140ms var(--occ-ease-out),
+    transform 220ms var(--occ-ease-spring);
+}
+.occ .occ-sidebar-search:active {
+  transform: scale(0.95);
+  transition-duration: 90ms;
+}
+
+.occ .occ-sidebar-search .occ-kbd {
+  margin-left: auto;
+}
+
+.occ .occ-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-right: 2px;
+}
+
+.occ .occ-sidebar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.occ .occ-sidebar-group-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 9px 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--occ-muted);
+  cursor: default;
+}
+
+.occ .occ-sidebar-folder-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+  padding: 6px 9px;
+  border: 0;
+  border-radius: var(--occ-radius-control, 8px);
+  background: transparent;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--occ-muted);
+  cursor: pointer;
+  transition: background-color 140ms var(--occ-ease-out), color 140ms var(--occ-ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .occ .occ-sidebar-folder-toggle:hover {
+    background: var(--occ-tile-2);
+    color: var(--occ-text);
+  }
+}
+
+.occ .occ-sidebar-folder-items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.occ .occ-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--occ-radius-control, 9px);
+  background: transparent;
+  color: var(--occ-muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transform: translateZ(0) scale(1);
+  transition:
+    background-color 140ms var(--occ-ease-out),
+    color 140ms var(--occ-ease-out),
+    border-color 140ms var(--occ-ease-out),
+    transform 220ms var(--occ-ease-spring);
+}
+
+.occ .occ-sidebar-link:active {
+  transform: translateZ(0) scale(0.95);
+  transition-duration: 90ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .occ .occ-sidebar-link:hover {
+    background: var(--occ-tile-2);
+    color: var(--occ-text);
+  }
+}
+
+.occ .occ-sidebar-link.is-active {
+  background: var(--occ-tile-2);
+  color: var(--occ-text);
+  border-color: var(--occ-line);
+  font-weight: 600;
+}
+
+.occ .occ-sidebar-link.is-active svg {
+  color: var(--occ-mint);
+}
+
+.occ .occ-sidebar-foot {
+  flex: none;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--occ-line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.occ .occ-sidebar-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--occ-line);
+  border-radius: var(--occ-radius-control, 9px);
+  background: var(--occ-tile-2);
+  color: var(--occ-text);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    background-color 140ms var(--occ-ease-out),
+    border-color 140ms var(--occ-ease-out),
+    transform 220ms var(--occ-ease-spring);
+}
+
+.occ .occ-sidebar-rating:active {
+  transform: scale(0.95);
+  transition-duration: 90ms;
+}
+
+.occ .occ-sidebar-foot-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.occ .occ-sidebar-icon-btn {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--occ-line);
+  border-radius: var(--occ-radius-control, 9px);
+  background: var(--occ-tile-2);
+  color: var(--occ-muted);
+  cursor: pointer;
+  transition:
+    color 140ms var(--occ-ease-out),
+    border-color 140ms var(--occ-ease-out),
+    transform 220ms var(--occ-ease-spring);
+}
+
+.occ .occ-sidebar-icon-btn:active {
+  transform: scale(0.95);
+  transition-duration: 90ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .occ .occ-sidebar-icon-btn:hover {
+    color: var(--occ-text);
+    border-color: var(--occ-line-strong);
+  }
+}
+
+/* Collapsed Sidebar Icon Strip Controls */
+.occ .occ-rail-brand {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--occ-radius-control, 10px);
+  border: 0;
+  background: var(--occ-mint);
+  color: var(--occ-mint-ink);
+  font-size: 19px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+
+.occ .occ-rail-nav,
+.occ .occ-rail-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.occ .occ-rail-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--occ-line);
+}
+
+.occ .occ-rail-sep {
+  width: 28px;
+  height: 1px;
+  background: var(--occ-line);
+  margin: 4px 0;
+}
+
+.occ .occ-rail-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--occ-radius-control, 10px);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--occ-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transform: translateZ(0) scale(1);
+  transition:
+    background-color 140ms var(--occ-ease-out),
+    color 140ms var(--occ-ease-out),
+    border-color 140ms var(--occ-ease-out),
+    transform 220ms var(--occ-ease-spring);
+}
+
+.occ .occ-rail-btn:active {
+  transform: translateZ(0) scale(0.95);
+  transition-duration: 90ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .occ .occ-rail-btn:hover {
+    background: var(--occ-tile-2);
+    color: var(--occ-text);
+  }
+}
+
+.occ .occ-rail-btn.is-active {
+  background: var(--occ-tile-2);
+  color: var(--occ-mint);
+  border-color: var(--occ-line);
+}
+
+.occ .occ-rail-flyout {
+  position: fixed;
+  left: 80px;
+  top: 140px;
+  z-index: 70;
+  width: 224px;
+  padding: 10px;
+  border: var(--occ-card-border, 1px solid var(--occ-line-strong));
+  border-radius: var(--occ-radius-tile, 14px);
+  background: var(--occ-tile);
+  box-shadow: var(--occ-card-shadow, var(--shadow-lg));
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transform-origin: left center;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 150ms var(--occ-ease-out), transform 150ms var(--occ-ease-out);
+}
+@starting-style {
+  .occ .occ-rail-flyout {
+    opacity: 0;
+    transform: translateX(-4px) scale(0.96);
+  }
+}
+
+/* --- Shell 3: Floating Bottom Glass Dock (Single Axis, Zero Top Header) --- */
+[data-nav-shell="dock"] .occ.app-shell {
+  --occ-bar-height: 0px;
+}
+
+[data-nav-shell="dock"] .occ.app-shell > .main {
+  padding-bottom: 84px;
+}
+
+.occ .occ-dock-wrap {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 65;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 24px);
+}
+
+.occ .occ-dock-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: var(--occ-radius-tile, 20px);
+  border: var(--occ-card-border, 1px solid var(--occ-line-strong));
+  background: color-mix(in srgb, var(--occ-tile) 86%, transparent);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.occ .occ-dock-brand {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--occ-radius-control, 12px);
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex: none;
+  transition: transform 220ms var(--occ-ease-spring);
+}
+.occ .occ-dock-brand:active {
+  transform: scale(0.95);
+  transition-duration: 90ms;
+}
+
+.occ .occ-dock-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 8px 12px;
+  border-radius: var(--occ-radius-control, 14px);
+  border: 0;
+  background: transparent;
+  color: var(--occ-muted);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translateZ(0) scale(1);
+  transition:
+    background-color 140ms var(--occ-ease-out),
+    color 140ms var(--occ-ease-out),
+    transform 220ms var(--occ-ease-spring);
+}
+
+.occ .occ-dock-item:active {
+  transform: translateZ(0) scale(0.95);
+  transition-duration: 90ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .occ .occ-dock-item:hover {
+    background: var(--occ-tile-2);
+    color: var(--occ-text);
+  }
+}
+
+.occ .occ-dock-item.is-active {
+  background: var(--occ-mint);
+  color: var(--occ-mint-ink);
+}
+
+.occ .occ-dock-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--occ-line-strong);
+  margin: 0 3px;
+}
+
+.occ .occ-dock-flyout {
+  width: 240px;
+  padding: 10px;
+  border-radius: var(--occ-radius-tile, 16px);
+  border: var(--occ-card-border, 1px solid var(--occ-line-strong));
+  background: var(--occ-tile);
+  box-shadow: var(--occ-card-shadow, var(--shadow-lg));
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transform-origin: bottom center;
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 150ms var(--occ-ease-out), transform 150ms var(--occ-ease-out);
+}
+@starting-style {
+  .occ .occ-dock-flyout {
+    opacity: 0;
+    transform: translateY(4px) scale(0.96);
+  }
+}
+
+/* Edit strip overlay inside sidebar/dock shells */
+.occ .occ-shell-edit-wrap {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 80;
+  width: min(980px, calc(100vw - 32px));
+  border-radius: var(--occ-radius-tile, 14px);
+  overflow: hidden;
+  box-shadow: var(--occ-card-shadow, 0 20px 48px rgba(0, 0, 0, 0.42));
+}
+
+.occ .occ-shell-pill {
+  padding: 0 9px !important;
+  width: auto !important;
+}
+
+@media (min-width: 769px) and (max-width: 960px) {
+  [data-nav-shell="sidebar"] .occ.app-shell {
+    grid-template-columns: 204px minmax(0, 1fr);
+  }
+  [data-nav-shell="sidebar"][data-sidebar-collapsed="true"] .occ.app-shell {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+}
+
+html[data-viewport-mode="mobile"][data-nav-shell="sidebar"] .occ.app-shell,
+html[data-viewport-mode="mobile"][data-nav-shell="dock"] .occ.app-shell {
+  display: flex;
+  flex-direction: column;
+  grid-template-columns: 1fr;
+}
+html[data-viewport-mode="mobile"][data-nav-shell="sidebar"] .occ.app-shell > .main {
+  grid-column: 1;
+}
+
+/* =========================================================================
+   STYLE STUDIO, ARCHITECTURAL WIREFRAMES & NAVIGATION SHELL CARDS
+   ========================================================================= */
+.occ .style-studio {
+  max-width: 1380px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.occ .style-studio.is-embedded {
+  max-width: none;
+  margin: 0;
+}
+
+.occ .style-studio-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.occ .style-studio-head-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.occ .style-studio-head h1 {
+  margin: 6px 0 0;
+  font-size: clamp(26px, 2.8vw, 36px);
+}
+
+.occ .style-studio-head h2 {
+  margin: 4px 0 0;
+  font-size: 22px;
+}
+
+.occ .style-studio-head p {
+  margin: 6px 0 0;
+  max-width: 62ch;
+  color: var(--occ-muted);
+  font-size: 13.5px;
+}
+
+.occ .style-arch-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  padding: 14px 16px;
+  border: 1px solid var(--occ-line);
+  border-radius: var(--occ-radius-tile, 14px);
+  background: var(--occ-tile-2);
+}
+
+.occ .style-arch-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.occ .style-arch-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--occ-muted);
+}
+
+.occ .style-studio-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 18px;
+  border: 1px solid var(--occ-line);
+  border-radius: var(--occ-radius-tile);
+  background: var(--occ-tile);
+}
+
+.occ .style-studio-active-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.occ .style-studio-preview-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.occ .style-studio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(286px, 1fr));
+  gap: 16px;
+}
+
+.occ .style-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--occ-line);
+  border-radius: var(--occ-radius-tile);
+  background: var(--occ-tile);
+  transition: transform 150ms var(--occ-ease-out), border-color 150ms var(--occ-ease-out);
+}
+
+.occ .style-card.is-active {
+  border-color: var(--occ-mint);
+  box-shadow: 0 0 0 2px var(--occ-mint-tint);
+}
+
+/* Miniature Architectural Wireframes inside Style Cards */
+.occ .style-wf {
+  height: 92px;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+}
+
+.occ .style-wf-split {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  width: 100%;
+  height: 100%;
+}
+
+.occ .style-wf-split.is-rail {
+  grid-template-columns: 24px 1fr;
+}
+
+.occ .style-wf-side {
+  padding: 10px 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.occ .style-wf-bar {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+}
+
+.occ .style-wf-rail {
+  padding: 10px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.occ .style-wf-rail i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: block;
+}
+
+.occ .style-wf-main {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.occ .style-wf-stack {
+  width: 100%;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 7px;
+}
+
+.occ .style-wf-topbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+
+.occ .style-wf-topbar i {
+  height: 5px;
+  border-radius: 3px;
+  display: block;
+}
+
+.occ .style-wf-masthead {
+  text-align: center;
+  padding-bottom: 4px;
+}
+
+.occ .style-wf-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 7px;
+}
+
+.occ .style-wf-badge {
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+
+.occ .style-wf-progress {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.22);
+  overflow: hidden;
+}
+
+.occ .style-wf-progress i {
+  display: block;
+  height: 100%;
+}
+
+.occ .style-wf-dock {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.occ .style-wf-dock i {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  display: block;
+}
+
+.occ .style-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.occ .style-card-head h3 {
+  margin: 0;
+  font-size: 16.5px;
+}
+
+.occ .style-tone-tag {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  padding: 2px 7px;
+  border-radius: var(--occ-radius-sm, 6px);
+  background: var(--occ-tile-2);
+  color: var(--occ-muted);
+}
+
+.occ .style-card-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--occ-muted);
+}
+
+.occ .style-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--occ-muted);
+}
+
+.occ .style-card-board-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.occ .style-card-swatches {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.occ .style-card-swatches i {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--occ-radius-xs, 5px);
+  border: 1px solid rgba(128, 128, 128, .32);
+}
+
+.occ .style-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--occ-line);
+}
+
+/* Custom Theme Studio Builder */
+.occ .custom-theme-studio {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px;
+  background: var(--occ-tile);
+}
+
+.occ .custom-theme-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--occ-line);
+}
+
+.occ .custom-theme-head-copy h3 {
+  margin: 4px 0 0;
+  font-size: 18px;
+}
+
+.occ .custom-theme-head-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.occ .custom-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 28px;
+}
+
+.occ .custom-theme-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.occ .custom-theme-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--occ-muted);
+}
+
+.occ .custom-theme-inline-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.occ .custom-theme-inline-row .occ-set-input {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.occ .custom-color-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.occ .custom-color-swatch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: var(--occ-control-border, 1px solid var(--occ-line));
+  border-radius: var(--occ-radius-control, 8px);
+  background: var(--occ-tile-2);
+  color: var(--occ-text);
+  font-size: 12.5px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.occ .custom-color-swatch input[type="color"] {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--occ-line-strong);
+  border-radius: var(--occ-radius-xs, 4px);
+  background: transparent;
+  cursor: pointer;
+  flex: none;
+}
+
+.occ .custom-theme-bg-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.occ .custom-theme-hint {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--occ-muted);
+}
+
+.occ .custom-slider-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.occ .custom-slider-field,
+.occ .custom-select-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--occ-muted);
+}
+
+.occ .custom-slider-field span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.occ .custom-slider-field strong {
+  color: var(--occ-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.occ .custom-slider-field input[type="range"] {
+  width: 100%;
+  accent-color: var(--occ-mint);
+}
+
+.occ .custom-board-pair {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.occ .custom-board-mini {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border: var(--occ-control-border, 1px solid var(--occ-line-strong));
+  border-radius: var(--occ-radius-sm, 6px);
+  background-image: conic-gradient(
+    var(--swatch-light, #dce7ef) 90deg,
+    var(--swatch-dark, #66829c) 90deg 180deg,
+    var(--swatch-light, #dce7ef) 180deg 270deg,
+    var(--swatch-dark, #66829c) 270deg
+  );
+  background-size: 50% 50%;
+}
+
+.occ .custom-board-selects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media (max-width: 860px) {
+  .occ .custom-theme-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .occ .style-arch-controls {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .occ .style-arch-group {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .occ .style-studio-head-actions {
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .occ .style-studio-head-actions > button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .occ .style-studio-head-actions .occ-seg {
+    flex: 1 1 auto;
+    width: auto;
+  }
+
+  .occ .style-studio-bar {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .occ .style-studio-preview-links {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
+  }
+
+  .occ .style-studio-preview-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .occ .style-studio-preview-links button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 12px;
+    padding: 0 11px;
+  }
+
+  .occ .custom-theme-studio {
+    padding: 14px;
+  }
+
+  .occ .custom-theme-head-actions {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .occ .custom-theme-head-actions .occ-set-select {
+    flex: 1 0 100%;
+    width: 100%;
+  }
+
+  .occ .custom-theme-head-actions button {
+    flex: 1 1 0;
+    justify-content: center;
+    white-space: nowrap;
+    padding-inline: 10px;
+  }
+
+  .occ .custom-theme-inline-row .occ-seg {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .occ .custom-board-selects,
+  .occ .custom-slider-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Settings -> Navigation Shell Picker Cards */
+.occ .settings-shell-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 10px;
+}
+
+.occ .settings-shell-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 12px;
+  border: var(--occ-card-border, 1px solid var(--occ-line));
+  border-radius: var(--occ-radius-tile, 12px);
+  background-color: var(--occ-tile);
+  background-image: var(--occ-card-bg-image, none);
+  box-shadow: var(--occ-card-shadow, none);
+  color: var(--occ-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms var(--occ-ease-out), transform 140ms var(--occ-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .occ .settings-shell-card:hover {
+    border-color: var(--occ-line-strong);
+  }
+}
+
+.occ .settings-shell-card.is-active {
+  border-color: var(--occ-mint);
+  background-color: var(--occ-mint-tint);
+}
+
+.occ .settings-shell-card strong {
+  font-size: 13px;
+}
+
+.occ .settings-shell-card small {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--occ-muted);
+}
+
+.occ .settings-shell-mini {
+  width: 100%;
+  height: 44px;
+  border-radius: var(--occ-radius-sm, 7px);
+  border: var(--occ-border-width, 1px) solid var(--occ-line-strong);
+  background: var(--occ-bg);
+  position: relative;
+  overflow: hidden;
+  display: block;
+}
+
+.occ .settings-shell-mini .mini-nav {
+  position: absolute;
+  background: var(--occ-mint);
+  opacity: 0.72;
+}
+
+.occ .settings-shell-mini.is-topbar .mini-nav { top: 0; left: 0; right: 0; height: 10px; }
+.occ .settings-shell-mini.is-sidebar .mini-nav { top: 0; bottom: 0; left: 0; width: 26%; }
+.occ .settings-shell-mini.is-dock .mini-nav { bottom: 5px; left: 22%; right: 22%; height: 8px; border-radius: var(--occ-radius-pill, 999px); }

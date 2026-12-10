@@ -1,0 +1,37 @@
+# Optional probe run: installs Playwright Chromium and Stockfish, then runs
+# the full local verification pipeline (workspace tests, production build,
+# the layout check, and the probe scripts) against a locally started stack.
+# Manual dispatch only - it never blocks a pull request.
+
+name: Probes (optional)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # Distinct, env-configured ports for the stack started by verify.
+      WEB_PORT: "5173"
+      API_PORT: "5000"
+      # apps/api/src/engine.js resolves the Stockfish binary via STOCKFISH_PATH.
+      STOCKFISH_PATH: /usr/games/stockfish
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Clean install (npm ci)
+        run: npm ci
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Install Stockfish
+        run: sudo apt-get update && sudo apt-get install -y stockfish
+      - name: Full verification (tests, build, layout + probes)
+        run: node scripts/verify.mjs --require-engine

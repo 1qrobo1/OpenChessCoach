@@ -1,0 +1,33 @@
+/* Report practice progress: its own counters, kept visually distinct from the
+   puzzle-training rating so the two are never confused. */
+.report-progress-hero { text-align: right; }
+.report-progress-hero strong { display: block; font-size: 2rem; line-height: 1.1; }
+.report-progress-hero span { font-size: 0.8rem; opacity: 0.75; }
+
+.report-progress-panel { display: grid; gap: 0.75rem; }
+.report-progress-grid,
+.report-complete-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.75rem;
+}
+.report-progress-grid > div,
+.report-complete-grid > div {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--occ-radius-control, 8px);
+}
+.report-progress-grid span,
+.report-complete-grid span { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.7; }
+.report-progress-grid strong,
+.report-complete-grid strong { font-size: 1.3rem; }
+
+.report-progress-note { margin: 0; font-size: 0.82rem; line-height: 1.5; opacity: 0.8; max-width: 70ch; }
+.report-progress-recent { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.3rem; font-size: 0.82rem; }
+.report-progress-recent .rc-up { font-weight: 600; }
+.report-progress-recent .rc-down { font-weight: 600; }
+
+.report-complete { display: grid; gap: 0.85rem; align-items: start; }
+.report-complete h3 { margin: 0; }

@@ -91,6 +91,8 @@ async function referenceReviewGame(pgn, depth = 14, analyze) {
       depth,
       verificationDepth,
       classificationMultiPv: 3,
+      classifierProfile: 'none',
+      ratingAdaptive: false,
       ...engineSettings,
       recheckedMoves,
       uncertainMoves
@@ -132,8 +134,11 @@ function makeCalmAnalyze(calls = []) {
 }
 
 function normalize(review) {
-  const { estimatedGameLevel, ...rest } = review;
-  return rest;
+  const { estimatedGameLevel, records, ...rest } = review;
+  return {
+    ...rest,
+    records: records.map(({ tacticalThreat, ...record }) => record)
+  };
 }
 
 test('concurrent memoized review matches the sequential reference output exactly', async () => {
@@ -141,6 +146,7 @@ test('concurrent memoized review matches the sequential reference output exactly
   const sequential = await reviewGame(fixturePgn, 14, makeDeterministicAnalyze([]), { concurrency: 1 });
   const parallel = await reviewGame(fixturePgn, 14, makeDeterministicAnalyze([]), { concurrency: 4 });
 
+  assert.deepEqual(parallel, sequential);
   assert.deepEqual(normalize(sequential), normalize(reference));
   assert.deepEqual(normalize(parallel), normalize(reference));
 });

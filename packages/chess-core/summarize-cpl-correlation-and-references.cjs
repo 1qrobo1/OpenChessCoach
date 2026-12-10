@@ -18,10 +18,10 @@ const REFERENCE_FILES = [
 ];
 const LOOKUP_FILE = path.join(DATA_DIRECTORY, 'rating-pilot-rapid-2400-phase-lookup.json');
 const REFERENCES = [
-  { game: 1, white: { name: '1qschool1', rating: 1184, estimate: 1900 }, black: { name: 'Kalrav_OP', rating: 1161, estimate: 1250 } },
-  { game: 2, white: { name: 'nityam19', rating: 1145, estimate: 1650 }, black: { name: '1qschool1', rating: 1139, estimate: 1750 } },
-  { game: 3, white: { name: '1qschool1', rating: 1155, estimate: 450 }, black: { name: 'KBNAIDU', rating: 1152, estimate: 350 } },
-  { game: 4, white: { name: '1qschool1', rating: 1201, estimate: 1250 }, black: { name: 'Sarkogian2', rating: 1165, estimate: 500 } }
+  { game: 1, white: { name: 'fixture-player-one', rating: 1184, estimate: 1900 }, black: { name: 'Kalrav_OP', rating: 1161, estimate: 1250 } },
+  { game: 2, white: { name: 'nityam19', rating: 1145, estimate: 1650 }, black: { name: 'fixture-player-one', rating: 1139, estimate: 1750 } },
+  { game: 3, white: { name: 'fixture-player-one', rating: 1155, estimate: 450 }, black: { name: 'KBNAIDU', rating: 1152, estimate: 350 } },
+  { game: 4, white: { name: 'fixture-player-one', rating: 1201, estimate: 1250 }, black: { name: 'Sarkogian2', rating: 1165, estimate: 500 } }
 ];
 
 function numeric(value) {

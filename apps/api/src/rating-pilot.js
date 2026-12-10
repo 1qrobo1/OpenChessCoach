@@ -420,7 +420,7 @@ async function loadRows() {
 async function main() {
   fs.mkdirSync(DATA_DIRECTORY, { recursive: true });
   if (!fs.existsSync(ARCHIVE_PATH)) throw new Error(`Cached archive not found: ${ARCHIVE_PATH}`);
-  if (!engineStatus().available) throw new Error(`Stockfish unavailable: ${engineStatus().path}`);
+  if (!engineStatus().binaryExists) throw new Error(`Stockfish unavailable: ${engineStatus().path}`);
   await verifyArchive();
 
   const sample = fs.existsSync(SAMPLE_PATH)

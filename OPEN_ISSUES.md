@@ -211,3 +211,52 @@ Planned: normalize in a Web Worker or cache normalized positions in IndexedDB.
 Rapid FEN changes in `OpeningExplorerPanel` (`apps/web/src/pages/openings.jsx`) issue
 overlapping explorer requests. An in-flight cache keyed by fen+database would
 cut duplicate calls.
+
+## External reference review (Chesskit, Wintrchess)
+
+**Status:** Tracked — full analysis in `docs/reference-comparison.md`.
+
+Chesskit and Wintrchess were evaluated as reference baselines (both GPL-3.0, cloned read-only into
+the gitignored `references/` directory, branches preserved). No reference code was copied. The
+comparison found that OpenChessCoach leads on engine lifecycle, search memoization, classification
+verification, input hardening and tests (21 test files against zero in either reference), and trails
+on review-surface features and opening data.
+
+**Identity caveat:** the request named WintrChess and ChessItUp. WintrChess matches the clone, but
+Chesskit is not Chess It Up — `chessitup.com` is a separate product with a different grading scheme
+and no public repository, so the evaluation above is a substitute baseline. See
+`docs/reference-comparison.md` §"Reference identity check".
+
+### Shipped
+
+- **Annotated PGN export.** `packages/chess-core/src/pgn.js` (`toAnnotatedPgn`) writes headers,
+movetext, standard NAGs and classification comments, with line wrapping and SetUp/FEN handling.
+Exposed as *Export PGN* on the review summary (clipboard, with a file-download fallback). Covered
+by `packages/chess-core/test/pgn.test.js`.
+
+### P0 — next
+
+- **Emit `brilliant` and `miss`.** The review UI already renders both and the summary table reserves
+two permanently-zero rows. Wintrchess's candidate gate plus piece-safety/trapped-piece geometry is
+the model: implement independently and validate against a fixture set per
+`docs/beta-readiness-plan.md` before enabling by default. Do not move existing thresholds.
+- **Terminal-position short-circuit.** Synthesize `#M0`/draw evaluations for checkmate and stalemate
+instead of spending an engine search on a ply the engine reports at depth 0.
+
+### P1
+
+- **Engine-lines panel.** `record.engineBefore.alternatives` (MultiPV 3) is already in every review
+payload but never rendered. Show ranked lines via `sanForUci`, with click-to-play.
+- **Evaluation bar and captured material.** `expectedScoreForColor` and `classification.beforeCp`
+already supply the numbers; only presentation is missing.
+- **FEN-keyed opening index.** Replace `bookOpeningName`'s linear SAN-prefix scan with an exact
+position lookup so positions beyond the book also get a name. Build the table independently; do not
+import the reference JSON files (undocumented upstream provenance).
+
+### P2
+
+- **Optional cloud-eval fast path**, off by default and clearly disclosed (privacy policy §10).
+- **`UCI_Elo`-limited sparring** as an additional persona dimension alongside tilt.
+- **Persistent variation tree** (Wintrchess `StateTreeNode`/`AnalysisSession` model) — an
+architecture change, not a patch.
+- **Web in-flight request deduplication** (see the entry above; needs signal-aware sharing).

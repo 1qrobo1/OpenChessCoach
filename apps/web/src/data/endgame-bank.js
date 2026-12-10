@@ -1,0 +1,431 @@
+// Curated Endgame Trainer & Advantage Conversion database.
+// Every position FEN and UCI solution is verified with chess.js.
+
+export const ENDGAME_CATEGORIES = Object.freeze([
+  { id: 'all', label: 'All Endgames' },
+  { id: 'pawn', label: 'Pawn & Opposition' },
+  { id: 'rook', label: 'Rook Endgames' },
+  { id: 'minor', label: 'Bishop & Knight' },
+  { id: 'queen', label: 'Queen & Promotion' }
+]);
+
+export const ENDGAME_TRAINER_BANK = Object.freeze([
+  // Pawn endgames
+  {
+    puzzleKey: 'eg-pawn-key-square-1',
+    sourceId: 'eg-pawn-key-square-1',
+    source: 'Endgame Trainer · King Ahead of Pawn',
+    category: 'pawn',
+    color: 'w',
+    prevFen: '4k3/8/8/4P3/4K3/8/8/8 w - - 0 1',
+    answerUci: 'e4d5',
+    solution: ['e4d5', 'e8d7', 'e5e6'],
+    themes: ['endgame', 'pawnEndgame', 'opposition', 'promotion'],
+    rating: 1150,
+    coachNote: 'Lead with the king toward the sixth rank before pushing the pawn.'
+  },
+  {
+    puzzleKey: 'eg-pawn-opposition-2',
+    sourceId: 'eg-pawn-opposition-2',
+    source: 'Endgame Trainer · Outflanking the King',
+    category: 'pawn',
+    color: 'w',
+    prevFen: '3k4/8/3P4/3K4/8/8/8/8 w - - 0 1',
+    answerUci: 'd5c6',
+    solution: ['d5c6', 'd8c8', 'd6d7'],
+    themes: ['endgame', 'pawnEndgame', 'opposition', 'king'],
+    rating: 1100,
+    coachNote: 'Step to c6 to control the promotion square and push the defending king aside.'
+  },
+  {
+    puzzleKey: 'eg-pawn-breakthrough-3',
+    sourceId: 'eg-pawn-breakthrough-3',
+    source: 'Endgame Trainer · Pawn Breakthrough',
+    category: 'pawn',
+    color: 'w',
+    prevFen: '8/5ppp/8/5PPP/8/8/2k5/6K1 w - - 0 1',
+    answerUci: 'g5g6',
+    solution: ['g5g6', 'f7g6', 'f5f6'],
+    themes: ['endgame', 'pawnEndgame', 'promotion', 'sacrifice'],
+    rating: 1350,
+    coachNote: 'Advance the center pawn of the trio first so one wing pawn breaks free.'
+  },
+  {
+    puzzleKey: 'eg-pawn-outside-passer-4',
+    sourceId: 'eg-pawn-outside-passer-4',
+    source: 'Endgame Trainer · Wing Pawn Break',
+    category: 'pawn',
+    color: 'w',
+    prevFen: '8/pp2k3/8/P7/1P6/6K1/6PP/8 w - - 0 1',
+    answerUci: 'a5a6',
+    solution: ['a5a6', 'b7a6', 'b4b5'],
+    themes: ['endgame', 'pawnEndgame', 'promotion', 'sacrifice'],
+    rating: 1420,
+    coachNote: 'Sacrifice the a-pawn to force a passed pawn on the queenside while Black is far away.'
+  },
+  {
+    puzzleKey: 'eg-pawn-square-rule-5',
+    sourceId: 'eg-pawn-square-rule-5',
+    source: 'Endgame Trainer · Rule of the Square',
+    category: 'pawn',
+    color: 'w',
+    prevFen: '8/8/1k6/8/7P/8/5K2/8 w - - 0 1',
+    answerUci: 'h4h5',
+    solution: ['h4h5', 'b6c6', 'h5h6'],
+    themes: ['endgame', 'pawnEndgame', 'promotion'],
+    rating: 1050,
+    coachNote: 'Black sits outside the pawn square, so push immediately toward h8.'
+  },
+  {
+    puzzleKey: 'eg-pawn-race-6',
+    sourceId: 'eg-pawn-race-6',
+    source: 'Endgame Trainer · King Escort',
+    category: 'pawn',
+    color: 'w',
+    prevFen: '8/p7/8/1P6/8/1K6/8/7k w - - 0 1',
+    answerUci: 'b3a4',
+    solution: ['b3a4', 'h1g2', 'a4a5'],
+    themes: ['endgame', 'pawnEndgame', 'king', 'quietMove'],
+    rating: 1280,
+    coachNote: 'Advance the king along the edge to clear a7 and escort the b-pawn.'
+  },
+
+  // Rook endgames
+  {
+    puzzleKey: 'eg-rook-bridge-1',
+    sourceId: 'eg-rook-bridge-1',
+    source: 'Endgame Trainer · Rook Cutoff & Bridge',
+    category: 'rook',
+    color: 'w',
+    prevFen: '1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1',
+    answerUci: 'c1d1',
+    solution: ['c1d1', 'd8e7', 'd1d4'],
+    themes: ['endgame', 'rookEndgame', 'promotion', 'quietMove'],
+    rating: 1550,
+    coachNote: 'Check the enemy king one file away, then lift the rook to the fourth rank to shield checks.'
+  },
+  {
+    puzzleKey: 'eg-rook-skewer-2',
+    sourceId: 'eg-rook-skewer-2',
+    source: 'Endgame Trainer · Eighth-Rank Skewer',
+    category: 'rook',
+    color: 'w',
+    prevFen: '4k2r/8/8/8/8/8/1R6/4K3 w - - 0 1',
+    answerUci: 'b2b8',
+    solution: ['b2b8', 'e8d7', 'b8h8'],
+    themes: ['endgame', 'rookEndgame', 'skewer'],
+    rating: 1180,
+    coachNote: 'Check along the back rank to win the rook on h8.'
+  },
+  {
+    puzzleKey: 'eg-rook-promo-capture-3',
+    sourceId: 'eg-rook-promo-capture-3',
+    source: 'Endgame Trainer · Capture With Promotion',
+    category: 'rook',
+    color: 'w',
+    prevFen: '1r6/P5k1/8/8/8/8/6K1/R7 w - - 0 1',
+    answerUci: 'a7b8q',
+    solution: ['a7b8q', 'g7f6', 'a1a6'],
+    themes: ['endgame', 'rookEndgame', 'promotion'],
+    rating: 1120,
+    coachNote: 'Promote while capturing the rook, then activate the remaining rook with check.'
+  },
+  {
+    puzzleKey: 'eg-rook-trade-4',
+    sourceId: 'eg-rook-trade-4',
+    source: 'Endgame Trainer · Pinning the Back Rank',
+    category: 'rook',
+    color: 'w',
+    prevFen: '5rk1/6p1/8/6K1/8/8/8/R7 w - - 0 1',
+    answerUci: 'a1a8',
+    solution: ['a1a8', 'f8a8', 'g5f5'],
+    themes: ['endgame', 'rookEndgame', 'pin'],
+    rating: 1460,
+    coachNote: 'Challenge the defending rook on the eighth rank and keep the enemy king boxed in.'
+  },
+  {
+    puzzleKey: 'eg-rook-backrank-5',
+    sourceId: 'eg-rook-backrank-5',
+    source: 'Endgame Trainer · Back-Rank Strike',
+    category: 'rook',
+    color: 'w',
+    prevFen: '6k1/5ppp/8/8/8/8/r4PPP/3R2K1 w - - 0 1',
+    answerUci: 'd1d8',
+    solution: ['d1d8'],
+    themes: ['endgame', 'rookEndgame', 'backRankMate', 'mateIn1'],
+    rating: 1050,
+    coachNote: 'Punish an unventilated back rank with an immediate checkmate.'
+  },
+  {
+    puzzleKey: 'eg-rook-deflection-6',
+    sourceId: 'eg-rook-deflection-6',
+    source: 'Endgame Trainer · Supported Promotion',
+    category: 'rook',
+    color: 'w',
+    prevFen: '2r3k1/1P6/8/8/8/8/6K1/1R6 w - - 0 1',
+    answerUci: 'b7c8q',
+    solution: ['b7c8q'],
+    themes: ['endgame', 'rookEndgame', 'promotion'],
+    rating: 1080,
+    coachNote: 'Capture on c8 and promote immediately with check.'
+  },
+
+  // Minor piece endgames
+  {
+    puzzleKey: 'eg-minor-knight-fork-1',
+    sourceId: 'eg-minor-knight-fork-1',
+    source: 'Endgame Trainer · Royal Knight Fork',
+    category: 'minor',
+    color: 'w',
+    prevFen: 'r3k3/8/8/3N4/8/8/8/4K3 w - - 0 1',
+    answerUci: 'd5c7',
+    solution: ['d5c7', 'e8d7', 'c7a8'],
+    themes: ['endgame', 'knightEndgame', 'fork'],
+    rating: 1120,
+    coachNote: 'Jump to c7 to fork the king and rook.'
+  },
+  {
+    puzzleKey: 'eg-minor-bishop-diag-2',
+    sourceId: 'eg-minor-bishop-diag-2',
+    source: 'Endgame Trainer · Bishop Activity',
+    category: 'minor',
+    color: 'w',
+    prevFen: '6k1/5p2/8/3r4/8/8/1B4PP/6K1 w - - 0 1',
+    answerUci: 'b2f6',
+    solution: ['b2f6', 'd5d1', 'g1f2'],
+    themes: ['endgame', 'bishopEndgame', 'quietMove'],
+    rating: 1450,
+    coachNote: 'Place the bishop on f6 to restrict the enemy king before centralizing your own.'
+  },
+  {
+    puzzleKey: 'eg-minor-stalemate-avoid-3',
+    sourceId: 'eg-minor-stalemate-avoid-3',
+    source: 'Endgame Trainer · Avoid Stalemate',
+    category: 'minor',
+    color: 'w',
+    prevFen: '7k/7p/5K2/8/8/3B4/8/8 w - - 0 1',
+    answerUci: 'd3c4',
+    solution: ['d3c4', 'h7h5', 'f6g6'],
+    themes: ['endgame', 'bishopEndgame', 'zugzwang', 'quietMove'],
+    rating: 1480,
+    coachNote: 'Wait with a quiet bishop move so the enemy pawn must move and stalemate is avoided.'
+  },
+  {
+    puzzleKey: 'eg-minor-knight-stop-4',
+    sourceId: 'eg-minor-knight-stop-4',
+    source: 'Endgame Trainer · Knight Check & Capture',
+    category: 'minor',
+    color: 'w',
+    prevFen: '8/8/8/5k2/8/5N2/4p3/4K3 w - - 0 1',
+    answerUci: 'f3d4',
+    solution: ['f3d4', 'f5e4', 'd4e2'],
+    themes: ['endgame', 'knightEndgame', 'fork'],
+    rating: 1220,
+    coachNote: 'Use a knight check to fork the king and the dangerous promoting pawn.'
+  },
+  {
+    puzzleKey: 'eg-minor-bishop-xray-5',
+    sourceId: 'eg-minor-bishop-xray-5',
+    source: 'Endgame Trainer · Diagonal Support',
+    category: 'minor',
+    color: 'w',
+    prevFen: '1n4k1/P4ppp/8/8/4B3/8/5PPP/6K1 w - - 0 1',
+    answerUci: 'a7b8q',
+    solution: ['a7b8q'],
+    themes: ['endgame', 'bishopEndgame', 'promotion'],
+    rating: 1100,
+    coachNote: 'Your bishop controls b8, letting the a-pawn promote with capture cleanly.'
+  },
+  {
+    puzzleKey: 'eg-minor-knight-corner-6',
+    sourceId: 'eg-minor-knight-corner-6',
+    source: 'Endgame Trainer · Corner Trap',
+    category: 'minor',
+    color: 'w',
+    prevFen: '7k/7p/5K2/6N1/8/8/8/8 w - - 0 1',
+    answerUci: 'g5f7',
+    solution: ['g5f7', 'h8g8', 'f7h6'],
+    themes: ['endgame', 'knightEndgame', 'quietMove'],
+    rating: 1380,
+    coachNote: 'Drop the knight to h6 to lock the defending king in the corner.'
+  },
+
+  // Queen & promotion endgames
+  {
+    puzzleKey: 'eg-queen-check-1',
+    sourceId: 'eg-queen-check-1',
+    source: 'Endgame Trainer · Diagonal Queen Check',
+    category: 'queen',
+    color: 'w',
+    prevFen: '6k1/8/8/8/8/2q5/5Q2/6K1 w - - 0 1',
+    answerUci: 'f2a2',
+    solution: ['f2a2', 'g8g7', 'a2a7'],
+    themes: ['endgame', 'queenEndgame', 'skewer'],
+    rating: 1350,
+    coachNote: 'Take the open diagonal with check to keep the initiative in a queen endgame.'
+  },
+  {
+    puzzleKey: 'eg-queen-promo-net-2',
+    sourceId: 'eg-queen-promo-net-2',
+    source: 'Endgame Trainer · Promote With Tempo',
+    category: 'queen',
+    color: 'w',
+    prevFen: '6k1/4P3/5K2/8/8/8/3q4/8 w - - 0 1',
+    answerUci: 'e7e8q',
+    solution: ['e7e8q', 'g8h7', 'e8g6'],
+    themes: ['endgame', 'queenEndgame', 'promotion', 'mate'],
+    rating: 1290,
+    coachNote: 'Promote with check so the opponent has zero time for counter-checks.'
+  },
+  {
+    puzzleKey: 'eg-queen-capture-promo-3',
+    sourceId: 'eg-queen-capture-promo-3',
+    source: 'Endgame Trainer · Promotion Capture',
+    category: 'queen',
+    color: 'w',
+    prevFen: '3q2k1/4P3/8/5K2/8/8/8/8 w - - 0 1',
+    answerUci: 'e7d8q',
+    solution: ['e7d8q'],
+    themes: ['endgame', 'queenEndgame', 'promotion'],
+    rating: 1120,
+    coachNote: 'Capture the defending queen while promoting with check.'
+  },
+  {
+    puzzleKey: 'eg-queen-mate-4',
+    sourceId: 'eg-queen-mate-4',
+    source: 'Endgame Trainer · Assisted Queen Mate',
+    category: 'queen',
+    color: 'w',
+    prevFen: '7k/5Q2/6K1/8/8/8/8/8 w - - 0 1',
+    answerUci: 'f7g7',
+    solution: ['f7g7'],
+    themes: ['endgame', 'queenEndgame', 'mateIn1'],
+    rating: 980,
+    coachNote: 'Deliver mate on g7 under the protection of your king.'
+  },
+  {
+    puzzleKey: 'eg-queen-stop-pawn-5',
+    sourceId: 'eg-queen-stop-pawn-5',
+    source: 'Endgame Trainer · Checking the King Back',
+    category: 'queen',
+    color: 'w',
+    prevFen: '8/8/8/8/8/1Q6/5pk1/3K4 w - - 0 1',
+    answerUci: 'b3g8',
+    solution: ['b3g8', 'g2f3', 'g8f8'],
+    themes: ['endgame', 'queenEndgame', 'skewer'],
+    rating: 1400,
+    coachNote: 'Check from the back rank and pin the enemy pawn to the king.'
+  },
+  {
+    puzzleKey: 'eg-queen-hanging-6',
+    sourceId: 'eg-queen-hanging-6',
+    source: 'Endgame Trainer · Loose Queen Capture',
+    category: 'queen',
+    color: 'w',
+    prevFen: '6k1/5ppp/8/4Q3/8/6P1/4qP1P/6K1 w - - 0 1',
+    answerUci: 'e5e2',
+    solution: ['e5e2'],
+    themes: ['endgame', 'queenEndgame', 'hangingPiece'],
+    rating: 1020,
+    coachNote: 'Check for undefended pieces on the open file before calculating complications.'
+  }
+]);
+
+export const STARTER_CONVERSION_SET = Object.freeze([
+  {
+    puzzleKey: 'conv-1-trade-down',
+    source: 'Conversion Trainer · Simplify Up a Rook',
+    color: 'w',
+    moveNumber: 31,
+    prevFen: '3r2k1/5ppp/8/8/3q4/5Q2/5PPP/3R2K1 w - - 0 31',
+    san: 'Kf1',
+    uci: 'g1f1',
+    answerUci: 'd1d4',
+    classification: { type: 'conversion', bestMove: 'Rxd4', bestMoveUci: 'd1d4', beforeCp: 540, afterCp: 520 },
+    coachNote: 'Trade pieces when ahead in material to remove counterplay.'
+  },
+  {
+    puzzleKey: 'conv-2-central-passer',
+    source: 'Conversion Trainer · Advance Passed Pawn',
+    color: 'w',
+    moveNumber: 34,
+    prevFen: '6k1/5ppp/8/3P4/8/5N2/5PPP/6K1 w - - 0 34',
+    san: 'Kf1',
+    uci: 'g1f1',
+    answerUci: 'd5d6',
+    classification: { type: 'conversion', bestMove: 'd6', bestMoveUci: 'd5d6', beforeCp: 390, afterCp: 380 },
+    coachNote: 'Push the passed pawn immediately to tie down the enemy king.'
+  },
+  {
+    puzzleKey: 'conv-3-force-trade',
+    source: 'Conversion Trainer · Eliminate Counterplay',
+    color: 'w',
+    moveNumber: 29,
+    prevFen: '3r2k1/5ppp/8/2Q5/8/8/5PPP/4R1K1 w - - 0 29',
+    san: 'Kf1',
+    uci: 'g1f1',
+    answerUci: 'e1e8',
+    classification: { type: 'conversion', bestMove: 'Re8+', bestMoveUci: 'e1e8', beforeCp: 900, afterCp: 900 },
+    coachNote: 'Force rooks off with check so no back-rank tricks remain.'
+  },
+  {
+    puzzleKey: 'conv-4-rook-trade',
+    source: 'Conversion Trainer · Remove Last Defender',
+    color: 'w',
+    moveNumber: 26,
+    prevFen: '4r1k1/pp3ppp/8/3P4/8/8/PP3PPP/3RR1K1 w - - 0 26',
+    san: 'Kf1',
+    uci: 'g1f1',
+    answerUci: 'e1e8',
+    classification: { type: 'conversion', bestMove: 'Rxe8+', bestMoveUci: 'e1e8', beforeCp: 560, afterCp: 560 },
+    coachNote: 'Exchange Black’s active rook so your passed pawn marches forward.'
+  },
+  {
+    puzzleKey: 'conv-5-mate-finish',
+    source: 'Conversion Trainer · Clean Knockout',
+    color: 'w',
+    moveNumber: 28,
+    prevFen: '6k1/pp3ppp/8/3q4/8/2Q5/PP3PPP/4R1K1 w - - 0 28',
+    san: 'Kf1',
+    uci: 'g1f1',
+    answerUci: 'e1e8',
+    classification: { type: 'conversion', bestMove: 'Re8#', bestMoveUci: 'e1e8', beforeCp: 9900, afterCp: 9900 },
+    coachNote: 'Spot forcing checkmates first when converting a material edge.'
+  },
+  {
+    puzzleKey: 'conv-6-king-march',
+    source: 'Conversion Trainer · Centralize the King',
+    color: 'w',
+    moveNumber: 38,
+    prevFen: '8/5pk1/5p2/5P2/4K3/8/6PP/8 w - - 0 38',
+    san: 'g3',
+    uci: 'g2g3',
+    answerUci: 'e4d5',
+    classification: { type: 'conversion', bestMove: 'Kd5', bestMoveUci: 'e4d5', beforeCp: 320, afterCp: 310 },
+    coachNote: 'Bring the king forward in pawn endgames before touching flank pawns.'
+  },
+  {
+    puzzleKey: 'conv-7-rook-win',
+    source: 'Conversion Trainer · Clean Capture With Check',
+    color: 'w',
+    moveNumber: 23,
+    prevFen: '2r3k1/pp3ppp/3b4/8/3B4/8/PP3PPP/2R3K1 w - - 0 23',
+    san: 'Kf1',
+    uci: 'g1f1',
+    answerUci: 'c1c8',
+    classification: { type: 'conversion', bestMove: 'Rxc8+', bestMoveUci: 'c1c8', beforeCp: 620, afterCp: 620 },
+    coachNote: 'Win the loose rook with check and transition to a simple extra-rook endgame.'
+  },
+  {
+    puzzleKey: 'conv-8-seventh-rank',
+    source: 'Conversion Trainer · Seventh-Rank Infiltration',
+    color: 'w',
+    moveNumber: 25,
+    prevFen: 'r4rk1/pp3ppp/2p5/8/3N4/2P5/PP3PPP/R3R1K1 w - - 0 25',
+    san: 'Rad1',
+    uci: 'a1d1',
+    answerUci: 'e1e7',
+    classification: { type: 'conversion', bestMove: 'Re7', bestMoveUci: 'e1e7', beforeCp: 360, afterCp: 350 },
+    coachNote: 'Invade the seventh rank with your rook to tie down the defender.'
+  }
+]);

@@ -22,22 +22,22 @@ test('rejects PGNs that contain no playable moves', async () => {
   await assert.rejects(() => reviewGame('[Event "Empty"]\n\n*', 14, async () => ({})), /does not contain any playable moves/);
 });
 
-test('rechecks a preliminary blunder and flags a changed category as uncertain', async () => {
+test('rechecks a preliminary mistake and flags a changed category as uncertain', async () => {
   const calls = [];
   const analyze = async (fen, depth) => {
     calls.push({ fen, depth });
     const isAfter = fen.includes(' b ');
-    const rawCp = isAfter ? (depth === 14 ? -700 : -250) : 0;
+    const rawCp = isAfter ? (depth === 14 ? -200 : -50) : 0;
     return { rawCp, bestMoveUci: 'd2d4', depth, engineName: 'Test Stockfish' };
   };
 
   const review = await reviewGame(pgn, 14, analyze);
   const record = review.records[0];
 
-  assert.equal(record.classification.type, 'mistake');
+  assert.equal(record.classification.type, 'inaccuracy');
   assert.equal(record.verification.status, 'uncertain');
-  assert.equal(record.verification.initialType, 'blunder');
-  assert.equal(record.verification.confirmedType, 'mistake');
+  assert.equal(record.verification.initialType, 'mistake');
+  assert.equal(record.verification.confirmedType, 'inaccuracy');
   assert.equal(record.verification.initialLoss > record.verification.confirmedLoss, true);
   assert.equal(record.verification.depth, 18);
   assert.equal(review.analysisSettings.depth, 14);

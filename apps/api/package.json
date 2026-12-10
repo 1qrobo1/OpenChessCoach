@@ -2,13 +2,22 @@
   "name": "@openchesscoach/api",
   "private": true,
   "version": "0.1.0",
+  "license": "AGPL-3.0-only",
   "type": "commonjs",
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "compare:accuracy": "node scripts/compare-accuracy.cjs",
+    "calibrate": "node scripts/calibrate.cjs",
+    "bench:analysis": "node scripts/bench-analysis.cjs",
+    "calibrate:brilliant": "node scripts/bench-brilliant.cjs",
+    "calibrate:brilliant:audit": "node scripts/brilliant-audit.cjs",
+    "calibrate:brilliant:counterfactual": "node scripts/brilliant-counterfactual.cjs",
+    "calibrate:brilliant:depth22": "node scripts/brilliant-depth22.cjs"
   },
   "dependencies": {
+    "@openchesscoach/contracts": "0.1.0",
     "@openchesscoach/core": "0.1.0",
     "chess.js": "^1.4.0",
     "cors": "^2.8.5",

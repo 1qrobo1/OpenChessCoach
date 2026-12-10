@@ -1,0 +1,180 @@
+/* Report card: six dimensions over stored observations.
+   Uses the shared token ramp from styles.css; nothing here redefines colour,
+   type or spacing scales. */
+
+.rc-page { display: flex; flex-direction: column; gap: var(--space-4); }
+
+/* Grid and flex children default to min-width:auto, which lets a wide table
+   push the whole page sideways. Every direct child may shrink. */
+.rc-page > *, .rc-grid > * { min-width: 0; }
+
+.rc-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: flex-end;
+}
+
+.rc-control-group { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+
+/* A select keeps its intrinsic width unless capped; at phone width that alone
+   pushed the page 66px sideways. */
+.rc-page label, .rc-page select { min-width: 0; max-width: 100%; }
+.rc-controls label { display: flex; flex-direction: column; gap: var(--space-2); }
+.rc-controls .button-row { flex-wrap: wrap; }
+
+.rc-summary { margin: 0; }
+.rc-summary .metric strong { font-size: var(--text-xl); }
+
+.rc-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+.rc-highlights ul { margin: var(--space-2) 0 0; padding-left: 18px; }
+.rc-highlights li { margin-bottom: 6px; color: var(--text-soft); line-height: 1.5; }
+
+.rc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.rc-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.rc-card.rc-insufficient { border-style: dashed; opacity: .92; }
+
+.rc-card-head { display: flex; justify-content: space-between; gap: var(--space-3); align-items: flex-start; }
+.rc-card-head h3 { margin: 4px 0 0; font-size: var(--text-md); color: var(--text-hi); line-height: 1.35; }
+.rc-card p { color: var(--text-soft); line-height: 1.55; margin: 0; }
+.rc-question { color: var(--text-muted); font-style: italic; font-size: var(--text-sm); }
+
+.rc-badge {
+  flex: none;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: var(--occ-radius-pill, 999px);
+  border: 1px solid var(--stroke-strong);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+.rc-badge-strength { color: var(--accent-hi); border-color: var(--accent-deep); background: var(--accent-tint); }
+.rc-badge-solid { color: var(--clr-excellent); border-color: rgba(109, 157, 197, .4); }
+.rc-badge-watch { color: var(--clr-inaccuracy); border-color: rgba(242, 201, 76, .4); }
+.rc-badge-weakness { color: var(--clr-danger-text); border-color: rgba(248, 113, 113, .45); background: rgba(248, 113, 113, .08); }
+
+.rc-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+}
+.rc-metrics div {
+  background: var(--bg-panel-2);
+  border: 1px solid var(--stroke-soft);
+  border-radius: var(--radius-md);
+  padding: 8px 10px;
+}
+.rc-metrics dt { color: var(--text-dim); font-size: var(--text-xs); }
+.rc-metrics dd { margin: 2px 0 0; color: var(--text-hi); font-weight: 700; font-size: var(--text-md); }
+.rc-metrics small { color: var(--text-dim); font-size: var(--text-xs); }
+
+.rc-sample { color: var(--text-dim); font-size: var(--text-xs); }
+
+.rc-evidence-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+/* A class rule with display:flex outranks the UA [hidden] rule, so the collapsed
+   list would otherwise stay visible. */
+.rc-evidence-list[hidden] { display: none; }
+.rc-evidence {
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+  background: var(--bg-inset);
+}
+.rc-evidence-head { display: flex; gap: var(--space-2); align-items: center; flex-wrap: wrap; }
+.rc-evidence-head strong { color: var(--text-hi); font-family: var(--font-mono); font-size: var(--text-base); }
+.rc-evidence small { display: block; color: var(--text-dim); margin: 4px 0 6px; }
+.rc-evidence-loss { color: var(--text-muted); font-size: var(--text-xs); }
+.rc-copy-status { color: var(--accent-hi); font-size: var(--text-xs); align-self: center; }
+.rc-fen {
+  width: 100%;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  background: var(--bg-deep);
+  color: var(--text);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-sm);
+  padding: 6px;
+}
+
+.rc-details { border-top: 1px solid var(--stroke-soft); padding-top: var(--space-2); }
+.rc-details summary { cursor: pointer; color: var(--text-muted); font-size: var(--text-sm); }
+.rc-details ul { margin: var(--space-2) 0; padding-left: 18px; color: var(--text-muted); font-size: var(--text-sm); line-height: 1.5; }
+.rc-practice { color: var(--text-dim); font-size: var(--text-sm); line-height: 1.5; }
+.rc-practice strong { color: var(--text-muted); }
+
+.rc-thresholds {
+  max-height: 220px;
+  overflow: auto;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  background: var(--bg-inset);
+  border: 1px solid var(--stroke-soft);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2);
+}
+
+.rc-table-wrap { width: 100%; max-width: 100%; overflow-x: auto; }
+.rc-practice-unavailable { color: var(--text-dim); font-size: var(--text-xs); line-height: 1.4; }
+.rc-practice-note { color: var(--text-dim); font-size: var(--text-xs); }
+
+/* Shown on the training page after a report-card handoff: the stored context of
+   the original game, next to the graded drill. */
+.report-practice-context {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border: 1px solid var(--stroke-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-inset);
+  padding: 8px 10px;
+}
+.report-practice-context strong { color: var(--text-hi); font-size: var(--text-sm); }
+.report-practice-context span { color: var(--text-muted); font-size: var(--text-xs); line-height: 1.5; }
+
+.rc-table { width: 100%; border-collapse: collapse; font-size: var(--text-base); }
+.rc-table th, .rc-table td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--stroke-soft);
+}
+.rc-table th { color: var(--text-dim); font-weight: 600; font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .04em; }
+.rc-table td { color: var(--text-soft); }
+.rc-up { color: var(--accent-hi); }
+.rc-down { color: var(--clr-danger-text); }
+
+@media (max-width: 1100px) {
+  .rc-grid, .rc-highlights { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .rc-controls { flex-direction: column; align-items: stretch; }
+  .rc-card { padding: 14px; }
+  .rc-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rc-table { white-space: nowrap; }
+  .rc-page .hero { flex-wrap: wrap; }
+}

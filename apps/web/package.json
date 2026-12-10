@@ -2,21 +2,41 @@
   "name": "@openchesscoach/web",
   "private": true,
   "version": "0.1.0",
+  "license": "AGPL-3.0-only",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
+    "dev": "vite --host 0.0.0.0",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test",
+    "test:e2e:board": "node --test test/board.e2e.test.mjs",
+    "test:e2e:puzzles": "node --test test/puzzles.e2e.test.mjs",
+    "vision:review": "node scripts/vision-review.mjs",
+    "vision:check-key": "node scripts/vision-review.mjs --check-key",
+    "probe:review": "node scripts/probe-review.mjs",
+    "probe:states": "node scripts/probe-states.mjs",
+    "probe:a11y": "node scripts/probe-a11y.mjs",
+    "probe:links": "node scripts/probe-links.mjs",
+    "probe:training": "node scripts/probe-training.mjs",
+    "check:layout": "node scripts/check-review-layout.mjs",
+    "check:nav": "node scripts/check-navigation.mjs",
+    "check:rating": "node scripts/check-rating-states.mjs",
+    "check:review": "node scripts/check-review-ci.mjs",
+    "check:engine-recovery": "node scripts/check-engine-recovery.mjs",
+    "capture:b3": "node scripts/capture-b3.mjs",
+    "baseline:summary": "node scripts/capture-summary-baseline.mjs"
   },
   "dependencies": {
     "@openchesscoach/core": "0.1.0",
     "chess.js": "^1.4.0",
+    "cm-chessboard": "^8.15.4",
     "lucide-react": "^0.468.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",
+    "playwright": "^1.64.0",
     "vite": "^6.0.5"
   }
 }

@@ -1,0 +1,1921 @@
+/* Game Review on the navigation design canvas.
+   Loaded after navigation-pages.css. Every rule is scoped under .occ and wins by
+   specificity over the legacy review rules in styles.css, so the review logic and
+   markup stay untouched. Rules: tokens only, two radii (tile 20 / control 12),
+   one edge treatment (1px line, no elevation shadows), display type for headings,
+   tabular numerals right-aligned with hairline separators. */
+
+/* ------------------------------------------------------------------- frame */
+
+.occ .review-screen {
+  min-height: calc(100vh - var(--occ-bar-height));
+  min-height: calc(100dvh - var(--occ-bar-height));
+  background: var(--occ-bg);
+  color: var(--occ-text);
+}
+.occ .review-screen-header {
+  min-height: 0;
+  padding: 22px clamp(16px, 3vw, 36px) 20px;
+  border-bottom: 1px solid var(--occ-line);
+  background: var(--occ-bg);
+}
+.occ .review-game-title { gap: 6px; }
+.occ .review-game-title .eyebrow {
+  color: var(--occ-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .14em;
+}
+.occ .review-game-title strong {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 2.4vw, 34px);
+  font-weight: 600;
+  letter-spacing: -.015em;
+  line-height: 1.06;
+}
+.occ .review-game-title strong small { color: var(--occ-muted); font: inherit; font-size: .58em; }
+.occ .review-game-title > span:last-child { color: var(--occ-muted); font-size: 12px; }
+.occ .review-header-actions { gap: 10px; }
+.occ .engine-online { color: var(--occ-muted); font-size: 12px; gap: 8px; }
+.occ .engine-online i { width: 6px; height: 6px; box-shadow: none; }
+
+/* Buttons: ranked by importance, never colored by meaning. */
+.occ .review-screen .secondary,
+.occ .review-screen .ghost {
+  min-height: 40px;
+  border: 1px solid var(--occ-line-strong);
+  border-radius: var(--occ-radius-control);
+  color: var(--occ-text);
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.occ .review-screen .ghost { border-color: transparent; color: var(--occ-muted); }
+.occ .review-screen .primary {
+  min-height: 40px;
+  border-radius: var(--occ-radius-control);
+  color: var(--occ-mint-ink);
+  background: var(--occ-mint);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+@media (hover: hover) and (pointer: fine) {
+  .occ .review-screen .secondary:hover,
+  .occ .review-screen .ghost:hover { background: var(--occ-tile-2); color: var(--occ-text); }
+  .occ .review-screen .primary:hover { background: var(--occ-mint); filter: brightness(1.06); }
+  .occ .review-screen button.primary:not(:disabled):hover { background: var(--occ-mint); filter: brightness(1.06); }
+}
+
+/* --------------------------------------------------------------- workspace */
+
+.occ .review-workspace {
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 430px);
+  min-height: calc(100vh - var(--occ-bar-height) - 96px);
+  min-height: calc(100dvh - var(--occ-bar-height) - 96px);
+}
+.occ .review-stage {
+  align-items: stretch;
+  padding: clamp(18px, 2.4vw, 30px) clamp(16px, 2.4vw, 30px) 24px;
+  background: var(--occ-bg);
+  border-right: 1px solid var(--occ-line);
+}
+.occ .stage-toolbar .board-appearance-control { position: relative; inset: auto; }
+.occ .stage-toolbar .board-appearance-popover { top: calc(100% + 8px); right: 0; }
+.occ .stage-toolbar .board-appearance-trigger {
+  width: 34px;
+  height: 32px;
+  opacity: 1;
+  border-color: var(--occ-line);
+  color: var(--occ-muted);
+  background: var(--occ-tile);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.occ .stage-toolbar {
+  width: 100%;
+  align-items: center;
+  margin-bottom: 14px;
+  color: var(--occ-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.occ .stage-hint {
+  color: var(--occ-muted);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.occ .review-board-column { width: 100%; }
+.occ .stage-board {
+  width: min(68vh, 660px);
+  max-width: 100%;
+  margin: 0 auto;
+  border: 1px solid var(--occ-line-strong);
+  box-shadow: none;
+}
+.occ .review-move-list {
+  width: min(68vh, 660px);
+  max-height: 216px;
+  margin: 18px auto 0;
+  padding: 8px;
+  border: 1px solid var(--occ-line);
+  border-radius: var(--occ-radius-tile);
+  background: var(--occ-tile);
+}
+.occ .review-move-list .move-row { gap: 2px; }
+.occ .move-number {
+  color: var(--occ-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.occ .move-entry {
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: var(--occ-radius-control);
+  color: var(--occ-muted);
+  font: 12.5px var(--font-mono);
+}
+.occ .move-entry.active {
+  color: var(--occ-text);
+  background: var(--occ-tile-2);
+  box-shadow: inset 0 0 0 1px var(--occ-line-strong);
+}
+@media (hover: hover) and (pointer: fine) {
+  .occ .move-entry:hover { color: var(--occ-text); background: var(--occ-tile-2); }
+}
+.occ .move-list-nav {
+  width: min(68vh, 660px);
+  margin: 12px auto 0;
+  gap: 8px;
+  justify-content: center;
+}
+.occ .move-list-nav .strip-control,
+.occ .move-list-nav button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--occ-line);
+  border-radius: var(--occ-radius-control);
+  color: var(--occ-muted);
+  background: var(--occ-tile);
+}
+.occ .stage-footer {
+  width: min(68vh, 660px);
+  margin: 0 auto;
+  padding-top: 16px;
+  color: var(--occ-muted);
+  font-size: 11px;
+  letter-spacing: .01em;
+}
+.occ .variation-eval,
+.occ .variation-feedback {
+  border-radius: var(--occ-radius-control);
+  border-color: var(--occ-line);
+  background: var(--occ-tile);
+}
+
+/* ------------------------------------------------------------------ aside */
+
+.occ .review-aside {
+  background: var(--occ-bg);
+  border-left: 1px solid var(--occ-line);
+}
+.occ .review-aside > .report,
+.occ .review-aside > .pgn-viewer {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 16px;
+}
+.occ .coach-bar {
+  gap: 12px;
+  margin: 16px 16px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--occ-line);
+  border-radius: var(--occ-radius-tile);
+  background: var(--occ-tile);
+}
+.occ .coach-avatar-bg { fill: var(--occ-tile-2); stroke: var(--occ-line-strong); }
+.occ .coach-avatar-mark { fill: var(--occ-mint); }
+.occ .coach-bubble-line { color: var(--occ-text); font-size: 13px; font-weight: 600; line-height: 1.4; }
+.occ .coach-eval-pill {
+  border: 1px solid var(--occ-line-strong);
+  border-radius: var(--occ-radius-pill, 999px);
+  color: var(--occ-text);
+  background: var(--occ-bg);
+  font-variant-numeric: tabular-nums;
+}
+.occ .coach-best-line { color: var(--occ-mint); }
+.occ .coach-actions { gap: 8px; }
+.occ .coach-actions .secondary,
+.occ .coach-actions .primary { flex: 1 1 auto; justify-content: center; }
+
+.occ .review-aside-tabs {
+  width: fit-content;
+  gap: 2px;
+  margin: 16px 16px 0;
+  padding: 3px;
+  border: 1px solid var(--occ-line);
+  border-radius: var(--occ-radius-control);
+  background: var(--occ-tile);
+}
+.occ .review-aside-tabs button {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--occ-radius-control);
+  color: var(--occ-muted);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 600;
+}
+.occ .review-aside-tabs button.active {
+  border: 0;
+  color: var(--occ-text);
+  background: var(--occ-tile-2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .occ .review-aside-tabs button:hover { color: var(--occ-text); }
+}
+
+/* Report sections: hairlines, not nested cards. */
+.occ .report-head {
+  align-items: flex-start;
+  gap: 16px;
+  padding: 0 0 16px;
+  border-bottom: 1px solid var(--occ-line);
+}
+.occ .report-head .eyebrow { color: var(--occ-muted); font-size: 10.5px; letter-spacing: .14em; }
+.occ .report-head h2 {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -.012em;
+  line-height: 1.15;
+}
+.occ .report-actions { align-items: center; gap: 8px; }
+.occ .local-save-status { color: var(--occ-mint); font-size: 12px; font-weight: 600; }
+.occ .analysis-provenance,
+.occ .retry-banner {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--occ-line);
+  border-radius: var(--occ-radius-control);
+  background: var(--occ-tile);
+  color: var(--occ-muted);
+}
+.occ .retry-banner { border-color: rgba(240, 185, 85, .35); color: var(--occ-warn); }
+.occ .retry-banner span { color: var(--occ-warn); }
+
+.occ .game-stats, .occ .eval-panel {
+  border: 1px solid var(--occ-line);
+  border-radius: var(--occ-radius-tile);
+  background: var(--occ-tile);
+  padding: 16px;
+}
+.occ .game-stats { margin-top: 16px; display: flex; flex-direction: column; gap: 16px; }
+.occ .panel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  color: var(--occ-text);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -.005em;
+}
+.occ .panel-title svg { color: var(--occ-muted); }
+.occ .graph-note { color: var(--occ-muted); font-size: 12px; font-weight: 500; }
+.occ .eval-graph { width: 100%; height: 132px; }
+.occ .eval-graph-area-white { fill: color-mix(in srgb, var(--occ-mint) 20%, transparent); }
+.occ .eval-graph-area-black { fill: rgba(8, 12, 10, .5); }
+.occ .eval-graph-tooltip {
+  border: 1px solid var(--occ-line-strong);
+  border-radius: var(--occ-radius-control);
+  color: var(--occ-text);
+  background: var(--occ-tile-2);
+  box-shadow: none;
+}
+.occ .graph-zero { stroke: var(--occ-line-strong); }
+.occ .graph-axis { color: var(--occ-muted); }
+
+.occ .stats-players { gap: 12px; }
+.occ .stats-player {
+  padding: 12px 14px;
+  border: 1px solid var(--occ-line);
+  border-radius: var(--occ-radius-control);
+  background: var(--occ-tile-2);
+}
+.occ .stats-avatar { color: var(--occ-text); background: var(--occ-bg); }
+.occ .stats-player strong { color: var(--occ-text); font-size: 13px; }
+.occ .stats-player small { color: var(--occ-muted); font-size: 11px; }
+
+/* Tables: left labels, right tabular numbers, light separators. */
+.occ .stats-table { border-top: 1px solid var(--occ-line); }
+.occ .stats-row {
+  grid-template-columns: minmax(0, 1fr) 58px 18px 58px;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0;
+  border-bottom: 1px solid var(--occ-line);
+  background: none;
+  border-radius: 0;
+}
+.occ .stats-label { color: var(--occ-muted); font-size: 12.5px; }
+.occ .stats-count,
+.occ .stats-value {
+  color: var(--occ-text);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.occ .stats-row.accuracy-row {
+  grid-template-columns: minmax(0, 1fr) 58px 58px;
+  min-height: 52px;
+  padding: 0;
+  margin-bottom: 0;
+}
+/* The legacy sheet fills each accuracy value with a white chip and dark ink;
+   on the canvas the number is the type, not a badge. */
+.occ .accuracy-row .stats-value {
+  justify-self: end;
+  min-width: 0;
+  padding: 0;
+  border-radius: 0;
+  color: var(--occ-text);
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -.015em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: right;
+}
+/* Decorative: both figures already carry their own percent sign. */
+.occ .accuracy-row .stats-row-icon { display: none; }
+.occ .stats-row-icon { text-align: center; font-size: 12px; }
+.occ .stats-more { margin-top: 4px; }
+.occ .stats-more summary {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  color: var(--occ-muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+.occ .stats-selected-move {
+  padding-top: 12px;
+  border-top: 1px solid var(--occ-line);
+  color: var(--occ-muted);
+  font-size: 12px;
+}
+.occ .stats-selected-move strong { color: var(--occ-text); font-variant-numeric: tabular-nums; }
+.occ .stats-navigation { border-top: 1px solid var(--occ-line); padding-top: 12px; }
+.occ .move-toolbar { color: var(--occ-muted); font-size: 11.5px; }
+
+/* ---------------------------------------------------------------- summary */
+
+.occ .review-summary {
+  gap: 24px;
+  padding: clamp(18px, 2.6vw, 32px) clamp(16px, 3vw, 36px) 56px;
+}
+.occ .review-summary-hero { gap: 12px; }
+.occ .review-summary-hero .coach-bubble {
+  padding: 14px 18px;
+  border: 1px solid var(--occ-line);
+  border-radius: var(--occ-radius-tile);
+  background: var(--occ-tile);
+}
+.occ .review-summary-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, .85fr);
+  gap: 24px;
+  align-items: start;
+}
+.occ .review-summary-main,
+.occ .review-summary-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.occ .review-summary-main > .eval-panel {
+  border: 1px solid var(--occ-line);
+  border-radius: var(--occ-radius-tile);
+  background: var(--occ-tile);
+  padding: 18px;
+}
+.occ .review-summary-counts { border-top: 1px solid var(--occ-line); }
+.occ .summary-count-row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 56px;
+  align-items: center;
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--occ-line);
+  border-radius: 0;
+  background: none;
+}
+.occ .summary-count {
+  color: var(--occ-text);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.occ .summary-count-white { text-align: left; }
+.occ .summary-count-black { text-align: right; }
+.occ .summary-count-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-start;
+  padding-left: 12px;
+  color: var(--occ-muted);
+  font-size: 12.5px;
+}
+.occ .review-summary-players { gap: 8px; }
+.occ .review-summary-player {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--occ-line);
+  border-radius: var(--occ-radius-control);
+  background: var(--occ-tile);
+}
+.occ .review-summary-player strong { color: var(--occ-text); font-size: 13px; }
+.occ .review-summary-player small { color: var(--occ-muted); font-size: 11px; }
+/* Align the accuracy figure with the player name above it: the name starts
+   after the 9px colour dot and its 8px gap. */
+.occ .review-summary-accuracy { gap: 12px; }
+.occ .review-summary-accuracy-box {
+  padding: 16px;
+  border: 1px solid var(--occ-line);
+  border-radius: var(--occ-radius-tile);
+  background: var(--occ-tile);
+}
+.occ .summary-accuracy-value {
+  font-family: var(--font-sans);
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+}
+.occ .review-summary-accuracy-box small { color: var(--occ-muted); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; }
+.occ .review-summary-level { border-top: 1px solid var(--occ-line); }
+/* Start Review lives in the report rail, directly under the classification
+   card: one full-width primary action with the secondary actions and engine
+   status beneath it. The board keeps only its own navigation toolbar. */
+.occ .review-summary-screen .review-summary-side .review-summary-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: auto;
+  padding: 12px 18px 14px;
+  border-top: 1px solid var(--occ-line);
+}
+.occ .review-summary-screen .review-summary-side .review-summary-actions .primary {
+  width: 100%;
+  min-height: 42px;
+}
+.occ .review-summary-screen .review-summary-side .review-summary-actions .secondary {
+  min-height: 34px;
+}
+.occ .review-summary-screen .review-summary-side .review-summary-actions .review-engine-note {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.45;
+  text-align: left;
+}
+.occ .summary-level-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56px 56px;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  border-bottom: 1px solid var(--occ-line);
+  color: var(--occ-muted);
+  font-size: 12px;
+}
+.occ .summary-level-row span[role="cell"] {
+  color: var(--occ-text);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.occ .summary-phase-grade { color: var(--occ-muted); }
+.occ .experimental-note {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border: 1px solid var(--occ-line-strong);
+  border-radius: var(--occ-radius-pill, 999px);
+  color: var(--occ-muted);
+  font-size: 9px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.occ .review-summary-actions { gap: 10px; }
+.occ .review-summary-actions .primary,
+.occ .review-summary-actions .secondary {
+  min-height: 48px;
+  border-radius: var(--occ-radius-control);
+  font-size: 13px;
+  justify-content: center;
+}
+.occ .review-summary-actions .primary { padding: 0 22px; }
+
+/* ------------------------------------------------------------ pgn + dialog */
+
+.occ .pgn-viewer { background: transparent; }
+.occ .pgn-viewer .panel-title { margin-bottom: 12px; }
+.occ .pgn-scroll {
+  border: 1px solid var(--occ-line);
+  border-radius: var(--occ-radius-control);
+  padding: 8px;
+  background: var(--occ-tile);
+}
+.occ .pgn-analysis-list .move-row {
+  min-height: 40px;
+  border-bottom: 1px solid var(--occ-line);
+  padding: 0 4px;
+}
+.occ .move-quality { color: var(--occ-muted); }
+.occ .move-score strong { color: var(--occ-text); font-variant-numeric: tabular-nums; }
+.occ .move-score small { color: var(--occ-muted); }
+.occ .pgn-variation { border-left-color: var(--occ-mint); background: var(--occ-tile-2); }
+.occ .pgn-modal {
+  border: 1px solid var(--occ-line-strong);
+  border-radius: var(--occ-radius-tile);
+  background: var(--occ-bg);
+  box-shadow: none;
+}
+.occ .pgn-modal-backdrop { background: rgba(8, 12, 10, .72); }
+
+/* ------------------------------------------- classification notation badges */
+
+/* One symbol per classification, colored by the --clr-* move-quality tokens.
+   The symbol is decorative; the adjacent label or aria-label names the type. */
+.occ .quality-notation {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--clr-good-ink, #000000);
+  background: var(--clr-good);
+  line-height: 1;
+}
+.occ .quality-notation svg { display: block; }
+.occ .summary-count-label .quality-notation { width: 20px; height: 20px; }
+.occ .quality-notation.brilliant { color: var(--clr-brilliant-ink, #000000); background: var(--clr-brilliant); }
+.occ .quality-notation.great { color: var(--clr-great-ink, #000000); background: var(--clr-great); }
+.occ .quality-notation.only-move { color: var(--clr-only-move-ink, #000000); background: var(--clr-only-move); }
+.occ .quality-notation.best { color: var(--clr-best-ink, #000000); background: var(--clr-best); }
+.occ .quality-notation.excellent { color: var(--clr-excellent-ink, #000000); background: var(--clr-excellent); }
+.occ .quality-notation.good { color: var(--clr-good-ink, #000000); background: var(--clr-good); }
+.occ .quality-notation.book { color: var(--clr-book-ink, #000000); background: var(--clr-book); }
+.occ .quality-notation.inaccuracy { color: var(--clr-inaccuracy-ink, #000000); background: var(--clr-inaccuracy); }
+.occ .quality-notation.mistake { color: var(--clr-mistake-ink, #000000); background: var(--clr-mistake); }
+.occ .quality-notation.miss { color: var(--clr-miss-ink, #000000); background: var(--clr-miss); }
+.occ .quality-notation.blunder { color: var(--clr-blunder-ink, #FFFFFF); background: var(--clr-blunder); }
+.occ .classification-badge { color: var(--clr-good-ink, #000000); }
+.occ .classification-badge svg { filter: none; }
+.occ .stage-board .classification-badge { font-size: 11px; font-weight: 700; letter-spacing: -.05em; }
+.occ .classification-badge.coach-badge { font-size: 9px; letter-spacing: -.03em; }
+.occ .classification-badge.brilliant { color: var(--clr-brilliant-ink, #000000); background: var(--clr-brilliant); }
+.occ .classification-badge.great { color: var(--clr-great-ink, #000000); background: var(--clr-great); }
+.occ .classification-badge.only-move { color: var(--clr-only-move-ink, #000000); background: var(--clr-only-move); }
+.occ .classification-badge.best { color: var(--clr-best-ink, #000000); background: var(--clr-best); }
+.occ .classification-badge.excellent { color: var(--clr-excellent-ink, #000000); background: var(--clr-excellent); }
+.occ .classification-badge.good { color: var(--clr-good-ink, #000000); background: var(--clr-good); }
+.occ .classification-badge.book { color: var(--clr-book-ink, #000000); background: var(--clr-book); }
+.occ .classification-badge.inaccuracy { color: var(--clr-inaccuracy-ink, #000000); background: var(--clr-inaccuracy); }
+.occ .classification-badge.mistake { color: var(--clr-mistake-ink, #000000); background: var(--clr-mistake); }
+.occ .classification-badge.miss { color: var(--clr-miss-ink, #000000); background: var(--clr-miss); }
+.occ .classification-badge.blunder { color: var(--clr-blunder-ink, #FFFFFF); background: var(--clr-blunder); }
+
+/* ------------------------------------------- 16:9 landscape (compact mode)
+   Short desktop viewports (a 16:9 window at 1440x810 or 1920x1080) cannot fit
+   the tall review layout, so this mode pins the page to the viewport and makes
+   the stage a four-row grid: toolbar, board, move list, navigation. The board
+   row takes exactly the leftover height, so nothing is pushed below the fold.
+   The summary splits its classification table into two columns instead. */
+@media (min-width: 1100px) and (max-height: 1180px) {
+  .occ .review-screen {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - var(--occ-bar-height));
+    height: calc(100dvh - var(--occ-bar-height));
+    overflow: hidden;
+  }
+  .occ .review-screen-header { flex: none; padding: 10px 28px; }
+  .occ .review-game-title { gap: 2px; }
+  .occ .review-game-title strong { font-size: 22px; }
+  .occ .review-game-title > span:last-child { font-size: 11px; }
+
+  .occ .review-workspace {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .occ .review-stage {
+    flex: 1 1 auto;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    gap: 8px;
+    padding: 10px 20px 8px;
+    overflow: hidden;
+  }
+  .occ .stage-toolbar { margin: 0; }
+  .occ .review-board-column {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+  }
+  .occ .board-with-eval { flex: 1 1 auto; min-height: 0; justify-content: center; }
+  .occ .stage-board {
+    height: 100%;
+    width: auto;
+    max-height: 620px;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+  .occ .review-move-list {
+    width: min(100%, 620px);
+    max-height: clamp(96px, 12vh, 148px);
+    margin: 0 auto;
+    padding: 6px;
+  }
+  .occ .review-move-list .move-entry { min-height: 30px; }
+  .occ .move-list-nav { width: min(100%, 620px); margin: 0 auto; }
+  .occ .stage-footer { display: none; }
+  .occ .review-aside { min-height: 0; }
+
+  .occ .review-summary {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+    padding: 12px 28px 14px;
+    gap: 12px;
+    overflow: hidden;
+  }
+  .occ .review-summary-grid { gap: 16px; min-height: 0; }
+  .occ .review-summary-main > .eval-panel { padding: 12px 14px; }
+  .occ .eval-graph { height: 104px; }
+  .occ .summary-count-row { min-height: 30px; }
+  .occ .review-summary-player { min-height: 34px; }
+  .occ .review-summary-accuracy-box { padding: 10px 14px; }
+  .occ .summary-accuracy-value { font-size: 24px; }
+  .occ .summary-level-row { min-height: 30px; }
+  .occ .review-summary-actions .primary,
+  .occ .review-summary-actions .secondary { min-height: 40px; }
+}
+
+/* ------------------------------------------------------------ breakpoints */
+
+@media (max-width: 1100px) {
+  .occ .review-workspace { grid-template-columns: minmax(0, 1fr) minmax(320px, 400px); }
+  .occ .review-summary-grid { grid-template-columns: minmax(0, 1fr); }
+  .occ .stage-board, .occ .review-move-list, .occ .move-list-nav, .occ .stage-footer { width: 100%; }
+}
+@media (max-width: 850px) {
+  .occ .review-workspace { display: flex; flex-direction: column; }
+  .occ .review-stage { border-right: 0; border-bottom: 1px solid var(--occ-line); }
+  .occ .stage-board { width: min(86vw, 560px); }
+  .occ .review-aside { border-left: 0; }
+  .occ .review-screen-header { flex-wrap: wrap; }
+  .occ .summary-count-row { grid-template-columns: 48px minmax(0, 1fr) 48px; }
+}
+
+
+/* The move list belongs to the right column: it sits under the coach bar and
+   scrolls with the selected move, instead of taking height from the board. */
+.occ .review-aside .review-move-list {
+  width: auto;
+  max-height: clamp(120px, 16vh, 190px);
+  margin: 12px 16px 0;
+  padding: 8px;
+}
+.occ .review-aside .move-list-nav {
+  width: auto;
+  margin: 8px 16px 0;
+  justify-content: center;
+}
+.occ .review-aside .review-aside-tabs { margin-top: 14px; }
+
+/* In compact 16:9 mode the stage is a column again: the board gets every pixel
+   the move list used to take. */
+@media (min-width: 1100px) and (max-height: 1180px) {
+  .occ .review-stage { display: flex; flex-direction: column; }
+  .occ .review-board-column { flex: 1 1 auto; min-height: 0; }
+  .occ .review-aside .review-move-list { max-height: clamp(104px, 14vh, 160px); }
+}
+
+
+/* The aside is narrow: action rows wrap instead of overhanging the card. */
+.occ .coach-actions { flex-wrap: wrap; gap: 8px; }
+.occ .coach-actions .secondary,
+.occ .coach-actions .primary { flex: 1 1 auto; min-width: 0; padding-inline: 10px; }
+.occ .report-actions { flex-wrap: wrap; justify-content: flex-end; row-gap: 8px; }
+
+
+/* Move list and current-move coach live in their own tab, separate from the
+   game report. The panel fills the column; only the list scrolls. */
+.occ .review-moves-panel {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  padding-bottom: 12px;
+}
+.occ .review-moves-panel .coach-bar { flex: none; margin: 12px 16px 0; }
+.occ .review-aside .review-moves-panel .review-move-list {
+  flex: 1 1 auto;
+  min-height: 96px;
+  max-height: none;
+  margin: 12px 16px 0;
+}
+.occ .review-aside .review-moves-panel .move-list-nav { flex: none; margin: 8px 16px 0; }
+
+/* Game report tab: the shared pre-review report card, without the legacy
+   Completed review header, provenance block and saved-status row. The tab is
+   the scroll container, so the card keeps its rounded outline and the aside
+   never clips it. */
+.occ .review-aside > .report.review-report-tab {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 10px;
+  height: auto;
+  min-height: 0;
+  padding: 12px 16px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.occ .review-report-tab .review-report-card {
+  flex: 0 0 auto;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  overflow: hidden;
+}
+.occ .review-report-tab .review-summary-counts { flex: 0 0 auto; }
+.occ .review-report-actions {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.occ .review-report-actions .primary,
+.occ .review-report-actions .secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------- report-fit (16:9)
+   The Game report tab fits the aside without scrolling. The page header
+   already names the game, so the repeated report title goes; the graph and
+   player plates tighten into a horizontal name-row, and the classifications
+   stay in one vertical column: every count sits under its own side instead of
+   paired with a second category in a second column. */
+@media (min-width: 1100px) and (max-height: 1180px) {
+  .occ .review-aside > .report:has(.game-stats) .report-head > div:first-child { display: none; }
+  .occ .review-aside > .report:has(.game-stats) .report-head { padding-bottom: 6px; }
+  .occ .review-aside > .report:has(.game-stats) .report-actions { gap: 6px; row-gap: 6px; }
+  .occ .review-aside > .report:has(.game-stats) .report-actions .secondary {
+    min-height: 30px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+  .occ .review-aside > .report:has(.game-stats) .local-save-status { font-size: 12px; }
+  .occ .review-aside > .report:has(.game-stats) .analysis-provenance { padding: 6px 10px; font-size: 12px; }
+
+  .occ .review-aside .game-stats { margin-top: 8px; gap: 8px; padding: 10px; }
+  .occ .review-aside .game-stats .panel-title { margin-bottom: 4px; font-size: 12px; }
+  .occ .review-aside .game-stats .eval-graph { height: 52px; }
+  .occ .review-aside .game-stats .eval-panel { padding: 8px; }
+
+  .occ .review-aside .game-stats .stats-players { gap: 8px; padding: 0; }
+  .occ .review-aside .game-stats .stats-player {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 8px;
+    row-gap: 1px;
+    align-items: center;
+    justify-items: start;
+    padding: 5px 8px;
+    text-align: left;
+  }
+  .occ .review-aside .game-stats .stats-player .stats-avatar {
+    grid-row: 1 / span 2;
+    width: 26px;
+    height: 26px;
+  }
+  .occ .review-aside .game-stats .stats-player .stats-avatar span { font-size: 12px; }
+  .occ .review-aside .game-stats .stats-player strong,
+  .occ .review-aside .game-stats .stats-player small { grid-column: 2; max-width: 100%; }
+  .occ .review-aside .game-stats .stats-player strong { font-size: 12px; }
+  .occ .review-aside .game-stats .stats-player small { font-size: 10px; }
+
+  .occ .review-aside .game-stats > .stats-table { border-top: 1px solid var(--occ-line); }
+  .occ .review-aside .game-stats > .stats-table > .stats-row {
+    grid-template-columns: minmax(0, 1fr) 58px 22px 58px;
+    gap: 8px;
+    min-height: 27px;
+  }
+  .occ .review-aside .game-stats > .stats-table > .stats-row .stats-label,
+  .occ .review-aside .game-stats > .stats-table > .stats-row .stats-count { font-size: 12px; }
+  .occ .review-aside .game-stats > .stats-table > .stats-row .stats-row-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    color: #0b0f0d;
+    font-size: 12px;
+    line-height: 1;
+  }
+  .occ .review-aside .game-stats > .stats-table > .accuracy-row {
+    grid-template-columns: minmax(0, 1fr) 64px 64px;
+    gap: 4px;
+    min-height: 34px;
+  }
+  .occ .review-aside .game-stats > .stats-table > .accuracy-row .stats-value { font-size: 17px; line-height: 1; }
+  .occ .review-aside .game-stats .stats-more { margin-top: 2px; }
+  .occ .review-aside .game-stats .stats-more summary { min-height: 26px; font-size: 12px; }
+  .occ .review-aside .game-stats .stats-selected-move { padding-top: 6px; font-size: 12px; }
+  .occ .review-aside .game-stats .stats-navigation { display: none; }
+}
+
+/* vertical-fit: the Game report keeps the list, but not the Selected move
+   block — the Moves coach already shows the current move, and repeating it
+   here pushed the last rows below the fold. */
+@media (min-width: 1100px) and (max-height: 1180px) {
+  .occ .review-aside > .report:has(.game-stats) .stats-selected-move { display: none; }
+}
+
+/* vertical-stretch: on taller 16:9 viewports the report used to stop halfway
+   and leave a dead column. The card now fills the aside and the vertical
+   classification list absorbs the spare height; at 810 the baseline rows are
+   unchanged because there is no spare height to absorb. */
+@media (min-width: 1100px) and (max-height: 1180px) {
+  .occ .review-aside > .report:has(.game-stats) { display: flex; flex-direction: column; }
+  .occ .review-aside > .report:has(.game-stats) .game-stats { flex: 1 1 auto; }
+  .occ .review-aside > .report:has(.game-stats) .game-stats > .stats-table {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+  }
+  .occ .review-aside > .report:has(.game-stats) .game-stats > .stats-table > .stats-row { flex: 1 1 auto; }
+}
+
+/* summary-polish (16:9): the summary is a final-position board plus one report
+   rail. The graph is a real chart again, the player plates and accuracy lead
+   into one vertical classification column, phase placeholders only appear when
+   there is height to spare, and Start Review is the one full-width action. */
+@media (min-width: 1100px) and (max-height: 1180px) {
+  .occ .review-summary { padding: 12px 28px 14px; gap: 0; }
+  .occ .review-summary-hero { display: none; }
+
+  .occ .review-summary-grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: 18px;
+    align-items: stretch;
+    grid-template-columns: minmax(0, 1.55fr) minmax(380px, .82fr);
+  }
+
+  .occ .review-summary-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 0;
+  }
+  .occ .review-summary-board {
+    height: calc(100% - 26px);
+    max-height: 760px;
+    max-width: 100%;
+    aspect-ratio: 1;
+  }
+  .occ .review-summary-board .board-wrap,
+  .occ .review-summary-board .real-board { width: 100%; max-width: none; height: 100%; }
+  .occ .review-summary-board .board-caption { display: none; }
+  .occ .review-summary-board-caption {
+    margin: 0;
+    color: var(--occ-muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  .occ .review-summary-side { gap: 8px; min-height: 0; padding: 10px 16px; }
+  .occ .review-summary-side > .eval-panel { flex: 0 0 auto; margin: 0; padding: 10px 12px; }
+  .occ .review-summary-side > .eval-panel .panel-title { margin-bottom: 4px; font-size: 12.5px; }
+  .occ .review-summary-side > .eval-panel .panel-title svg { width: 15px; height: 15px; }
+  .occ .review-summary-side > .eval-panel .graph-note { font-size: 10px; }
+  .occ .review-summary-side > .eval-panel .eval-graph { height: clamp(70px, 9vh, 100px); }
+  .occ .review-summary-side > .eval-panel .graph-axis { font-size: 9.5px; }
+
+  .occ .review-summary-players { gap: 8px; }
+  .occ .review-summary-player { min-height: 36px; padding: 0 12px; }
+  .occ .review-summary-player strong { font-size: 12.5px; }
+  .occ .review-summary-player small { font-size: 10px; }
+  .occ .review-summary-accuracy { gap: 10px; }
+  .occ .review-summary-accuracy-box { padding: 7px 11px; }
+  .occ .summary-accuracy-value { font-size: 21px; }
+  .occ .review-summary-accuracy-box small { font-size: 9.5px; }
+
+  .occ .review-summary-counts { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; }
+  .occ .summary-count-row {
+    flex: 1 1 0;
+    min-height: 24px;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 22px minmax(0, 1fr);
+  }
+  .occ .summary-count { font-size: 12px; }
+  .occ .summary-count-label { gap: 0; padding-left: 0; font-size: 12px; }
+
+  .occ .summary-level-row { height: 24px; min-height: 24px; padding: 0; font-size: 11px; }
+  .occ .summary-phase-row { display: none; }
+  .occ .experimental-note { padding: 0 4px; font-size: 8px; }
+
+  .occ .review-summary-actions { flex-direction: column; align-items: stretch; margin-top: auto; gap: 5px; }
+  .occ .review-summary-actions .primary {
+    width: 100%;
+    min-height: 38px;
+    padding: 0 18px;
+    border-radius: var(--occ-radius-control);
+    font-size: 13px;
+  }
+  .occ .review-summary-actions .secondary {
+    min-height: 22px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--occ-muted);
+    font-size: 12px;
+  }
+}
+
+@media (min-width: 1100px) and (min-height: 1000px) and (max-height: 1180px) {
+  .occ .summary-phase-row { display: grid; }
+}
+
+/* summary-density: short 16:9 viewports summarize the seven primary
+   classifications; the three secondary rows (Good, Book, Inaccuracy) join the
+   list as soon as there is height, instead of squeezing every row to 18px. */
+@media (min-width: 1100px) and (max-height: 950px) {
+  .occ .summary-count-row[data-type="good"],
+  .occ .summary-count-row[data-type="book"],
+  .occ .summary-count-row[data-type="inaccuracy"] { display: none; }
+}
+
+/* summary-opponent-columns: the classification name sits on the left, each
+   player's count sits under their plate, and the quality icon divides the two
+   counts. The rail is capped so it no longer sprawls on a 1080p screen. */
+@media (min-width: 1100px) and (max-height: 1180px) {
+  .occ .review-summary-grid {
+    grid-template-columns: minmax(0, 1fr) clamp(380px, 25vw, 460px);
+  }
+}
+
+/* summary-count-columns: the table runs flush to the rail edges, and both
+   count columns keep the same gap as their player plates above. */
+@media (min-width: 1100px) and (max-height: 1180px) {
+  .occ .review-summary-counts { padding: 0; }
+  .occ .summary-count-row,
+  .occ .review-summary-screen .summary-count-head { column-gap: 8px; }
+}
+
+/* Summary board: read-only squares are disabled buttons, and the global
+   disabled style faded the entire board to 45%. A read-only board should stay
+   fully lit. */
+.occ .review-summary-board .board-grid .square:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+/* The full-width Start Review action is text-only: the play glyph pushed the
+   label off the button's optical centre. */
+.occ .review-summary-actions .primary > svg { display: none; }
+
+/* Evaluation graph halves: the plot is washed light mint above the midpoint
+   (White winning) and inked darker below it (Black winning), independent of
+   where the curve sits. The midpoint itself is a dotted rule. */
+.occ .eval-graph-half-white { fill: color-mix(in srgb, var(--occ-mint) 10%, transparent); }
+.occ .eval-graph-half-black { fill: rgba(0, 0, 0, .18); }
+.occ .eval-graph-area-white { fill: color-mix(in srgb, var(--occ-mint) 24%, transparent); }
+.occ .eval-graph-area-black { fill: rgba(0, 0, 0, .46); }
+.occ .graph-zero {
+  stroke: color-mix(in srgb, var(--occ-text) 42%, transparent);
+  stroke-width: 1.6;
+  stroke-dasharray: 1 5;
+  stroke-linecap: round;
+}
+
+/* ==========================================================================
+   Game Review summary polish
+   Scope: .review-summary-screen only. The live review workspace keeps its
+   existing layout and behaviour.
+   ========================================================================== */
+.occ .review-summary-screen {
+  --summary-muted: var(--occ-muted);
+  --summary-ink: var(--occ-text);
+}
+.occ .review-summary-screen.review-screen {
+  height: auto;
+  min-height: calc(100vh - var(--occ-bar-height));
+  min-height: calc(100dvh - var(--occ-bar-height));
+  overflow: visible;
+}
+
+/* Title, board and panel share one 1280px centred column. The 48px padding
+   puts the title's left edge on the board's left edge at every desktop size. */
+.occ .review-summary-screen .review-screen-header {
+  width: min(100%, 1280px);
+  max-width: 1280px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 14px 48px 12px;
+  border-bottom: 1px solid var(--occ-line);
+  background: transparent;
+}
+.occ .review-summary-screen .review-screen-header .review-game-title {
+  gap: 4px;
+}
+.occ .review-summary-screen .review-screen-header .review-game-title > span:last-child {
+  color: var(--summary-muted);
+}
+
+.occ .review-summary-screen .review-summary {
+  display: flex;
+  flex: 0 0 auto;
+  width: min(100%, 1280px);
+  max-width: 1280px;
+  box-sizing: border-box;
+  height: auto;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 16px 48px 28px;
+  gap: 0;
+  overflow: visible;
+}
+.occ .review-summary-screen .review-summary-hero { display: none; }
+.occ .review-summary-screen .review-summary-grid {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: minmax(0, 56%) minmax(0, 1fr);
+  grid-auto-rows: auto;
+  align-content: start;
+  align-items: stretch;
+  gap: 48px;
+  width: 100%;
+  height: auto;
+}
+
+/* Square board at 56% of the container. The toolbar is absolute so the board
+   and the summary panel finish on the same baseline at desktop widths. */
+.occ .review-summary-screen .review-summary-main {
+  position: relative;
+  display: block;
+  align-self: start;
+  min-width: 0;
+  padding-bottom: 0;
+}
+.occ .review-summary > .review-summary-key-moments {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 4px;
+  margin-top: 18px;
+  padding: 10px 12px;
+}
+.occ .review-summary > .review-summary-key-moments .summary-key-moments-title { grid-column: 1 / -1; }
+.occ .review-summary-screen .review-summary-board {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.occ .review-summary-screen .review-summary-board .board-wrap,
+.occ .review-summary-screen .review-summary-board .real-board {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+}
+.occ .review-summary-screen .review-summary-board .board-caption { display: none; }
+
+.occ .review-summary-screen .review-board-toolbar {
+  position: static;
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+}
+.occ .review-summary-screen .review-board-caption {
+  margin: 0;
+  overflow: hidden;
+  color: var(--summary-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.occ .review-summary-screen .review-board-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.occ .review-summary-screen .review-board-nav-button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--occ-line);
+  border-radius: var(--occ-radius-control);
+  color: var(--occ-text-soft, var(--occ-muted));
+  background: var(--occ-tile);
+  transition: background .15s ease, border-color .15s ease, color .15s ease,
+    transform 160ms var(--occ-ease-out, cubic-bezier(.23, 1, .32, 1));
+}
+.occ .review-summary-screen .review-board-nav-button:active:not(:disabled) { transform: scale(.94); }
+@media (hover: hover) and (pointer: fine) {
+  .occ .review-summary-screen .review-board-nav-button:hover:not(:disabled) {
+    border-color: var(--occ-line-strong);
+    color: var(--summary-ink);
+    background: var(--occ-tile-2);
+  }
+}
+.occ .review-summary-screen .review-board-nav-button:disabled {
+  opacity: .38;
+  cursor: not-allowed;
+}
+.occ .review-summary-screen .review-board-nav-button.play {
+  color: var(--occ-mint);
+  border-color: var(--occ-line-strong);
+}
+.occ .review-summary-screen .review-board-nav-button.active {
+  background: var(--occ-mint-tint);
+}
+@media (prefers-reduced-motion: reduce) {
+  .occ .review-summary-screen .review-board-nav-button { transition: none; }
+  .occ .review-summary-screen .review-board-nav-button:active:not(:disabled) { transform: none; }
+}
+.occ .review-summary-screen .review-board-toolbar .board-appearance-control {
+  position: relative;
+  inset: auto;
+  z-index: 12;
+}
+.occ .review-summary-screen .review-board-toolbar .board-appearance-trigger {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 32px;
+  padding: 0;
+  opacity: 1;
+  border: 1px solid var(--occ-line);
+  border-radius: var(--occ-radius-control);
+  color: var(--occ-muted);
+  background: var(--occ-tile);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.occ .review-summary-screen .review-board-toolbar .board-appearance-popover {
+  top: auto;
+  right: 0;
+  bottom: calc(100% + 8px);
+}
+
+/* One outer card. Every child is a flat section separated by rules; no nested
+   card radii, fills or shadows. */
+.occ .review-summary-screen .review-summary-side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: auto;
+  align-self: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: visible;
+  border: 1px solid var(--occ-line-strong);
+  border-radius: var(--occ-radius-tile);
+  background: var(--occ-tile);
+}
+.occ .review-summary-screen .review-summary-side > .eval-panel {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 14px 18px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--occ-line);
+  border-radius: 0;
+  background: transparent;
+}
+.occ .review-summary-screen .review-summary-side .panel-title {
+  margin-bottom: 5px;
+  color: var(--summary-ink);
+  font-size: 12.5px;
+}
+.occ .review-summary-screen .review-summary-side .graph-note {
+  color: var(--summary-muted);
+  font-size: 10.5px;
+}
+.occ .review-summary-screen .review-summary-side .eval-graph {
+  width: 100%;
+  height: 140px;
+}
+.occ .review-summary-screen .eval-graph-half-white { fill: color-mix(in srgb, var(--occ-mint) 12%, transparent); }
+.occ .review-summary-screen .eval-graph-half-black { fill: rgba(0, 0, 0, .24); }
+.occ .review-summary-screen .eval-graph-area-white { fill: color-mix(in srgb, var(--occ-mint) 22%, transparent); }
+.occ .review-summary-screen .eval-graph-area-black { fill: rgba(0, 0, 0, .38); }
+.occ .review-summary-screen .graph-line {
+  stroke: var(--occ-mint);
+  stroke-width: 2.2;
+}
+.occ .review-summary-screen .graph-point { fill: var(--occ-mint); opacity: .6; }
+.occ .review-summary-screen .graph-zero {
+  stroke: var(--occ-line-strong);
+  stroke-width: 1;
+  stroke-dasharray: 2 5;
+}
+.occ .review-summary-screen .eval-graph-axis-label {
+  fill: var(--occ-muted);
+  stroke: var(--occ-tile);
+  stroke-width: 3px;
+  paint-order: stroke;
+  font-family: var(--font-sans);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.occ .review-summary-screen .eval-graph-axis-label.equal { fill: var(--occ-muted); }
+.occ .review-summary-screen .eval-graph-tick { stroke: var(--occ-line-strong); stroke-width: 1; }
+.occ .review-summary-screen .eval-graph-tick-label {
+  fill: var(--occ-muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+}
+.occ .review-aside .game-stats .eval-graph-tick-label {
+  fill: var(--occ-muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+}
+.occ .review-summary-screen .eval-graph-dot { stroke: var(--occ-bg); stroke-width: 1.2; }
+.occ .review-summary-screen .eval-graph-dot.is-swing { stroke: var(--occ-text); stroke-width: 1.5; }
+.occ .review-summary-screen .eval-graph-dot.is-swing:focus-visible {
+  outline: none;
+  stroke: var(--occ-mint);
+  stroke-width: 2.5;
+}
+.occ .review-summary-screen .eval-graph-dot.unclassified { fill: var(--summary-muted); }
+.occ .review-summary-screen .eval-graph-dot.best { fill: var(--clr-best); }
+.occ .review-summary-screen .eval-graph-dot.only-move { fill: var(--clr-only-move); }
+.occ .review-summary-screen .eval-graph-dot.excellent { fill: var(--clr-excellent); }
+.occ .review-summary-screen .eval-graph-dot.good { fill: var(--clr-good); }
+.occ .review-summary-screen .eval-graph-dot.book { fill: var(--clr-book); }
+.occ .review-summary-screen .eval-graph-dot.inaccuracy { fill: var(--clr-inaccuracy); }
+.occ .review-summary-screen .eval-graph-dot.brilliant { fill: var(--clr-brilliant); }
+.occ .review-summary-screen .eval-graph-dot.great { fill: var(--clr-great); }
+.occ .review-summary-screen .eval-graph-dot.mistake { fill: var(--clr-mistake); }
+.occ .review-summary-screen .eval-graph-dot.miss { fill: var(--clr-miss); }
+.occ .review-summary-screen .eval-graph-dot.blunder { fill: var(--clr-blunder); }
+.occ .review-summary-screen .eval-graph-tooltip {
+  max-width: 220px;
+  border: 1px solid var(--occ-line-strong);
+  color: var(--occ-text);
+  background: var(--occ-tile);
+}
+
+.occ .review-summary-screen .review-summary-players {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 7px 18px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.occ .review-summary-screen .review-summary-player {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.occ .review-summary-screen .review-summary-player strong {
+  overflow: hidden;
+  color: var(--summary-ink);
+  font-size: 12.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.occ .review-summary-screen .review-summary-player small {
+  flex: none;
+  margin-left: auto;
+  color: var(--summary-muted);
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+.occ .review-summary-screen .summary-player-dot {
+  display: inline-block;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f5f5e9;
+  border: 1px solid var(--occ-line-strong);
+  box-shadow: none;
+}
+.occ .review-summary-screen .summary-player-dot.black {
+  background: #16181d;
+  border: 1px solid var(--occ-muted);
+  box-shadow: none;
+}
+
+.occ .review-summary-screen .review-summary-accuracy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 0 18px 11px;
+  border: 0;
+  border-bottom: 1px solid var(--occ-line);
+  border-radius: 0;
+  background: transparent;
+}
+.occ .review-summary-screen .review-summary-accuracy-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  /* Line the figure up with the player name: 9px dot + 8px gap. */
+  padding: 0 0 0 17px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.occ .review-summary-screen .summary-accuracy-value {
+  color: var(--summary-ink);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+}
+.occ .review-summary-screen .review-summary-accuracy-box small {
+  color: var(--summary-muted);
+  font-size: 9.5px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.occ .review-summary-screen .review-summary-counts {
+  display: block;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0 18px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.occ .review-summary-screen .summary-count-head {
+  display: grid;
+  grid-template-columns: 1fr 48px 36px 48px;
+  column-gap: 4px;
+  align-items: center;
+  min-height: 31px;
+  padding: 0;
+  border-bottom: 1px solid var(--occ-line);
+}
+.occ .review-summary-screen .summary-count-head-label {
+  color: var(--summary-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.occ .review-summary-screen .summary-count-player {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--summary-ink);
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.occ .review-summary-screen .summary-count-player-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.occ .review-summary-screen .summary-count-row {
+  display: grid;
+  grid-template-columns: 1fr 48px 36px 48px;
+  flex: 1 1 0;
+  min-height: 24px;
+  column-gap: 4px;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--occ-line);
+  border-radius: 0;
+  background: none;
+  --summary-quality: var(--summary-ink);
+}
+.occ .review-summary-screen .summary-count-row[data-type="brilliant"] { --summary-quality: var(--clr-brilliant); }
+.occ .review-summary-screen .summary-count-row[data-type="great"] { --summary-quality: var(--clr-great); }
+.occ .review-summary-screen .summary-count-row[data-type="best"] { --summary-quality: var(--clr-best); }
+.occ .review-summary-screen .summary-count-row[data-type="only-move"] { --summary-quality: var(--clr-only-move); }
+.occ .review-summary-screen .summary-count-row[data-type="excellent"] { --summary-quality: var(--clr-excellent); }
+.occ .review-summary-screen .summary-count-row[data-type="good"] { --summary-quality: var(--clr-good); }
+.occ .review-summary-screen .summary-count-row[data-type="book"] { --summary-quality: var(--clr-book); }
+.occ .review-summary-screen .summary-count-row[data-type="inaccuracy"] { --summary-quality: var(--clr-inaccuracy); }
+.occ .review-summary-screen .summary-count-row[data-type="mistake"] { --summary-quality: var(--clr-mistake); }
+.occ .review-summary-screen .summary-count-row[data-type="miss"] { --summary-quality: var(--clr-miss); }
+.occ .review-summary-screen .summary-count-row[data-type="blunder"] { --summary-quality: var(--clr-blunder); }
+.occ .review-summary-screen .summary-count {
+  justify-self: end;
+  width: 100%;
+  color: var(--summary-quality);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.occ .review-summary-screen .summary-count.is-zero { color: var(--summary-quality); opacity: .4; }
+.occ .review-summary-screen .summary-count-label {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  min-width: 0;
+  padding-left: 0;
+  overflow: hidden;
+  color: var(--summary-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.occ .review-summary-screen .summary-count-icon {
+  justify-self: center;
+  width: 20px;
+  height: 20px;
+  font-size: 9px;
+}
+
+.occ .review-summary-screen .review-summary-level {
+  flex: 0 0 auto;
+  padding: 0 18px;
+}
+.occ .review-summary-screen .summary-level-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: 34px;
+  padding: 0;
+  border-bottom: 1px solid var(--occ-line);
+  border-radius: 0;
+  background: none;
+}
+.occ .review-summary-screen .summary-game-rating {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 48px 36px 48px;
+  column-gap: 4px;
+  width: 100%;
+  height: auto;
+  min-height: 34px;
+  padding: 0;
+  border-bottom: 0;
+  border-radius: 0;
+  background: none;
+}
+.occ .review-summary-screen .summary-game-rating-label {
+  position: static;
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--summary-muted);
+  font-size: 11.5px;
+  line-height: 1.2;
+  white-space: normal;
+  transform: none;
+}
+.occ .review-summary-screen .summary-game-rating-value[data-testid="summary-game-rating-w"] { grid-column: 2; grid-row: 1; }
+.occ .review-summary-screen .summary-game-rating-value[data-testid="summary-game-rating-b"] { grid-column: 4; grid-row: 1; }
+.occ .review-summary-screen .summary-game-rating-label .experimental-note {
+  color: var(--summary-muted);
+  font-size: 8px;
+  letter-spacing: .08em;
+}
+.occ .review-summary-screen .summary-game-rating-value {
+  justify-self: end;
+  width: 100%;
+  text-align: right;
+  color: var(--summary-ink);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.occ .review-summary-screen .summary-phase-row { display: none; }
+
+.occ .review-summary-screen .review-summary-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  margin-top: auto;
+  padding: 10px 18px 12px;
+  border-top: 1px solid var(--occ-line);
+}
+.occ .review-summary-screen .review-summary-actions .primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 18px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.occ .review-summary-screen .review-start.is-muted,
+.occ .review-summary-screen .review-start:disabled {
+  color: var(--summary-muted);
+  border: 1px solid var(--occ-line-strong);
+  background: var(--occ-tile-2);
+  cursor: not-allowed;
+  opacity: 1;
+}
+.occ .review-summary-screen .review-start.is-muted:hover {
+  border-color: var(--occ-line-strong);
+  background: var(--occ-tile-2);
+}
+.occ .review-summary-screen .review-engine-note {
+  margin: 0;
+  color: var(--summary-muted);
+  font-size: 10.5px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+/* Stack below 1100px, keeping the board first and the title/board left edge
+   aligned. The toolbar returns to normal flow under the board. */
+@media (max-width: 1100px) {
+  .occ .review-summary-screen.review-screen { height: auto; overflow: visible; }
+  .occ .review-summary-screen .review-screen-header { padding: 14px 24px 12px; }
+  .occ .review-summary-screen .review-summary { padding: 14px 24px 28px; }
+  .occ .review-summary-screen .review-summary-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .occ .review-summary-screen .review-summary-main { padding-bottom: 0; }
+  .occ .review-summary-screen .review-summary-board { max-width: min(100%, 620px); }
+  .occ .review-summary-screen .review-board-toolbar {
+    position: static;
+    margin-top: 10px;
+  }
+  .occ .review-summary-screen .review-summary-side { height: auto; }
+  .occ .review-summary-screen .summary-count-row { flex: 0 0 34px; }
+  .occ .review-summary-screen .review-summary-actions { margin-top: 0; }
+}
+
+@media (max-width: 650px) {
+  .occ .review-summary-screen .review-screen-header { padding-inline: 16px; }
+  .occ .review-summary-screen .review-summary { padding-inline: 16px; }
+  .occ .review-summary-screen .review-board-toolbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .occ .review-summary-screen .review-board-nav { grid-column: 1 / -1; grid-row: 2; }
+  .occ .review-summary-screen .review-board-caption { grid-column: 1; }
+  .occ .review-summary-screen .review-board-toolbar .board-appearance-control { grid-column: 2; grid-row: 1; }
+}
+
+/* Graph focus: SVG outlines are not reliably painted in Chromium, so the point
+   itself thickens and switches to the accent colour on keyboard focus. */
+.occ .eval-graph-dot:focus-visible,
+.occ .graph-point:focus-visible {
+  outline: none;
+  stroke: var(--accent-hi);
+  stroke-width: 3;
+}
+
+/* Type floor for the Review workspace and summary rail. The graph's y-axis is
+   intentionally omitted in the compact rail, but its move-number ticks stay
+   visible at 12px: the SVG viewBox follows the rendered box and the tick
+   cadence is thinned so those labels never collide. Everything else reads at
+   12px captions and 14px body. */
+.occ .review-screen-header .eyebrow { font-size: 12px; }
+.occ .review-game-title > span:last-child { font-size: 12px; }
+.occ .stage-hint,
+.occ .draft-review-aside .stage-hint { font-size: 12px; }
+.occ .review-summary-screen .review-summary-side .graph-note { font-size: 12px; }
+.occ .review-summary-screen .eval-graph-axis-label,
+.occ .review-aside .game-stats .eval-graph-axis-label { display: none; }
+.occ .review-summary-screen .review-summary-player strong { font-size: 12.5px; }
+.occ .review-summary-screen .review-summary-player small { font-size: 12px; }
+.occ .review-summary-screen .review-summary-accuracy-box small { font-size: 12px; }
+.occ .review-summary-screen .summary-count-label { font-size: 12px; }
+.occ .review-summary-screen .summary-level-row { min-height: 26px; font-size: 12px; }
+.occ .review-summary-screen .summary-game-rating-label { font-size: 12px; }
+.occ .review-summary-screen .summary-game-rating-label .experimental-note { font-size: 12px; padding: 0 5px; }
+.occ .review-aside .move-number { font-size: 12px; }
+.occ .review-aside .coach-bubble-line { font-size: 14px; }
+.occ .review-summary-screen .summary-count-player-name { font-size: 12px; }
+.occ .review-summary-screen .summary-game-rating-label .experimental-note { display: none; }
+
+/* Data-rail type pass: readable body values, 12px captions, and provenance
+   behind a focusable tooltip instead of squeezing the player rows. */
+.occ .review-summary-screen .review-summary-players {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  padding: 7px 18px;
+}
+.occ .review-summary-screen .review-summary-player {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 8px;
+  row-gap: 1px;
+  align-items: center;
+  min-height: 0;
+  padding: 0;
+}
+.occ .review-summary-screen .review-summary-player .summary-player-dot {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+.occ .review-summary-screen .review-summary-player strong {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: 14px;
+  line-height: 1.3;
+}
+.occ .review-summary-screen .review-summary-player small {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: normal;
+}
+.occ .review-summary-screen .summary-count { font-size: 14px; }
+.occ .review-summary-screen .summary-count-label { font-size: 12px; }
+.occ .review-summary-screen .summary-count-player { font-size: 12px; }
+.occ .review-summary-screen .summary-game-rating-value { font-size: 14px; }
+.occ .review-summary-screen .summary-level-row span[role="cell"] { font-size: 14px; }
+.occ .review-summary-screen .review-summary-actions .primary { font-size: 14px; }
+
+.occ .review-source-tip {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--occ-line-strong);
+  border-radius: 50%;
+  color: var(--occ-muted);
+  background: transparent;
+  cursor: help;
+  vertical-align: middle;
+}
+.occ .review-source-tip:hover { color: var(--occ-text); border-color: var(--occ-text-dim); }
+.occ .review-source-tip:focus-visible { outline: 2px solid var(--occ-mint); outline-offset: 2px; }
+.occ .review-source-tooltip {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  bottom: calc(100% + 7px);
+  width: max-content;
+  max-width: 220px;
+  padding: 6px 8px;
+  border: 1px solid var(--occ-line);
+  border-radius: var(--occ-radius-control);
+  color: var(--occ-text);
+  background: var(--occ-tile);
+  box-shadow: none;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform-origin: bottom center;
+  transform: translateX(-50%) translateY(2px) scale(0.96);
+  transition: opacity 140ms var(--occ-ease-out) 0ms, transform 140ms var(--occ-ease-out) 0ms, visibility 0s linear 140ms;
+}
+.occ .review-source-tip:focus-visible .review-source-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0) scale(1);
+  transition: opacity 140ms var(--occ-ease-out) 0ms, transform 140ms var(--occ-ease-out) 0ms, visibility 0s linear 0ms;
+}
+@media (hover: hover) and (pointer: fine) {
+  .occ .review-source-tip:hover .review-source-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0) scale(1);
+    transition: opacity 140ms var(--occ-ease-out) 280ms, transform 140ms var(--occ-ease-out) 280ms, visibility 0s linear 280ms;
+  }
+}
+
+.occ .review-workspace .review-stage:focus-visible {
+  outline: 2px solid var(--occ-mint);
+  outline-offset: 4px;
+}
+.occ .player-bar-id strong { font-size: 14px; }
+.occ .player-bar-id small { display: flex; align-items: center; gap: 5px; font-size: 12px; }
+.occ .review-aside .game-stats .stats-player strong { font-size: 14px; line-height: 1.3; }
+.occ .review-aside .game-stats .stats-player small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.3;
+}
+.occ .review-aside .game-stats .panel-title { font-size: 14px; }
+.occ .review-aside .game-stats > .stats-table > .stats-row .stats-count { font-size: 14px; }
+.occ .review-aside .game-stats > .stats-table > .accuracy-row .stats-value { min-width: 0; }
+.occ .review-aside .game-stats .stats-more summary { font-size: 12px; }
+.occ .review-aside .game-stats .stats-selected-move { font-size: 12px; }
+.occ .review-aside .move-entry-san { font-size: 14px; }
+.occ .review-aside .move-number { font-size: 12px; }
+.occ .review-aside .move-toolbar { font-size: 12px; }
+.occ .review-aside .local-save-status { font-size: 12px; }
+.occ .review-aside .analysis-provenance { font-size: 12px; }
+.occ .review-aside .report-actions .secondary { font-size: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .occ .review-source-tooltip {
+    transform: translateX(-50%);
+    transition: opacity 100ms linear;
+  }
+  .occ .review-source-tip:focus-visible .review-source-tooltip,
+  .occ .review-source-tip:hover .review-source-tooltip {
+    transform: translateX(-50%);
+  }
+}
+
+/* Draft review is one clean workspace: the old duplicate side panel is gone. */
+.occ .review-screen.draft-review-screen { min-height: calc(100vh - var(--occ-bar-height)); min-height: calc(100dvh - var(--occ-bar-height)); }
+.occ .draft-review-workspace {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: calc(100vh - var(--occ-bar-height) - 96px);
+  min-height: calc(100dvh - var(--occ-bar-height) - 96px);
+}
+.occ .draft-review-workspace .review-stage {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  border-right: 0;
+}
+
+/* Import from an account already connected in Settings, not a second form. */
+.occ .import-games-panel {
+  max-height: min(56vh, 520px);
+  padding: 18px 20px 20px;
+}
+.occ .import-connected { display: grid; gap: 12px; }
+.occ .import-connected-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.occ .import-connected-head p { margin: 4px 0 0; color: var(--occ-muted); font-size: 12px; }
+.occ .import-connected-accounts { display: flex; flex-wrap: wrap; gap: 6px; }
+.occ .import-account-choice {
+  display: grid;
+  gap: 2px;
+  padding: 8px 12px;
+  border: 1px solid var(--occ-line);
+  border-radius: var(--occ-radius-control);
+  color: var(--occ-text);
+  background: var(--occ-tile);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.occ .import-account-choice strong { font-size: 12px; font-weight: 600; }
+.occ .import-account-choice small { color: var(--occ-muted); font-size: 10.5px; }
+.occ .import-account-choice:hover,
+.occ .import-account-choice.is-active { border-color: var(--occ-mint); background: var(--occ-tile-2); }
+.occ .import-connected-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--occ-line);
+}
+.occ .import-connected-controls label { display: grid; gap: 5px; color: var(--occ-muted); font-size: 11px; }
+.occ .import-connected-controls input {
+  width: 110px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--occ-line-strong);
+  border-radius: var(--occ-radius-control);
+  color: var(--occ-text);
+  background: var(--occ-tile);
+  font: inherit;
+}
+.occ .import-empty { display: grid; justify-items: start; gap: 8px; padding: 4px 0; }
+.occ .import-empty h4 { margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 600; }
+.occ .import-empty p { margin: 0; max-width: 50ch; color: var(--occ-muted); font-size: 13px; line-height: 1.5; }
+
+@media (max-width: 850px) {
+  .occ .draft-review-workspace { min-height: 0; }
+}
+
+/* The summary footer keeps the merge's added key-moments strip and the three
+   actions outside the board/panel grid. The panel then matches the square
+   board exactly instead of growing 70px taller than it. */
+.occ .review-summary > .review-summary-actions {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 16px;
+  padding: 0;
+  border-top: 0;
+}
+.occ .review-summary > .review-summary-actions .primary,
+.occ .review-summary > .review-summary-actions .secondary {
+  width: auto;
+  min-height: 40px;
+  padding: 0 20px;
+}
+.occ .review-summary > .review-summary-actions .review-engine-note {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+/* Practice mode renders inside the 430px Game report rail now, so its
+   board/card grid must stack instead of using the old full-width two columns. */
+.occ .review-aside > .report .practice-layout {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.occ .review-aside > .report .practice-layout > div { min-width: 0; }
+.occ .review-aside > .report .practice-layout > div:first-child {
+  max-width: 260px;
+  margin-inline: auto;
+}
+.occ .review-aside > .report .practice-card { min-height: 0; }
+
+/* The in-workspace Game report has less vertical room than the summary screen.
+   Tighten the graph and classification rows just enough that the whole report
+   and its two actions fit a 900px-tall desktop window without a scrollbar. */
+.occ .review-aside .review-report-tab .review-summary-side .eval-graph { height: 120px; }
+.occ .review-aside .review-report-tab .summary-count-row { min-height: 23px; }
+
+/* Counts double as labels; Recipe A --clr-blunder (#F88B8B) clears 6.8:1 on
+   the report card surface, matching the badge icon color consistently. */
+.occ .review-summary-screen .summary-count-row[data-type="blunder"] { --summary-quality: var(--clr-blunder); }

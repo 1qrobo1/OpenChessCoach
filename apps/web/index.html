@@ -2,10 +2,42 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0b1220" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#090A0B" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ChessCoach" />
+    <meta name="description" content="Open-source local-first chess review and training workspace." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="OpenChessCoach" />
+    <meta property="og:description" content="Open-source local-first chess review and training workspace." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="OpenChessCoach" />
+    <meta name="twitter:description" content="Open-source local-first chess review and training workspace." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>OpenChess Coach</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <title>OpenChessCoach</title>
+    <script>
+      // This deployment alias serves the HTML but sends engine files to a
+      // different origin, which stops the browser Stockfish worker.
+      // The primary address serves the same build with every file in place.
+      (function () {
+        if (window.location.hostname === 'openchesscoach-yzytc4.freebuff.site') {
+          window.location.replace(
+            'https://occ.freebuff.site' + window.location.pathname + window.location.search + window.location.hash
+          );
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

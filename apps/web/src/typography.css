@@ -1,0 +1,202 @@
+/* --------------------------------------------------------- type + width pass
+   Workspace pages share one 1280px container and the same 52px gutter at large
+   sizes. Review keeps its own full-bleed workspace: its board and side rail are
+   a different layout, and it already owns a 1280px summary width. */
+
+:root {
+  --occ-content-max: 1280px;
+  --occ-page-gutter: clamp(22px, 4vw, 52px);
+}
+
+.occ.app-shell:not(.review-app) .page { max-width: var(--occ-content-max); }
+.dash {
+  max-width: 1152px;
+  padding-right: 32px;
+  padding-left: 32px;
+}
+@media (max-width: 768px) {
+  .dash {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+}
+.settings-shell {
+  max-width: var(--occ-content-max);
+  padding-right: var(--occ-page-gutter);
+  padding-left: var(--occ-page-gutter);
+}
+@media (min-width: 901px) {
+  .settings-shell { grid-template-columns: 190px minmax(0, 1fr); }
+}
+
+/* Body copy is 14px everywhere in the workspace. Captions below stay at 12px. */
+.occ.app-shell:not(.review-app) .page p,
+.occ.app-shell:not(.review-app) .page > .hero p,
+.occ.app-shell:not(.review-app) .dash p,
+.occ.app-shell:not(.review-app) .settings-main p,
+.occ.app-shell:not(.review-app) .page .empty-state {
+  font-size: 14px;
+  line-height: 1.7;
+}
+.occ.app-shell:not(.review-app) .page .puzzle-hint,
+.occ.app-shell:not(.review-app) .page .bot-line span {
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.eyebrow,
+.page > .hero .eyebrow,
+.dash-eyebrow,
+.puzzle-coach > .eyebrow,
+.bot-card .eyebrow,
+.dash-task-minutes,
+.dash-task-number,
+.daily-count span,
+.daily-stats span,
+.daily-task-copy small,
+.puzzle-rating span,
+.puzzle-rating .public-puzzle-status,
+.training-meta,
+.puzzle-source,
+.woodpecker-summary strong,
+.woodpecker-summary > span,
+.bot-elo,
+.bot-status,
+.bot-line strong,
+.opening-search label,
+.opening-progress-summary span,
+.opening-section-heading > span,
+.settings-label,
+.settings-muted,
+.settings-form .local-save-status,
+.settings-form .ollama-model-status,
+.metric span,
+.library-row span,
+.dna-card-head span,
+.dna-card-head small,
+.trend,
+.board-caption,
+.board-coordinates,
+.account-stat-label,
+.account-sync,
+.account-row-meta,
+.account-count,
+.account-chart-axis,
+.account-chart-foot,
+.account-chart-hint,
+.account-opening-name span,
+.account-colour-row span,
+.account-phase-row span,
+.account-source-note,
+.occ-kbd {
+  font-size: 12px;
+}
+
+.occ.app-shell:not(.review-app) .dash .dash-numbers-row span { font-size: 12px; }
+.occ.app-shell:not(.review-app) .dash .dash-count { font-size: 12px; }
+
+/* Controls and links are body-size targets, not captions. */
+.occ.app-shell:not(.review-app) .compact,
+.occ.app-shell:not(.review-app) .dash .compact,
+.occ.app-shell:not(.review-app) .dash .dash-ghost,
+.occ.app-shell:not(.review-app) .page .dash-ghost,
+.occ.app-shell:not(.review-app) .settings-main .dash-ghost,
+.occ.app-shell:not(.review-app) .page .opening-source-links a,
+.occ.app-shell:not(.review-app) .page .opening-video-card > a,
+.occ.app-shell:not(.review-app) .page .opening-selected-head p a,
+.occ.app-shell:not(.review-app) .page .imported-opening-card .button-row a,
+.occ.app-shell:not(.review-app) .page .opening-card .button-row a,
+.occ.app-shell:not(.review-app) .page .puzzles-external-card .external-link,
+.occ.app-shell:not(.review-app) .settings-main .settings-form .button-row a,
+.occ.app-shell:not(.review-app) .settings-main .settings-form .settings-check,
+.occ.app-shell:not(.review-app) .settings-main .settings-form .settings-danger,
+.occ.app-shell:not(.review-app) .settings-main .settings-small,
+.occ.app-shell:not(.review-app) .settings-main .settings-row,
+.occ.app-shell:not(.review-app) .settings-main .settings-row-label,
+.occ.app-shell:not(.review-app) .settings-main .settings-sub,
+.occ.app-shell:not(.review-app) .settings-main .settings-form .ai-switch small,
+.occ.app-shell:not(.review-app) .settings-main .settings-form .ai-switch strong,
+.occ.app-shell:not(.review-app) .settings-main .settings-form .master-ai-switch > span,
+.occ.app-shell:not(.review-app) .puzzles-external-card h3,
+.occ.app-shell:not(.review-app) .page .dna-empty-value,
+.occ.app-shell:not(.review-app) .page .account-opening-rate,
+.occ.app-shell:not(.review-app) .page .account-colour-row > strong,
+.occ.app-shell:not(.review-app) .page .account-phase-row > strong,
+.occ.app-shell:not(.review-app) .page .account-selectors select,
+.occ.app-shell:not(.review-app) .occ-pill-label,
+.occ.app-shell:not(.review-app) .occ-size {
+  font-size: 14px;
+}
+.occ.app-shell:not(.review-app) .page .engine-detail span { font-size: 12px; }
+.occ.app-shell:not(.review-app) .page .engine-detail strong { font-size: 14px; }
+
+/* Coordinates borrow the opposite square colour from the active board theme:
+   dark green on light green, light green on dark green, and the matching
+   pair for every other preset or custom colour. */
+.light-square .square-coord,
+.dark-square .square-coord {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 12px;
+  line-height: 1;
+  opacity: 1;
+}
+.light-square .square-coord { color: var(--board-dark-square, #769656); }
+.dark-square .square-coord { color: var(--board-light-square, #eeeed2); }
+.daily-task-number { color: var(--occ-muted); }
+
+/* Remaining captions and controls outside the first viewport. */
+.nav-label,
+.experimental-note,
+.external-link small,
+.nav-meantime .external-link small,
+.occ-menu-eyebrow,
+.occ-popover-title,
+.occ-guide-label,
+.occ-edit-label,
+.occ-live,
+.occ-tray-label,
+.occ-palette-foot,
+.settings-form .local-save-status,
+.settings-form .ollama-model-status,
+.ollama-model-status,
+.board-appearance-heading span,
+.board-appearance-preset,
+.board-coordinates,
+.player-bar-id small,
+.eval-bar-label,
+.puzzle-analysis-head small,
+.analysis-evaluation-copy,
+.opencoach-explanation strong,
+.chat-message strong,
+.coach-eval-pill,
+.opening-explorer-summary,
+.opening-explorer-rank,
+.opening-explorer-games,
+.opening-explorer-wdl,
+.opening-explorer-legend,
+.lichess-study-list small,
+.lichess-annotation > span,
+.opening-annotation-count,
+.ai-onboarding small,
+.batch-progress span {
+  font-size: 12px;
+}
+
+.occ.app-shell:not(.review-app) .occ-field,
+.occ.app-shell:not(.review-app) .occ-popover-hint,
+.occ.app-shell:not(.review-app) .occ-palette-row,
+.occ.app-shell:not(.review-app) .occ-palette-empty,
+.occ.app-shell:not(.review-app) .settings-field,
+.occ.app-shell:not(.review-app) .settings-form > label,
+.occ.app-shell:not(.review-app) .settings-note,
+.occ.app-shell:not(.review-app) .settings-form .settings-check,
+.occ.app-shell:not(.review-app) .import-note,
+.occ.app-shell:not(.review-app) .import-profile-controls label,
+.occ.app-shell:not(.review-app) .coach-game-select,
+.occ.app-shell:not(.review-app) .lichess-study-controls label,
+.occ.app-shell:not(.review-app) .opening-video-editor label,
+.occ.app-shell:not(.review-app) .board-appearance-custom label {
+  font-size: 14px;
+}

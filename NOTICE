@@ -1,0 +1,55 @@
+OpenChessCoach - Third-Party Notices
+====================================
+
+OpenChessCoach is licensed under the GNU General Public License v3.0; see
+the LICENSE file. This NOTICE collects the attribution and notice statements
+for third-party components used by this repository. Extended credits are
+maintained in ATTRIBUTIONS.md.
+
+1. Stockfish
+   OpenChessCoach drives the Stockfish chess engine
+   (https://stockfishchess.org/) over the UCI protocol. Stockfish is
+   licensed under the GNU General Public License v3.0. Stockfish is NOT
+   bundled with this repository; every user installs their own Stockfish
+   binary (see README.md).
+
+2. Lichess accuracy formulas
+   The win-percent, move-accuracy, and game-accuracy computations in
+   packages/chess-core/src/accuracy.js follow the formulas published in
+   Lichess's public accuracy documentation
+   (https://lichess.org/page/accuracy). They were reimplemented
+   independently from that written description; no Lichess source code is
+   included.
+
+3. cburnett chess pieces
+   The piece artwork embedded in apps/web/src/assets/cburnett.css is the
+   cburnett set created by Colin M. L. Burnett, obtained from the
+   Chessground project (https://github.com/lichess-org/chessground) and
+   distributed under CC BY-SA 3.0
+   (https://creativecommons.org/licenses/by-sa/3.0/). The embedded
+   artwork in that file is governed by CC BY-SA 3.0, not by the
+   repository's GPL-3.0 license, which governs the rest of the project.
+
+4. chess.js
+   Chess move generation, validation, and PGN handling use chess.js
+   (https://github.com/jhlywa/chess.js), licensed under the BSD 2-Clause
+   license.
+
+5. RatingNet
+   The experimental game-level rating estimator follows the RatingNet
+   architecture (https://github.com/alankbi/ratingnet), whose source code
+   is MIT licensed. No RatingNet model weights are distributed with this
+   repository, and the license status of independently obtained weights is
+   unverified.
+
+6. Other third-party libraries and assets
+   All remaining runtime and build dependencies carry permissive licenses
+   compatible with GPL-3.0 (MIT, ISC, BSD-2-Clause, BSD-3-Clause,
+   Apache-2.0, 0BSD, CC0-1.0, CC-BY-4.0, and one dual MIT/CC0-1.0 entry),
+   as recorded in the package manifests and ATTRIBUTIONS.md. Notable
+   components: React (MIT), Express (MIT), onnxruntime-node (MIT),
+   Vite (MIT), Playwright (Apache-2.0), and lucide-react (ISC,
+   https://lucide.dev) for UI icons.
+
+   Move and puzzle feedback sounds are synthesized in the browser with the
+   Web Audio API; this project ships no third-party audio assets.

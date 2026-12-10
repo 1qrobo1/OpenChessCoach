@@ -1,0 +1,2865 @@
+{
+  "skills": {
+    "3d-web-experience": {
+      "commit": "346c313fd2ec241a088c68274da26c538422568b",
+      "computedHash": "0fda3a79771f83f8e105e7dfd52490737c9f526d6cc0ccf12560b059254cbc66",
+      "installMode": "copy",
+      "skillPath": "packs/global-skillshare-import/wave-001/3d-web-experience/SKILL.md",
+      "source": "kursku/skills",
+      "sourceType": "github"
+    },
+    "a11y-audit": {
+      "commit": "d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6",
+      "computedHash": "76fbb7d52509f2f39b3851e457981269e11b9befbd61c7cc6a53e99d93461641",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/a11y-audit/SKILL.md",
+      "source": "plugin87/ux-ui-agent-skills",
+      "sourceType": "github"
+    },
+    "a11y-pass": {
+      "commit": "1af956f2009253b6453e0b67450edbb185cce29d",
+      "computedHash": "ae4105c0134b81269214c35e89a48265b1bfadde41b30d3d75f508fc9428508f",
+      "installMode": "copy",
+      "skillPath": "skills/a11y-pass/SKILL.md",
+      "source": "KyaniteLabs/tastecheck",
+      "sourceType": "github"
+    },
+    "ab-testing": {
+      "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
+      "computedHash": "56e4fd344bf686d5d3a083b2728a9fd65f173f047a6535eeb05712dd7ee10f13",
+      "installMode": "copy",
+      "skillPath": "skills/ab-testing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "accessibility-review": {
+      "commit": "93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6",
+      "computedHash": "47f1742bc651c43275a313d159623cf51b5cda8934bfc9088c404a593e5a7e9e",
+      "installMode": "copy",
+      "skillPath": "design/skills/accessibility-review/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "afk": {
+      "commit": "0a657eaee0c43cbc6ec32ccb92abe9a946c972a6",
+      "computedHash": "36877a032a45a6659b596031d530706c71bd062f294b8c106ad7b8b4570f542d",
+      "installMode": "copy",
+      "skillPath": "skills/afk/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
+    "aframe-webxr": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "745296c5a74e224260fceebf81755d6f3284cc0297299e33c403f4e53d49500e",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/aframe-webxr/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "agent-browser": {
+      "commit": "f5457eab66a1f086deb6a0052bad0df7003a9b96",
+      "computedHash": "a0dfac7503f69bcf529b2660fc79964064c4f179eb65695904ddc45fc0d99d20",
+      "installMode": "copy",
+      "skillPath": "skills/agent-browser/SKILL.md",
+      "source": "vercel-labs/agent-browser",
+      "sourceType": "github"
+    },
+    "agentic": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "e6bc297980bf47b5eacdf86bfef59648fb3b4a50b01363a85457c15793ee1318",
+      "installMode": "copy",
+      "skillPath": "skills/agentic/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "algorithmic-art": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "4a85abfeaa09f2dd2c4b76c85d57b65f61dc10d55c3cca245989cee8897c2be5",
+      "installMode": "copy",
+      "skillPath": "skills/algorithmic-art/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "anatomy": {
+      "commit": "1482e8469b0a9e0d8cc18ea2740a01423d29ae80",
+      "computedHash": "a9a04fcc6d8e5e8229657523b02779954821b31d630617cdb6457dfd34cd0993",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "wheresryan22/anatomy",
+      "sourceType": "github"
+    },
+    "animate": {
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "computedHash": "c622e29fa956aea703dc4e2b8726d9a017d438beb284a60bc3fdb2540c602102",
+      "installMode": "copy",
+      "skillPath": "skills/animate/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "animate-expo": {
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "computedHash": "f221c9cfe03d9255ac3e2383bfb8b1481036142fe2fe9567403eb071d21092bb",
+      "installMode": "copy",
+      "skillPath": "skills/animate-expo/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "animated-component-libraries": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "2f526187229349d291cc682ec953ec57ba35c3f2fef6553cfde6ffb91e440514",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/animated-component-libraries/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "animation-performance": {
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "computedHash": "1ff92f577fc2b7781ed622fd4eb5e514c252cf5cb95c3661743cd127ee01290a",
+      "installMode": "copy",
+      "skillPath": "skills/animation-performance/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "animation-vocabulary": {
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "computedHash": "e1d19134dc63dfb09379f7b42557b63b6123becdd36d15bae991d0b6ca5b2110",
+      "installMode": "copy",
+      "skillPath": "skills/animation-vocabulary/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "animations": {
+      "commit": "8ff612f36fe5166c87d40bbe7790ca34e8d319f5",
+      "computedHash": "930c433db288a262f1f8b7b675adadbb434d4a7e45c69907a68482b007130301",
+      "installMode": "copy",
+      "skillPath": "catalog/animations/SKILL.md",
+      "source": "Krishna-Modi12/frontend-design-pro",
+      "sourceType": "github"
+    },
+    "animejs": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "44f9ade0880f61041c326738b3fc39dc06887f9384fc8cf344c62503c8187f21",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/animejs/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "ant": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "189e039a039e5413aab02033476c88f0a41d1ead1bae9e56f469a946fa403406",
+      "installMode": "copy",
+      "skillPath": "skills/ant/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "anti-slop": {
+      "commit": "1c3908b7efb56ec24624436dea5c32a371eb487c",
+      "computedHash": "afbb303a1941593fb6f9003671a27a80042636843c344b6d6c61594d82165755",
+      "installMode": "copy",
+      "skillPath": "skills/anti-slop/SKILL.md",
+      "source": "Gesso-Build/skills",
+      "sourceType": "github"
+    },
+    "anti-slop-design": {
+      "commit": "071fd3c40a57d1e6bd6953b4d10974afb4626d04",
+      "computedHash": "5a5c6b208febb30f43752bc75b0906f37661ebc25b27a5dcd3353243d133d4c5",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "wwewtech/anti-slop-design",
+      "sourceType": "github"
+    },
+    "anti-ui-slop": {
+      "commit": "8d5f0a6ce22af2bf95525d1a547fc59793f5cf9e",
+      "computedHash": "f73b0ed4a73238a0490ed147503ac259ec37675029517a5ecc4b38b5465a19b2",
+      "installMode": "copy",
+      "skillPath": "skills/anti-ui-slop/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "antislop": {
+      "commit": "aff9f88931fd0b168d4d350e6a94c17cd9682c7e",
+      "computedHash": "0954e5686b1bcfee5ac351c7475958351be448f30f40bac26a27ceebd0b0ca0d",
+      "installMode": "copy",
+      "skillPath": "skills/antislop/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github"
+    },
+    "antislop-code": {
+      "commit": "aff9f88931fd0b168d4d350e6a94c17cd9682c7e",
+      "computedHash": "b5a101fe3c2aa4ebce2ceb4e435ef80272b3b70cc6be647a6aa31fe02452102e",
+      "installMode": "copy",
+      "skillPath": "skills/antislop-code/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github"
+    },
+    "antislop-copywriting": {
+      "commit": "aff9f88931fd0b168d4d350e6a94c17cd9682c7e",
+      "computedHash": "a962d0633adffc3dd03737c03c5d6ff0e4b77a13106752fd223849303130b0bd",
+      "installMode": "copy",
+      "skillPath": "skills/antislop-copywriting/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github"
+    },
+    "antislop-human": {
+      "commit": "aff9f88931fd0b168d4d350e6a94c17cd9682c7e",
+      "computedHash": "c1fbde27080c576ca6cb3b9ed4d7b9bdfda1bbf159cf37060be8465650517f79",
+      "installMode": "copy",
+      "skillPath": "skills/antislop-human/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github"
+    },
+    "antislop-layoutmobile": {
+      "commit": "aff9f88931fd0b168d4d350e6a94c17cd9682c7e",
+      "computedHash": "c3f54f8a065e9c371a9c5bb5076b41fc06bbeaeaca125f35459a4b8b17be34f2",
+      "installMode": "copy",
+      "skillPath": "skills/antislop-layoutmobile/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github"
+    },
+    "antislop-pixel": {
+      "commit": "aff9f88931fd0b168d4d350e6a94c17cd9682c7e",
+      "computedHash": "63479482fccec676bc3a4a58ad5d5d7ca10609905e272df7d5afa7467805e0ee",
+      "installMode": "copy",
+      "skillPath": "skills/antislop-pixel/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github"
+    },
+    "antislop-ui": {
+      "commit": "aff9f88931fd0b168d4d350e6a94c17cd9682c7e",
+      "computedHash": "5f185bcc02f1c0b3948844db7666408ced48ea45cbed89e18b01e96faa4ba34d",
+      "installMode": "copy",
+      "skillPath": "skills/antislop-ui/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github"
+    },
+    "apple-design": {
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "computedHash": "163ba8b42c7d9d5ccb08674266d4727c9ec610b9d876c906b1f29ce5e0d933da",
+      "installMode": "copy",
+      "skillPath": "skills/apple-design/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "apply-aesthetic": {
+      "commit": "d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6",
+      "computedHash": "5a180eae735d488164012a45a0debf5145e2ffd27c8d4c781df310239706d5ad",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/apply-aesthetic/SKILL.md",
+      "source": "plugin87/ux-ui-agent-skills",
+      "sourceType": "github"
+    },
+    "art-direction": {
+      "commit": "1af956f2009253b6453e0b67450edbb185cce29d",
+      "computedHash": "ceca13a5617af1428583c9db59860692afe38213d646577d1d9c77b3485fae9b",
+      "installMode": "copy",
+      "skillPath": "skills/art-direction/SKILL.md",
+      "source": "KyaniteLabs/tastecheck",
+      "sourceType": "github"
+    },
+    "artistic": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "a36345888c0c36592c575dbbf81c5d42e781a8e590bc2d0911f34eb7cd8f1fc1",
+      "installMode": "copy",
+      "skillPath": "skills/artistic/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "ask-emil": {
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "computedHash": "bd3ff9aa4a82f760b71fff781660c6f5bb80ea43b1631cbe0f2696e30e0122f3",
+      "installMode": "copy",
+      "skillPath": "skills/ask-emil/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "ask-sonner": {
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "computedHash": "9e82788679f5f71c9e0686b66200565c3f4e47037a06b9d1e94567ed42361bbc",
+      "installMode": "copy",
+      "skillPath": "skills/ask-sonner/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "awwwards": {
+      "commit": "86a4076e6ce3d4587fded76fbb6919388cfc1d1f",
+      "computedHash": "da8296ba0b1432159ce23330d73e38618e796dc3d235d3a7325d12a194a4ce92",
+      "installMode": "copy",
+      "skillPath": "awwwards/SKILL.md",
+      "source": "juliobsz/skills",
+      "sourceType": "github"
+    },
+    "babylonjs-engine": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "989417e889df1fbc3749f0f996eebc12c392d0314fea3a385ee0b61abfdba6f5",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/babylonjs-engine/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "banner-design": {
+      "commit": "ad81b313fe9708039bde40a286605540bab736e9",
+      "computedHash": "4b22f6f48afc6fcd72e6f3ae106a4dca11b33b88221efded1f5c62d8f9afb50d",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/banner-design/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "barba-js": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "ee871c54752e84dfe5e01b1b4ad6812d7f281b53819d720abc939624964432f8",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/barba-js/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "basic": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "d1d4294623fb2fe4420ce7df983d05475ae8d4d781614aa42cec5ab868843224",
+      "installMode": "copy",
+      "skillPath": "skills/basic/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "beautify": {
+      "commit": "01bd10f79a4b6a741be78e3184612a90ecbd54ef",
+      "computedHash": "d71ac37532473b9f144973421efc98815f74e2f7002cfd7f95f312dad8b10338",
+      "installMode": "copy",
+      "skillPath": "skills/beautify/SKILL.md",
+      "source": "whawkinsiv/solo-founder-skills",
+      "sourceType": "github"
+    },
+    "bento": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "77da884e51a98192bcd779895d8a8ab5e3b9ca8d2bc3932e70fd9f5a1db4ff76",
+      "installMode": "copy",
+      "skillPath": "skills/bento/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "better-accessibility": {
+      "commit": "0a657eaee0c43cbc6ec32ccb92abe9a946c972a6",
+      "computedHash": "1da0d428695e5bc317101ee09624fea07d56a72db6ca9eee9fe166b57de6c52d",
+      "installMode": "copy",
+      "skillPath": "skills/better-accessibility/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
+    "better-colors": {
+      "commit": "0a657eaee0c43cbc6ec32ccb92abe9a946c972a6",
+      "computedHash": "6bd97cb922230031c416da89e3e30f31856e7c397d4595c951cced9350a2e0c6",
+      "installMode": "copy",
+      "skillPath": "skills/better-colors/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
+    "better-interface": {
+      "commit": "0a657eaee0c43cbc6ec32ccb92abe9a946c972a6",
+      "computedHash": "42c3d2c444d69a03e6dda656da59e52c6cfafebbf322037b01dd56046e6adf24",
+      "installMode": "copy",
+      "skillPath": "skills/better-interface/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
+    "better-layout": {
+      "commit": "0a657eaee0c43cbc6ec32ccb92abe9a946c972a6",
+      "computedHash": "1c413249d35f92934698279de5de3759ed1a5ec9b8c02f96a972fb0ecb83a95f",
+      "installMode": "copy",
+      "skillPath": "skills/better-layout/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
+    "better-motion": {
+      "commit": "0a657eaee0c43cbc6ec32ccb92abe9a946c972a6",
+      "computedHash": "de38d38bc135d7b8a7a6ad3e146152e140a58954e7a1f50a39af63a95a382ce2",
+      "installMode": "copy",
+      "skillPath": "skills/better-motion/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
+    "better-typography": {
+      "commit": "0a657eaee0c43cbc6ec32ccb92abe9a946c972a6",
+      "computedHash": "4a1b00bc0f9c3c7a83f9cb94dfa67359bdd12e160afc3cd69a01c0c1f6d240ff",
+      "installMode": "copy",
+      "skillPath": "skills/better-typography/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
+    "better-ui": {
+      "commit": "0a657eaee0c43cbc6ec32ccb92abe9a946c972a6",
+      "computedHash": "e9e9bedb426428a6f9d86927b77f14b6acc3d348a7ec9552c071bc2bfb39ca65",
+      "installMode": "copy",
+      "skillPath": "skills/better-ui/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
+    "better-writing": {
+      "commit": "0a657eaee0c43cbc6ec32ccb92abe9a946c972a6",
+      "computedHash": "2a1272ec964d55720f0aa7b95bf198aa488099950f52f4dbd975906438b955af",
+      "installMode": "copy",
+      "skillPath": "skills/better-writing/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
+    "blender-web-pipeline": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "a9e57513f74a0883f590a456d4fd4d1ecbb1420331188ee883500bf8dbd3f8b8",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/blender-web-pipeline/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "bold": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "c66d6868835dc11bbf2639622a459f37c2cbb30b826b3e634bf209a8fb896ccb",
+      "installMode": "copy",
+      "skillPath": "skills/bold/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "brand": {
+      "commit": "ad81b313fe9708039bde40a286605540bab736e9",
+      "computedHash": "b721d41906980d52b9563fe81ecc0fb39785ac12151b936a8080e11c4d4c7b8f",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/brand/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "brand-guidelines": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "10067cdd9be9cd5d97c741fc6e25830135afa0e11cc71e567b75763e26d08799",
+      "installMode": "copy",
+      "skillPath": "skills/brand-guidelines/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "brand-landingpage": {
+      "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+      "computedHash": "98f4677c15564cc60e0211acea681edc4e39fc913e7b7fc59840f1015f805bc5",
+      "installMode": "copy",
+      "skillPath": "plugins/brand-landingpage/skills/brand-landingpage/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "brandkit": {
+      "commit": "d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6",
+      "computedHash": "1b32dbacd3d332602de9fba0dc1d3515943db5b3d6be613d4aa8031f2e52a7cb",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/brandkit/SKILL.md",
+      "source": "plugin87/ux-ui-agent-skills",
+      "sourceType": "github"
+    },
+    "break": {
+      "commit": "0a657eaee0c43cbc6ec32ccb92abe9a946c972a6",
+      "computedHash": "041fe26ec8552f3e9114fd21a006a91cc82f30fb7561694ab12601c0a8b42cc9",
+      "installMode": "copy",
+      "skillPath": "skills/break/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
+    "break-ui": {
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "computedHash": "f089f3663e197fb4e106249df70e815a96e3236520a2e1c0919d1694816baca8",
+      "installMode": "copy",
+      "skillPath": "skills/break-ui/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "brutalism": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "0d642d0e9901d3e829704a9290410538e4eb468093c61a7a83b93dc8bd846410",
+      "installMode": "copy",
+      "skillPath": "skills/brutalism/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "build-design": {
+      "commit": "0a657eaee0c43cbc6ec32ccb92abe9a946c972a6",
+      "computedHash": "78b640694e568d796dd9044256889d8b28853d98f3349dd08305ae9aeea4aaac",
+      "installMode": "copy",
+      "skillPath": "skills/build-design/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
+    "cafe": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "4a4834b38082c804678326cfa4fc556b8b0e55c0fe8dd039f937d8a2b5b05708",
+      "installMode": "copy",
+      "skillPath": "skills/cafe/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "canvas-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "1866477474e694f562261008bb6a817e53f027b6347b062fbd1e2ee2eb83f20d",
+      "installMode": "copy",
+      "skillPath": "skills/canvas-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "canvas-typography": {
+      "commit": "8ff612f36fe5166c87d40bbe7790ca34e8d319f5",
+      "computedHash": "b30aab48aa10f27244a81bc3a5d80782a16820d0237b62b6e762dee7ee2cec8a",
+      "installMode": "copy",
+      "skillPath": "catalog/canvas-typography/SKILL.md",
+      "source": "Krishna-Modi12/frontend-design-pro",
+      "sourceType": "github"
+    },
+    "chart-visualization": {
+      "commit": "1c3b816bbb79b18e32a6262dedc662066e947d46",
+      "computedHash": "f23e5c41e5c36f4af5f2599eb94c808a21ff5eefa483acfb710af28d7e619069",
+      "installMode": "copy",
+      "skillPath": "skills/public/chart-visualization/SKILL.md",
+      "source": "bytedance/deer-flow",
+      "sourceType": "github"
+    },
+    "choreograph": {
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "computedHash": "a33a7cf57eacff502f833778eed62244fb5a890bb25124dacde73bcf8716218c",
+      "installMode": "copy",
+      "skillPath": "skills/choreograph/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "churn-prevention": {
+      "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
+      "computedHash": "de31f41ad671c6237b61423a475eb9b9f7973a4eb629a3c38bbf7b49e24aabbe",
+      "installMode": "copy",
+      "skillPath": "skills/churn-prevention/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "claude": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "563b40a8891e571d5e3e49860f6014d93b688d07632097a322c4ab7c7316600a",
+      "installMode": "copy",
+      "skillPath": "skills/claude/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "claymorphism": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "a2ec0b32d28a07d98643a4d43853b3e1f7240f0a43ac825b51ed401afbb3f437",
+      "installMode": "copy",
+      "skillPath": "skills/claymorphism/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "clean": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "6c2ea556ed46bc2aa89edf2e0e50a8746587f6b80f7593a5ac58008400505016",
+      "installMode": "copy",
+      "skillPath": "skills/clean/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "codex": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "3792fa15a8059eada1e82a05ffc2cac5ea79cd73a80b2b56b3d93f13a6642d44",
+      "installMode": "copy",
+      "skillPath": "skills/codex/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "codex-frontend-design": {
+      "commit": "9f954c3b63fda0d1875252009c196bf15072c1ca",
+      "computedHash": "5ef7b44cd7b2f1609973fac53de78f734307af63d394d529742989479051dc2f",
+      "installMode": "copy",
+      "skillName": "frontend-design",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "am-will/codex-skills",
+      "sourceType": "github"
+    },
+    "cognitive-a11y": {
+      "commit": "1af956f2009253b6453e0b67450edbb185cce29d",
+      "computedHash": "2feb80ad162ea016992ee5b63e3bd3e69de88f0710f3dbf172c94b4a97545155",
+      "installMode": "copy",
+      "skillPath": "skills/cognitive-a11y/SKILL.md",
+      "source": "KyaniteLabs/tastecheck",
+      "sourceType": "github"
+    },
+    "color-system": {
+      "commit": "1af956f2009253b6453e0b67450edbb185cce29d",
+      "computedHash": "d8cb4f4e0c8f57c92b8181ccd5c6d2b9e89a086b6c555b94f6d4f5960258a7c5",
+      "installMode": "copy",
+      "skillPath": "skills/color-system/SKILL.md",
+      "source": "KyaniteLabs/tastecheck",
+      "sourceType": "github"
+    },
+    "color-themes": {
+      "commit": "8ff612f36fe5166c87d40bbe7790ca34e8d319f5",
+      "computedHash": "bdfa5b221bbb8da55a9f18b06f09f73de2094e29668399dae208c16850b97873",
+      "installMode": "copy",
+      "skillPath": "catalog/color-themes/SKILL.md",
+      "source": "Krishna-Modi12/frontend-design-pro",
+      "sourceType": "github"
+    },
+    "colorful": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "50157a830c9d6131072b6e381f65dba59fdaa6107b7f4550cec9c9fc26275020",
+      "installMode": "copy",
+      "skillPath": "skills/colorful/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "component-patterns": {
+      "commit": "8ff612f36fe5166c87d40bbe7790ca34e8d319f5",
+      "computedHash": "cbc6907edf8b9ef0a275ea49adb5b22f59bf6a56b63eb670d9db362c5948f041",
+      "installMode": "copy",
+      "skillPath": "catalog/component-patterns/SKILL.md",
+      "source": "Krishna-Modi12/frontend-design-pro",
+      "sourceType": "github"
+    },
+    "component-states": {
+      "commit": "1af956f2009253b6453e0b67450edbb185cce29d",
+      "computedHash": "38db81977dfa664eccbf1a6bd035ad20ca52b200af4422d605f9f39d42e0bbf8",
+      "installMode": "copy",
+      "skillPath": "skills/component-states/SKILL.md",
+      "source": "KyaniteLabs/tastecheck",
+      "sourceType": "github"
+    },
+    "contemporary": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "ef367854a847ce66eb6a1f7df3c3f6932c87b544920f570aa906885d7c064e75",
+      "installMode": "copy",
+      "skillPath": "skills/contemporary/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "copy-editing": {
+      "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
+      "computedHash": "faf2d2cb156cdebe9b7ad16df2d25e42494e6069b33f237f5cdd24b04853636b",
+      "installMode": "copy",
+      "skillPath": "skills/copy-editing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "copywriting": {
+      "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
+      "computedHash": "6b86be15d7e8397c27d339fbcbf72718854f96f096ca617889e45b5b8174c393",
+      "installMode": "copy",
+      "skillPath": "skills/copywriting/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "corporate": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "6c5e121b0b45e51c6b989df1ddddedf7e20c86dc6ef9cd693d75f310b411b002",
+      "installMode": "copy",
+      "skillPath": "skills/corporate/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "cosmic": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "c17419ed833f3872641529093db98b3ebccc8cf31c40c47e9ea459431d5f9c38",
+      "installMode": "copy",
+      "skillPath": "skills/cosmic/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "creative": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "268eabb99a83a9429c7cc7e2fb5885abc720d9687205a66846e7326a4ddfdfab",
+      "installMode": "copy",
+      "skillPath": "skills/creative/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "critique": {
+      "commit": "d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6",
+      "computedHash": "862725eef2e4147be8a6d10a8bbab8b140941ec1110db2cc8e4fe7a3a287b038",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/critique/SKILL.md",
+      "source": "plugin87/ux-ui-agent-skills",
+      "sourceType": "github"
+    },
+    "cro": {
+      "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
+      "computedHash": "cc8040529654755144b4dedce5f075ead4667969978257596a05fa4282a5b42f",
+      "installMode": "copy",
+      "skillPath": "skills/cro/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "css-native": {
+      "commit": "83597134ba8ff59838270f94d7ac7282ffa3b54d",
+      "computedHash": "88fb15099384642dc3fee5dae54117292124457ce81fd8e5d49e0b874e048026",
+      "installMode": "copy",
+      "skillPath": "skills/09-by-tool-framework/css-native/SKILL.md",
+      "source": "dylantarre/animation-principles",
+      "sourceType": "github"
+    },
+    "data-dashboard": {
+      "commit": "d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6",
+      "computedHash": "c225fe78aff8fe52c3914d48cf12ce059c3fc40c731dd7af1dfca3bb0bb67bfe",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/data-dashboard/SKILL.md",
+      "source": "plugin87/ux-ui-agent-skills",
+      "sourceType": "github"
+    },
+    "data-tables": {
+      "commit": "8ff612f36fe5166c87d40bbe7790ca34e8d319f5",
+      "computedHash": "b3b44ed253041f80f3b51eda6c0c4229a0aa0723d07a70ea324e51c1993bd927",
+      "installMode": "copy",
+      "skillPath": "catalog/data-tables/SKILL.md",
+      "source": "Krishna-Modi12/frontend-design-pro",
+      "sourceType": "github"
+    },
+    "data-viz": {
+      "commit": "1af956f2009253b6453e0b67450edbb185cce29d",
+      "computedHash": "33df4cea2984b26c019e973972cc10d2539bec6c2d5be6276c5ca855d8f3d1f4",
+      "installMode": "copy",
+      "skillPath": "skills/data-viz/SKILL.md",
+      "source": "KyaniteLabs/tastecheck",
+      "sourceType": "github"
+    },
+    "databricks-app-design": {
+      "commit": "13d4aa385e96af088b11edbf661814c63e2601c4",
+      "computedHash": "a837c68589b67beb482187a4199a5e2216c2abc65c35f8344528f0c56fcc3860",
+      "installMode": "copy",
+      "skillPath": "skills/databricks-app-design/SKILL.md",
+      "source": "databricks/databricks-agent-skills",
+      "sourceType": "github"
+    },
+    "design": {
+      "commit": "ad81b313fe9708039bde40a286605540bab736e9",
+      "computedHash": "9ae95b3297d9fb2ab5149e46d4819183072f9c977fa9db3df1d87686c57850c3",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/design/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "design-code": {
+      "commit": "d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6",
+      "computedHash": "299acefbd46ffdd9f805acea372458a129116bb5ef3ed2179a2917d56cf15b42",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/design-code/SKILL.md",
+      "source": "plugin87/ux-ui-agent-skills",
+      "sourceType": "github"
+    },
+    "design-component": {
+      "commit": "d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6",
+      "computedHash": "7630bc46a873b9f9565d31f72e0c77eb4d23044229afed999cc2135ac72bac7e",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/design-component/SKILL.md",
+      "source": "plugin87/ux-ui-agent-skills",
+      "sourceType": "github"
+    },
+    "design-consultation": {
+      "commit": "0a3182ef91d32190e0c46c144b0b7fdcf64fda20",
+      "computedHash": "47136fe614150d5512c383adddabd2da93672afdd8cc1b603d2b3af95d635bef",
+      "installMode": "copy",
+      "skillPath": "design-consultation/SKILL.md",
+      "source": "garrytan/gstack",
+      "sourceType": "github"
+    },
+    "design-doctrine": {
+      "commit": "d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6",
+      "computedHash": "55ed36320f74a11cc1ea1dc2e4b858f8f48aa76723947c17903cf5941503c614",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/design-doctrine/SKILL.md",
+      "source": "plugin87/ux-ui-agent-skills",
+      "sourceType": "github"
+    },
+    "design-html": {
+      "commit": "0a3182ef91d32190e0c46c144b0b7fdcf64fda20",
+      "computedHash": "d107720df6d332f63de92eae320cbc52157f2aab7c0a5c231b16583b03d39bbd",
+      "installMode": "copy",
+      "skillPath": "design-html/SKILL.md",
+      "source": "garrytan/gstack",
+      "sourceType": "github"
+    },
+    "design-it": {
+      "commit": "4f100670bac7eaaa43d11912a860df53db0e66a4",
+      "computedHash": "4c65b404811a76006627c95963a5724ec16292bea2ddfa5bd4b843f5196d208c",
+      "installMode": "copy",
+      "skillPath": "skills/design-it/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    },
+    "design-md": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "5e11b08219e28e444b3990366a568306a634f450bafb79aa4cb5cdf8fc1a661d",
+      "installMode": "copy",
+      "skillPath": "plugins/stitch-utilities/skills/design-md/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "design-md-skill": {
+      "commit": "a2c267673ec9dc166a8b769f3dae391f8640894f",
+      "computedHash": "8d6a5269576dd67d3518c3f3138b48eec12b54e9d105db599715adc8f3d80426",
+      "installMode": "copy",
+      "skillName": "design-md",
+      "skillPath": "SKILL.md",
+      "source": "arumwu/design-md-skill",
+      "sourceType": "github"
+    },
+    "design-motion": {
+      "commit": "0a3182ef91d32190e0c46c144b0b7fdcf64fda20",
+      "computedHash": "2fd6eb3f67968a0ce14d2036ee4a96686af91c30659f323d045a38c5c333a51a",
+      "installMode": "copy",
+      "skillPath": "design-motion/SKILL.md",
+      "source": "garrytan/gstack",
+      "sourceType": "github"
+    },
+    "design-os-frontend-design": {
+      "commit": "2f14c4611f06e0d866b1fba02f1bfb27d3ef1ef1",
+      "computedHash": "ea855c9714b7b582e85aecefefb40aab4671773cf58c6a011897ba378824053f",
+      "installMode": "copy",
+      "skillName": "frontend-design",
+      "skillPath": ".agents/skills/frontend-design/SKILL.md",
+      "source": "buildermethods/design-os",
+      "sourceType": "github"
+    },
+    "design-principles": {
+      "commit": "8ff612f36fe5166c87d40bbe7790ca34e8d319f5",
+      "computedHash": "f4ec5c18310069863d1d0fc43051a52a4672e2c321374743ee535485e2ef03cf",
+      "installMode": "copy",
+      "skillPath": "catalog/design-principles/SKILL.md",
+      "source": "Krishna-Modi12/frontend-design-pro",
+      "sourceType": "github"
+    },
+    "design-qa": {
+      "commit": "d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6",
+      "computedHash": "84a1ca63a227d8297618325de6f23313a4446d2baf2dd5f74086203c6a416829",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/design-qa/SKILL.md",
+      "source": "plugin87/ux-ui-agent-skills",
+      "sourceType": "github"
+    },
+    "design-research": {
+      "commit": "8ff612f36fe5166c87d40bbe7790ca34e8d319f5",
+      "computedHash": "674d22df62097ba7bed8f87f314e2411556e62d1f86ce25205059a99f197272d",
+      "installMode": "copy",
+      "skillPath": "catalog/design-research/SKILL.md",
+      "source": "Krishna-Modi12/frontend-design-pro",
+      "sourceType": "github"
+    },
+    "design-review": {
+      "commit": "0a3182ef91d32190e0c46c144b0b7fdcf64fda20",
+      "computedHash": "51937d4106b349aad05ad47e66a2852d4817725933787b08d420077b05f419a3",
+      "installMode": "copy",
+      "skillPath": "design-review/SKILL.md",
+      "source": "garrytan/gstack",
+      "sourceType": "github"
+    },
+    "design-screen": {
+      "commit": "d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6",
+      "computedHash": "8257261264cf39536aa4455406de19b84c7dcce21d34d66af3598bb2d858a7d9",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/design-screen/SKILL.md",
+      "source": "plugin87/ux-ui-agent-skills",
+      "sourceType": "github"
+    },
+    "design-shotgun": {
+      "commit": "0a3182ef91d32190e0c46c144b0b7fdcf64fda20",
+      "computedHash": "ac3ac5f70afca2efbbf7c0a9036f197cc7e0ea97815ce4c904d1d2d86dac0063",
+      "installMode": "copy",
+      "skillPath": "design-shotgun/SKILL.md",
+      "source": "garrytan/gstack",
+      "sourceType": "github"
+    },
+    "design-system": {
+      "commit": "ad81b313fe9708039bde40a286605540bab736e9",
+      "computedHash": "eb1df1361aa7a518f1b33ff6293eba7fd20beb8313e748a46920f7f9df78ec65",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/design-system/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "design-system-interview": {
+      "commit": "1af956f2009253b6453e0b67450edbb185cce29d",
+      "computedHash": "388149b9c0c647803dc42ab059f0063c9f4c5f481638a7e1cd5947fae34ff0e2",
+      "installMode": "copy",
+      "skillPath": "skills/design-system-interview/SKILL.md",
+      "source": "KyaniteLabs/tastecheck",
+      "sourceType": "github"
+    },
+    "design-system-patterns": {
+      "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+      "computedHash": "b2eb6f062b2b5c716eb0a33ff937559b2bf26440aaba88d0cc3d4e88517db0b1",
+      "installMode": "copy",
+      "skillPath": "plugins/ui-design/skills/design-system-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "design-taste": {
+      "commit": "0a3182ef91d32190e0c46c144b0b7fdcf64fda20",
+      "computedHash": "50f3d65806e2f31fc53d10b41fc64fe835352c3bfc070e58c7278b6c36ed6e19",
+      "installMode": "copy",
+      "skillPath": "design-taste/SKILL.md",
+      "source": "garrytan/gstack",
+      "sourceType": "github"
+    },
+    "design-taste-frontend": {
+      "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "computedHash": "b10eab0a9684cd09cf34c31ef04a3bf530a5f4404422f9c520d42372d670c7fc",
+      "installMode": "copy",
+      "skillPath": "skills/taste-skill/SKILL.md",
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github"
+    },
+    "design-taste-frontend-v1": {
+      "commit": "5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305",
+      "computedHash": "615570ecfb77222d30db9c12ad4a35cd2b687870385a6cd9dffc4f8815a4d972",
+      "installMode": "copy",
+      "skillPath": "skills/taste-skill-v1/SKILL.md",
+      "source": "Leonxlnx/taste-skill-classics",
+      "sourceType": "github"
+    },
+    "design-taste-frontend-v2-experimental": {
+      "commit": "5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305",
+      "computedHash": "00b596ddb4660f3535d7d091f696f1bca72e88cc4fe518bce00bcc854f08948c",
+      "installMode": "copy",
+      "skillPath": "skills/taste-skill-v2-experimental/SKILL.md",
+      "source": "Leonxlnx/taste-skill-classics",
+      "sourceType": "github"
+    },
+    "design-tokens": {
+      "commit": "d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6",
+      "computedHash": "fa58936990a7e635f639611bb5383ac1b8a2d3a7c806fc94c67247a4988441db",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/design-tokens/SKILL.md",
+      "source": "plugin87/ux-ui-agent-skills",
+      "sourceType": "github"
+    },
+    "designer-skills-design-review": {
+      "commit": "c259656c76d9758d7ead46b0d2f125cbe84f8665",
+      "computedHash": "dcdcfd3eabb59b8b1b08a6dc945d5f60eaaf9b9b0a412264d1048353ac2c9360",
+      "installMode": "copy",
+      "skillName": "design-review",
+      "skillPath": "design-review/SKILL.md",
+      "source": "julianoczkowski/designer-skills",
+      "sourceType": "github"
+    },
+    "deslop": {
+      "commit": "8fe9ceb124c3aeaf5050b9ddcc5cd14f8795151b",
+      "computedHash": "c7fb59abed845a29cf61b710cd55d3fd604b0516467cb18a84e8b749befa989d",
+      "installMode": "copy",
+      "skillPath": "skills/deslop/SKILL.md",
+      "source": "hyperb1iss/hyperskills",
+      "sourceType": "github"
+    },
+    "deslop-shared-libs": {
+      "commit": "0a3182ef91d32190e0c46c144b0b7fdcf64fda20",
+      "computedHash": "f0ee89bdab21f85d87f4e50ea4c9e7830f64cac70459beddc2f1b18e89ea0c8b",
+      "installMode": "copy",
+      "skillPath": "deslop-shared-libs/SKILL.md",
+      "source": "garrytan/gstack",
+      "sourceType": "github"
+    },
+    "deslop-ui": {
+      "commit": "1af956f2009253b6453e0b67450edbb185cce29d",
+      "computedHash": "9c108e9d66569b59f0327efce4bdb25b331480ef9405ec11daffffcbd576764b",
+      "installMode": "copy",
+      "skillPath": "skills/deslop-ui/SKILL.md",
+      "source": "KyaniteLabs/tastecheck",
+      "sourceType": "github"
+    },
+    "dithered": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "92df078d2585d790ed292ee355a0066c26b450cd6c1be9ee889bec8bdb4d1f98",
+      "installMode": "copy",
+      "skillPath": "skills/dithered/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "doodle": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "2da1d8dfe7a58e7055b765d93c35ee00149e7cbc6a59cc4ab267a800567db894",
+      "installMode": "copy",
+      "skillPath": "skills/doodle/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "dramatic": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "a596e4a6aebef153c3e9805d4cc44405b39685c84d73b3b99192353546004e76",
+      "installMode": "copy",
+      "skillPath": "skills/dramatic/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "editorial": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "a8c019148a468b4597abab814e95ad0e9f650b9171cebe88e1d971c6f41ae07e",
+      "installMode": "copy",
+      "skillPath": "skills/editorial/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "emil-design-eng": {
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "computedHash": "e1b377ccde1d32743d1d3f7d8626629deb8055c9114d180c184697928cc66cc6",
+      "installMode": "copy",
+      "skillPath": "skills/emil-design-eng/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "empty-states": {
+      "commit": "1af956f2009253b6453e0b67450edbb185cce29d",
+      "computedHash": "f1ec182a573c52a94e1b2c89284ff3d9a108f9d0809294d81b63c0b45d347691",
+      "installMode": "copy",
+      "skillPath": "skills/empty-states/SKILL.md",
+      "source": "KyaniteLabs/tastecheck",
+      "sourceType": "github"
+    },
+    "enhance-prompt": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "db82ccce387dbe18310325d77e66d72f2d64948838dfb456103d558c58c62dbb",
+      "installMode": "copy",
+      "skillPath": "plugins/stitch-utilities/skills/enhance-prompt/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "enterprise": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "e2e65a245a3c664e0363838bf98bbffa77a06ee0668ea0faeec3a4c2eb203300",
+      "installMode": "copy",
+      "skillPath": "skills/enterprise/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "epic-design": {
+      "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+      "computedHash": "4f5996311148a66e25e03b3b1f4c9408a994248dbbd502247cbfeb721fca006e",
+      "installMode": "copy",
+      "skillPath": "engineering-team/skills/epic-design/SKILL.md",
+      "source": "alirezarezvani/claude-skills",
+      "sourceType": "github"
+    },
+    "explain-interface": {
+      "commit": "0a657eaee0c43cbc6ec32ccb92abe9a946c972a6",
+      "computedHash": "21ac62910306392f1ba935a1fd1d80dfd87e4ba0d83fefcfc3206043fd8d2c2e",
+      "installMode": "copy",
+      "skillPath": "skills/explain-interface/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
+    "expressive": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "d4b43c1a79d38e232db1611e25b6755ff08dbd630b1bdcaa59bedbca54a9693d",
+      "installMode": "copy",
+      "skillPath": "skills/expressive/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "fantasy": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "2b4b444625534c1ae79642f2425a26e6ac584f59d27d102a9669c05adb2e435b",
+      "installMode": "copy",
+      "skillPath": "skills/fantasy/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "fdpro-design-system": {
+      "commit": "8ff612f36fe5166c87d40bbe7790ca34e8d319f5",
+      "computedHash": "ed7c17d2c98d7296b042f45e599774636d5f0ac63fa5694e21195e76a7aae704",
+      "installMode": "copy",
+      "skillName": "design-system",
+      "skillPath": "catalog/design-system/SKILL.md",
+      "source": "Krishna-Modi12/frontend-design-pro",
+      "sourceType": "github"
+    },
+    "fiction": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "3c8ab41e89c548d41b2c98314e5ea7134bd886df18116e9e92890f342f1221e3",
+      "installMode": "copy",
+      "skillPath": "skills/fiction/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "figma-design-system": {
+      "commit": "8b440e70a8f4150c46ca4ffc580789cba693e53e",
+      "computedHash": "cfc15d2c900e144f8c1d4523e69c00fc1cdf9ede9a30a0d49ed04deb0dba4032",
+      "installMode": "copy",
+      "skillPath": "figma-design-system/SKILL.md",
+      "source": "chrometaphore/design-system-skill",
+      "sourceType": "github"
+    },
+    "figma-implement-design": {
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "computedHash": "3e792a0263d69dbf9fcfa80a86febde1c8411e44dac2323a0b7dbed0a90e9f84",
+      "installMode": "copy",
+      "skillPath": "skills/.curated/figma-implement-design/SKILL.md",
+      "source": "openai/skills",
+      "sourceType": "github"
+    },
+    "figma-integration": {
+      "commit": "d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6",
+      "computedHash": "c2b93649f23519fed32ffe0db69b46c93240e04a7641084630e70f14ffc90dbe",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/figma-integration/SKILL.md",
+      "source": "plugin87/ux-ui-agent-skills",
+      "sourceType": "github"
+    },
+    "find-animation-opportunities": {
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "computedHash": "9ec1c8c622b2c3caf9bda1712440e25dd4f9bc6da1207db4fa80b784aa319186",
+      "installMode": "copy",
+      "skillPath": "skills/find-animation-opportunities/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "find-skills": {
+      "commit": "fc1cc73bceaeba2ffa1d1d8f8a0096663f504c6b",
+      "computedHash": "7bc223e2aafbdbf6e50ea243ba6ef67fe432bb069ab439fea0390795dac0bf7f",
+      "installMode": "copy",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
+    },
+    "fix-layout-shift": {
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "computedHash": "793dcba8da9e496154aafad4619f16bb1aeedf563e8c0491de1574f97ca8e3ea",
+      "installMode": "copy",
+      "skillPath": "skills/fix-layout-shift/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "flat": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "06fe4ce58cfca7241f6e7f7125872c5c9f72117ae2627a10a83be541dbb72a89",
+      "installMode": "copy",
+      "skillPath": "skills/flat/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "forge-a11y": {
+      "commit": "ea61d04f6a65d8f63350b1188d4b46e22d0ae2e4",
+      "computedHash": "78005e77e0b43bfede2ba9b6e3cb3646bd8d234ffd1a3947a13ffbefe686770c",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/forge-a11y/SKILL.md",
+      "source": "ForgeyClap/Forge-Core",
+      "sourceType": "github"
+    },
+    "forge-figma": {
+      "commit": "ea61d04f6a65d8f63350b1188d4b46e22d0ae2e4",
+      "computedHash": "f6f1e95dc803fc9e480612cdcb585953f9734250da3a61f878c7e72612b1b738",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/forge-figma/SKILL.md",
+      "source": "ForgeyClap/Forge-Core",
+      "sourceType": "github"
+    },
+    "forge-ui-polish": {
+      "commit": "ea61d04f6a65d8f63350b1188d4b46e22d0ae2e4",
+      "computedHash": "72c4abf7c992eba077fd3ea267f18ed6de44e29e87ca983fd8f1625f53b443a9",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/forge-ui-polish/SKILL.md",
+      "source": "ForgeyClap/Forge-Core",
+      "sourceType": "github"
+    },
+    "forge-web-quality": {
+      "commit": "ea61d04f6a65d8f63350b1188d4b46e22d0ae2e4",
+      "computedHash": "7eea95cf93592ee95fa5e35ac931504a87d654d64879f4143c9ed2747f521560",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/forge-web-quality/SKILL.md",
+      "source": "ForgeyClap/Forge-Core",
+      "sourceType": "github"
+    },
+    "form-cro": {
+      "commit": "8af464db1719d78007b18bb60079f805ab857739",
+      "computedHash": "4dcf00e6a22d45938b9e1fcf505ce75e3e7f499e3e33e0569d4864cd16b0a13d",
+      "installMode": "copy",
+      "skillPath": "business-growth/form-cro/SKILL.md",
+      "source": "borghei/Claude-Skills",
+      "sourceType": "github"
+    },
+    "form-ux": {
+      "commit": "1af956f2009253b6453e0b67450edbb185cce29d",
+      "computedHash": "ef0292acc09763a9d4932a7c5430e4692871dafb7f1c4a430edeb947b9263a70",
+      "installMode": "copy",
+      "skillPath": "skills/form-ux/SKILL.md",
+      "source": "KyaniteLabs/tastecheck",
+      "sourceType": "github"
+    },
+    "forms": {
+      "commit": "8ff612f36fe5166c87d40bbe7790ca34e8d319f5",
+      "computedHash": "b1c57aae2ee087ad8a754136fc2166a2d4279efe1c04c26c4ef85cebf341c289",
+      "installMode": "copy",
+      "skillPath": "catalog/forms/SKILL.md",
+      "source": "Krishna-Modi12/frontend-design-pro",
+      "sourceType": "github"
+    },
+    "free-tools": {
+      "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
+      "computedHash": "8ac6a6881df107a32d1ed74dc0d9ae52232c7416fe4acc37ae1f281f9668e49b",
+      "installMode": "copy",
+      "skillPath": "skills/free-tools/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "friendly": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "a9891c170cd7b9260ede0919e9036ff45928c21ee72399fbe857d638d92612be",
+      "installMode": "copy",
+      "skillPath": "skills/friendly/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "installMode": "copy",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "frontend-design-deslop": {
+      "commit": "e5d716ee487337a59875121469094e8fa0e84fbe",
+      "computedHash": "5723cf29b2fcbbd2f87b48ab796d36cabfcbfe8e7f7a29b7c0466bd208036b4d",
+      "installMode": "copy",
+      "skillPath": "skills/frontend-design-deslop/SKILL.md",
+      "source": "samber/cc-skills",
+      "sourceType": "github"
+    },
+    "frontend-design-pro": {
+      "commit": "8ff612f36fe5166c87d40bbe7790ca34e8d319f5",
+      "computedHash": "a49d40b95eaaa50bd6f239f5f6dd815fc03df4a08a66ada7d1c27e3800600834",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "Krishna-Modi12/frontend-design-pro",
+      "sourceType": "github"
+    },
+    "frontend-design-review": {
+      "commit": "47eb3888eb42aef074fcb617931bf6e5934e45d9",
+      "computedHash": "79e26e53651e90a60c1b36284cf8edf5c7f0fba9e25058b47b2adf81f7e0bdef",
+      "installMode": "copy",
+      "skillPath": ".github/skills/frontend-design-review/SKILL.md",
+      "source": "microsoft/skills",
+      "sourceType": "github"
+    },
+    "frontend-design-system": {
+      "commit": "8b440e70a8f4150c46ca4ffc580789cba693e53e",
+      "computedHash": "c99ce7e685ff65dc3060799fe08c6559e17324814c9e7a9105d1421c88f65e83",
+      "installMode": "copy",
+      "skillPath": "frontend-design-system/SKILL.md",
+      "source": "chrometaphore/design-system-skill",
+      "sourceType": "github"
+    },
+    "frontend-designer": {
+      "commit": "2482c176372299c92af01f8414a67172f324e8db",
+      "computedHash": "e496fea541f64669a61b025fe5f88ace95d5b1576dab54aeb1a7069b6546ff02",
+      "installMode": "copy",
+      "skillPath": "skills/frontend-designer/SKILL.md",
+      "source": "jamesrochabrun/skills",
+      "sourceType": "github"
+    },
+    "frontend-ui-engineering": {
+      "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+      "computedHash": "ed0577a6473f4c90b809115925b34402658d320a4da3e47a7614fbe6733a1a82",
+      "installMode": "copy",
+      "skillPath": "skills/frontend-ui-engineering/SKILL.md",
+      "source": "addyosmani/agent-skills",
+      "sourceType": "github"
+    },
+    "futuristic": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "ddd2c8703b629f1af180279be1953af2664e98bedc6d87ca13bcb0089a693fb4",
+      "installMode": "copy",
+      "skillPath": "skills/futuristic/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "game-ui-design": {
+      "commit": "e8dcf4e8737921a10088bd5c9eb65e81f74c051f",
+      "computedHash": "6c2293a16bd99d821145d438665215970fa6c6fd75f578b4990f8237e0f497bb",
+      "installMode": "copy",
+      "skillPath": "skills/game-ui-design/SKILL.md",
+      "source": "omer-metin/skills-for-antigravity",
+      "sourceType": "github"
+    },
+    "gate": {
+      "commit": "d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6",
+      "computedHash": "d06395924f57ed6058c99b95ab8b135b12726e19030d4d90898e308aa6634cd1",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/gate/SKILL.md",
+      "source": "plugin87/ux-ui-agent-skills",
+      "sourceType": "github"
+    },
+    "gentle-ai-tui-design": {
+      "commit": "cb5f46795ff99a182baf1cd5c3d9e08f963c3f8c",
+      "computedHash": "e8df4a6e213cad896a2be0784fd7168d5d413dbf0eea04ac7222994f9bc95d07",
+      "installMode": "copy",
+      "skillPath": "skills/tui-design/SKILL.md",
+      "source": "Gentleman-Programming/gentle-shell",
+      "sourceType": "github"
+    },
+    "gentle-ui-design": {
+      "commit": "cb5f46795ff99a182baf1cd5c3d9e08f963c3f8c",
+      "computedHash": "f20f8bffe0cf5a24c565c306b2d53d5ef732c85b882dda2b5caeecade82381d4",
+      "installMode": "copy",
+      "skillPath": "skills/gentle-ui-design/SKILL.md",
+      "source": "Gentleman-Programming/gentle-shell",
+      "sourceType": "github"
+    },
+    "geometric": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "4ad98ab1ec6dbbcd2f027cfd5ea07a503eda8e58938fd13d9ee3ce65b1f4ff51",
+      "installMode": "copy",
+      "skillPath": "skills/geometric/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "gestures": {
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "computedHash": "fcf2c3e744a191683ce0d47697e248ad0f7e4a36d35f640d6c1dc5c72dc7eb16",
+      "installMode": "copy",
+      "skillPath": "skills/gestures/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "glassmorphism": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "faa5a8716e4b6f7ce2257502a3d8fede3c07c3419330445cc4425604a1b77da2",
+      "installMode": "copy",
+      "skillPath": "skills/glassmorphism/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "governance": {
+      "commit": "d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6",
+      "computedHash": "f1207d1adcd8079ad42b0412e9ec2c79f6bc19a08722d2bdd0706a45d24ba895",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/governance/SKILL.md",
+      "source": "plugin87/ux-ui-agent-skills",
+      "sourceType": "github"
+    },
+    "gpt-taste": {
+      "commit": "5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305",
+      "computedHash": "532c767fffe91de438843b7b6c6e149be41de4a2cbb5b076956c7418f9401a42",
+      "installMode": "copy",
+      "skillPath": "skills/gpt-tasteskill/SKILL.md",
+      "source": "Leonxlnx/taste-skill-classics",
+      "sourceType": "github"
+    },
+    "gradient": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "c857f9326ed443757fc5df736bb0b1bfd0fee4c15b909d9e891dec72e3798c7d",
+      "installMode": "copy",
+      "skillPath": "skills/gradient/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "grill-me": {
+      "commit": "b2fb44151ea2afdfc7a15b5928eff495285e2dc4",
+      "computedHash": "ab1acb9fbd9eaee03da254abb8a8de228d1e7a07475fe959da4a5eefa34ea4b9",
+      "installMode": "copy",
+      "skillPath": "skills/productivity/grill-me/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "gsap-scrolltrigger": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "10d2eccd5795f0d825df997898e88cd016f6f53227da1e757939e92d82b54430",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/gsap-scrolltrigger/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "hallmark": {
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "computedHash": "e5d4ee5cf0af2dcc81a23ef49b587fbfd71236ff9f9df9da12d3bf347e26e572",
+      "installMode": "copy",
+      "skillPath": "skills/hallmark/SKILL.md",
+      "source": "Nutlope/hallmark",
+      "sourceType": "github"
+    },
+    "high-end-visual-design": {
+      "commit": "5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305",
+      "computedHash": "35d686a6100bce47b3391e57ff69b3c5f77635728fafbd664109fbb6923f41f1",
+      "installMode": "copy",
+      "skillPath": "skills/soft-skill/SKILL.md",
+      "source": "Leonxlnx/taste-skill-classics",
+      "sourceType": "github"
+    },
+    "humanize": {
+      "commit": "01bd10f79a4b6a741be78e3184612a90ecbd54ef",
+      "computedHash": "ffb7f565cff4d51d8289c26f94f5e1ec033248852c98e20913f378206fadfd71",
+      "installMode": "copy",
+      "skillPath": "skills/humanize/SKILL.md",
+      "source": "whawkinsiv/solo-founder-skills",
+      "sourceType": "github"
+    },
+    "humanize-copy": {
+      "commit": "1af956f2009253b6453e0b67450edbb185cce29d",
+      "computedHash": "e067c6660263a5e6ebb3d53ad0872922a9f75444e1b54e91479c001aa4a8e444",
+      "installMode": "copy",
+      "skillPath": "skills/humanize-copy/SKILL.md",
+      "source": "KyaniteLabs/tastecheck",
+      "sourceType": "github"
+    },
+    "humanizer": {
+      "commit": "a32f24407364c74c812b43c15926d638bee1e072",
+      "computedHash": "6da5d71e32eb66770b4c1ebe38b7e5c271bfca6290c9248aeb8449a84dbfe914",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "blader/humanizer",
+      "sourceType": "github"
+    },
+    "humanizer-copywriting-skill": {
+      "commit": "08b53b1ad39887cd94cbaab61cac3b6aae2d8518",
+      "computedHash": "87c7a4838bfbf8921b19480f72e7e13b795df7ad42756ac40acda5beaaeb14ec",
+      "installMode": "copy",
+      "skillName": "ai-copywriter",
+      "skillPath": "SKILL.md",
+      "source": "mikiarlo3/ai-copywriter",
+      "sourceType": "github"
+    },
+    "i18n-ready": {
+      "commit": "1af956f2009253b6453e0b67450edbb185cce29d",
+      "computedHash": "ea04a2b115ee4793f9f5460dc2a31750e08c40ce7bb9a611fd33e4c46ff95e57",
+      "installMode": "copy",
+      "skillPath": "skills/i18n-ready/SKILL.md",
+      "source": "KyaniteLabs/tastecheck",
+      "sourceType": "github"
+    },
+    "ibelick-baseline-ui": {
+      "computedHash": "a7336b9eab7479fb012abc59030fcd9736a31fc6c7cffc0dd9f90b36e34861aa",
+      "source": "ui-skills.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://ui-skills.com",
+      "wellKnownDigest": "sha256:fea3322f36d58fdafafce2aef56e4556dd2ac7b20876b7dff7d8be7f25fa597f"
+    },
+    "ibelick-component-canvas": {
+      "computedHash": "9421fe57a5026408838ef15c9dd16d73ccd6fdfed90de345faa26d17499f5771",
+      "source": "ui-skills.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://ui-skills.com",
+      "wellKnownDigest": "sha256:ef2d4b55a2ab83b5e00f0e7f13d7e5efd84a2743dac701d1854fafd9d09418ea"
+    },
+    "ibelick-create-canvas": {
+      "computedHash": "b0d276b1711150ec106060d2f5d88c053246e24057a0d575193079976eb97348",
+      "source": "ui-skills.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://ui-skills.com",
+      "wellKnownDigest": "sha256:a2043194d190b49f3aaebdd85de3466d689f87fb6c2b54207635088dba7de5d4"
+    },
+    "ibelick-create-design-md": {
+      "computedHash": "2fd65eb377fb0081ae1eb9217856f1dbe5de0f0b5607c6df8f3349708a664ecb",
+      "source": "ui-skills.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://ui-skills.com",
+      "wellKnownDigest": "sha256:adba4fa94a9ca0291811ac26405e8fe15c1a6375743a80971c6f895bb837eeed"
+    },
+    "ibelick-extract-taste": {
+      "computedHash": "94a00af4dffad1d7cd8b11aa84e845c88e77da78396740dccee080e2f60e2ddd",
+      "source": "ui-skills.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://ui-skills.com",
+      "wellKnownDigest": "sha256:dc71887f3c984484c58afb837cb88342955edf34ba50f198cb2c2a31b347c138"
+    },
+    "ibelick-fixing-accessibility": {
+      "computedHash": "50fe52aae0661c5aef2d1ed868bbfcda877ce96a6ec16ffa1c8a77dc83ea9695",
+      "source": "ui-skills.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://ui-skills.com",
+      "wellKnownDigest": "sha256:549261e8a53b53a1a20c0ddbf736821e5fc0876ad82eee76e0efab8e9ee9dadf"
+    },
+    "ibelick-fixing-metadata": {
+      "computedHash": "b71eee5b670eb1b55ff5f62d65a3e6eed642faf1ade02fb79c2d6c03b36938e2",
+      "source": "ui-skills.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://ui-skills.com",
+      "wellKnownDigest": "sha256:b8315ff95a92dcfa48c33e2b4838a31d9448bd46252aab45726549ce865d6547"
+    },
+    "ibelick-fixing-motion-performance": {
+      "computedHash": "f9d9c68f117fdf33701fc8b103bfefda48903aa68bef70e157ae8f455c954daa",
+      "source": "ui-skills.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://ui-skills.com",
+      "wellKnownDigest": "sha256:0a2d654902bc04263ce68c8c02967ef03f17b482e855360a5463211d99d7baa9"
+    },
+    "ibelick-improve-ui": {
+      "computedHash": "5c375649d5cd3a2341b5698ea54de4f5ab7eed4f67f25bfd1daf79a00bca0512",
+      "source": "ui-skills.com",
+      "sourceType": "well-known",
+      "sourceUrl": "https://ui-skills.com",
+      "wellKnownDigest": "sha256:fa2ac808f6d9dab7bb3620880b014d2c18e227e5b006102856038096e573e69a"
+    },
+    "iconography": {
+      "commit": "8ff612f36fe5166c87d40bbe7790ca34e8d319f5",
+      "computedHash": "f671927bce37d05dc9d5bdb55d503195b506b47ac16fff53edfe764c6231b123",
+      "installMode": "copy",
+      "skillPath": "catalog/iconography/SKILL.md",
+      "source": "Krishna-Modi12/frontend-design-pro",
+      "sourceType": "github"
+    },
+    "image-to-code": {
+      "commit": "d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6",
+      "computedHash": "c1bd8e2adaeca754a355c3d37964fb862b942dffab7f13d9e3c817af17dc4e7b",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/image-to-code/SKILL.md",
+      "source": "plugin87/ux-ui-agent-skills",
+      "sourceType": "github"
+    },
+    "img-to-frontend": {
+      "commit": "9f954c3b63fda0d1875252009c196bf15072c1ca",
+      "computedHash": "3856045cf72be6fde59fef81736e57cb8e8c74a7431620dc20b9f9aecb45e811",
+      "installMode": "copy",
+      "skillPath": "skills/img-to-frontend/SKILL.md",
+      "source": "am-will/codex-skills",
+      "sourceType": "github"
+    },
+    "immersive": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "156c2e6e5f72fe6b7b79cce53e1fbae40b9a83cbfd661def2469b61d386c4075",
+      "installMode": "copy",
+      "skillPath": "skills/immersive/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "improve": {
+      "commit": "cac56e1ebd3c279aa9153616cfeac7b174ab90f9",
+      "computedHash": "9e8fe9ea4f9a0e4155801d1624e38ca23798467bb88b447efaa5120f7b1fe802",
+      "installMode": "copy",
+      "skillPath": "skills/improve/SKILL.md",
+      "source": "shadcn/improve",
+      "sourceType": "github"
+    },
+    "improve-animations": {
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "computedHash": "5c33add82a79754bec0d7ee3376525e24e77b34575d5ae29d0c204f730356eab",
+      "installMode": "copy",
+      "skillPath": "skills/improve-animations/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "improve-existing-website": {
+      "commit": "1af956f2009253b6453e0b67450edbb185cce29d",
+      "computedHash": "457db2baddb0f78d9b4007d8540fc26519882771fb75053f2a5f652bae59d41d",
+      "installMode": "copy",
+      "skillPath": "skills/improve-existing-website/SKILL.md",
+      "source": "KyaniteLabs/tastecheck",
+      "sourceType": "github"
+    },
+    "industrial-brutalist-ui": {
+      "commit": "5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305",
+      "computedHash": "85cb5d54c8095aae761e4522536c6261ba208afa1b1aa3d8b7cfaf5e70c25106",
+      "installMode": "copy",
+      "skillPath": "skills/brutalist-skill/SKILL.md",
+      "source": "Leonxlnx/taste-skill-classics",
+      "sourceType": "github"
+    },
+    "interactive-dashboard-builder": {
+      "commit": "78dbc7c719920610d5b1c60bd13d9bb52d711c7a",
+      "computedHash": "fdbfe65a4482f579f67cdc4788fb27c099d5eadebb2466e8ac0af803001841dc",
+      "installMode": "copy",
+      "skillPath": "10-data-analytics/interactive-dashboard-builder/SKILL.md",
+      "source": "w95/awesome-claude-corporate-skills",
+      "sourceType": "github"
+    },
+    "interface-design": {
+      "commit": "2f9be3206855bcb2d1d0af262c8bae25cba6658d",
+      "computedHash": "1491bb966a2c289550e0d6eb25c19b0570ead479240f6b2ba5766d94599ea744",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/interface-design/SKILL.md",
+      "source": "Dammyjay93/interface-design",
+      "sourceType": "github"
+    },
+    "interface-review": {
+      "commit": "0a657eaee0c43cbc6ec32ccb92abe9a946c972a6",
+      "computedHash": "77008a18d758ea6f18f72f650b3dde6f71522bedfa349d25d548ed5f0b9c3e5a",
+      "installMode": "copy",
+      "skillPath": "skills/interface-review/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
+    "journey": {
+      "commit": "01bd10f79a4b6a741be78e3184612a90ecbd54ef",
+      "computedHash": "f0a78cd498dcc7caf4fdbd9ed80360a914b9aed285e88a1baf76e5a0fdae7e4c",
+      "installMode": "copy",
+      "skillPath": "skills/journey/SKILL.md",
+      "source": "whawkinsiv/solo-founder-skills",
+      "sourceType": "github"
+    },
+    "jury": {
+      "commit": "86a4076e6ce3d4587fded76fbb6919388cfc1d1f",
+      "computedHash": "1931964a5c1b9191e054fa3b252d346618d8beb93ca622d1c14fd85c450fe5a7",
+      "installMode": "copy",
+      "skillPath": "jury/SKILL.md",
+      "source": "juliobsz/skills",
+      "sourceType": "github"
+    },
+    "landing-page": {
+      "commit": "01bd10f79a4b6a741be78e3184612a90ecbd54ef",
+      "computedHash": "ab0d3c1551b8cb4da87963bea0712a89f92f3767464b1efe0f2a0cb983218f4c",
+      "installMode": "copy",
+      "skillPath": "skills/landing-page/SKILL.md",
+      "source": "whawkinsiv/solo-founder-skills",
+      "sourceType": "github"
+    },
+    "landing-pages": {
+      "commit": "8ff612f36fe5166c87d40bbe7790ca34e8d319f5",
+      "computedHash": "ff93bf015cf895658f15ee7bb26d71066116f32e745702c79b6350644ee86183",
+      "installMode": "copy",
+      "skillPath": "catalog/landing-pages/SKILL.md",
+      "source": "Krishna-Modi12/frontend-design-pro",
+      "sourceType": "github"
+    },
+    "learn-taste": {
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "computedHash": "edaec540d02abdad48727b7d769574d0ee42e79304826c899a7aba90ef0197c1",
+      "installMode": "copy",
+      "skillPath": "skills/learn-taste/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "levels": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "775896a2eb3eb71e7141d487b007eab23dda3d1d2bb7e643fe15e70ec787f3b0",
+      "installMode": "copy",
+      "skillPath": "skills/levels/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "lightweight-3d-effects": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "055ee1819fdea067337076c54bd378c38ab48c7c43f4bc9a78aa6c479b6cebb6",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/lightweight-3d-effects/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "lingo": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "e00c21117a45412a813b062190808c75ac3169de9ea39c76f3bab0b8085f978d",
+      "installMode": "copy",
+      "skillPath": "skills/lingo/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "locomotive-scroll": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "c5d1ce3f60f2f090d23bd1db3aba64771770f1c76e8b9cad15af049b49dd76e8",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/locomotive-scroll/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "lottie-animations": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "fd15f9bdf4fc749b57dd0179e2a2a8b2b98eb6245375bac10f28da0ecc9ac1e1",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/lottie-animations/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "make-interfaces-feel-better": {
+      "commit": "7e2fab591128e6d41fa03e04f4a4926136c0b3cf",
+      "computedHash": "076aa566b86b44e1691a4167ea88a85d6853c5f2eb00c39cc719ce5fa21d0731",
+      "installMode": "copy",
+      "skillPath": "skills/make-interfaces-feel-better/SKILL.md",
+      "source": "jakubkrehel/make-interfaces-feel-better",
+      "sourceType": "github"
+    },
+    "marketing-psychology": {
+      "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
+      "computedHash": "9542dca644cf683b8d171b962054679a51b2e740bfad0692c2edcfd85d129c9c",
+      "installMode": "copy",
+      "skillPath": "skills/marketing-psychology/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "material": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "19012a328791b573c61280b7ab5900c5309376d20b96c134adb58a7b4466bcf5",
+      "installMode": "copy",
+      "skillPath": "skills/material/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "matrix": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "4e32c17e8de922e720822892e7969e6a30703326e5fdf2f6f2448ac7c191f4e6",
+      "installMode": "copy",
+      "skillPath": "skills/matrix/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "micro-motion": {
+      "commit": "1af956f2009253b6453e0b67450edbb185cce29d",
+      "computedHash": "6e72aa3e1bfc9818009efacfc77ccd62c81e2dfc71565d567708319e13f3d0f0",
+      "installMode": "copy",
+      "skillPath": "skills/micro-motion/SKILL.md",
+      "source": "KyaniteLabs/tastecheck",
+      "sourceType": "github"
+    },
+    "migrate-design-system": {
+      "commit": "d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6",
+      "computedHash": "261d4373853e884e03e9f6d623f831f418fba83045e0f74eccac9d44d8ce2c7e",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/migrate-design-system/SKILL.md",
+      "source": "plugin87/ux-ui-agent-skills",
+      "sourceType": "github"
+    },
+    "minimal": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "5a28eb85c981007fb61b0b2be5b5fe329bd435e7262ee3db541e41cc3a63f15a",
+      "installMode": "copy",
+      "skillPath": "skills/minimal/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "minimalist-ui": {
+      "commit": "5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305",
+      "computedHash": "4dabefab2ba3c0d776098b072f14aa7870b53a215609cb630f60cd88d220b113",
+      "installMode": "copy",
+      "skillPath": "skills/minimalist-skill/SKILL.md",
+      "source": "Leonxlnx/taste-skill-classics",
+      "sourceType": "github"
+    },
+    "mobile-native": {
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "computedHash": "2f55a258f185314d585cb6a3514a66c15e9cfc8cd45c936284c4fb7374603d7e",
+      "installMode": "copy",
+      "skillPath": "skills/mobile-native/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "modern": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "228cd5ce752a24ddd480a59d5c2b5536b5c04b167cc7627c3a89943bd3ef560c",
+      "installMode": "copy",
+      "skillPath": "skills/modern/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "modern-web-design": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "53699f8407228421027c32879e181a8257c9ce2fd2dc1f536fdbd668f724f0d0",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/modern-web-design/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "mono": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "0c86d796ae6f2c11747215b3821a4750b77bc571464aabfc4b342b0da5fb233b",
+      "installMode": "copy",
+      "skillPath": "skills/mono/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "motion-framer": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "2e05ad07a17ba0a77a65653e2e6994ca33e6e59cff0a3a09fcd45d6a4976a6ea",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/motion-framer/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "my-frontend-design-skill": {
+      "commit": "4491f19633b600c1cfdb374161621995e381daad",
+      "computedHash": "a1039e031a5e40decd5aa6d56ab350f39a6da28b3e4257fa9849a8473776e346",
+      "installMode": "copy",
+      "skillName": "frontend-design",
+      "skillPath": "SKILL.md",
+      "source": "wjgoarxiv/my-frontend-design-skill",
+      "sourceType": "github"
+    },
+    "neobrutalism": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "c7d5049890f941f0f84897b2fbd3562f6f865c51dd97be00bbc3d2405b8f6ff8",
+      "installMode": "copy",
+      "skillPath": "skills/neobrutalism/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "neon": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "71974cddacbd319673ceac014b37cdef97f4177c615fb6a0c5375c596d57f388",
+      "installMode": "copy",
+      "skillPath": "skills/neon/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "neumorphism": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "d7b61b3fa1316cd719c2b6fc1534df82ab81b7ec1175ac8e90967c1f2214a7b5",
+      "installMode": "copy",
+      "skillPath": "skills/neumorphism/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "observe": {
+      "commit": "d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6",
+      "computedHash": "d41f400eb05d689cad6ae0ed6776440f6923f842ee93ee98acef5867bdc845e1",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/observe/SKILL.md",
+      "source": "plugin87/ux-ui-agent-skills",
+      "sourceType": "github"
+    },
+    "offers": {
+      "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
+      "computedHash": "3641ad9980f4cfb0e5b8810b0cfecd7f724b9e0076152930c06de8884d1ad791",
+      "installMode": "copy",
+      "skillPath": "skills/offers/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "office-hours": {
+      "commit": "0a3182ef91d32190e0c46c144b0b7fdcf64fda20",
+      "computedHash": "add2329dc26a593ca082aaf2da19be9d1e1151e76619267511597967d30e8a0a",
+      "installMode": "copy",
+      "skillPath": "office-hours/SKILL.md",
+      "source": "garrytan/gstack",
+      "sourceType": "github"
+    },
+    "onboarding": {
+      "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
+      "computedHash": "50ba91f0b8ec702dd803cc6d00af89d98067c3bb93e1a75732bacf5014dbd295",
+      "installMode": "copy",
+      "skillPath": "skills/onboarding/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "onboarding-cro": {
+      "commit": "8af464db1719d78007b18bb60079f805ab857739",
+      "computedHash": "b244788a2735ecc63f88fb3e0b990b09b323b04634b4e541e2e045b34e940687",
+      "installMode": "copy",
+      "skillPath": "business-growth/onboarding-cro/SKILL.md",
+      "source": "borghei/Claude-Skills",
+      "sourceType": "github"
+    },
+    "openskills": {
+      "commit": "57d933a4f0d5c8659bd8b285f50fb9554360f0b3",
+      "computedHash": "15303591f7e8ff4d8e294bcc665a5d67493d828fb7e8aec92da3b85ffdb74eec",
+      "installMode": "copy",
+      "skillName": "my-first-skill",
+      "skillPath": "examples/my-first-skill/SKILL.md",
+      "source": "numman-ali/openskills",
+      "sourceType": "github"
+    },
+    "pacman": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "48c97a80081d5fcbcc10049d1d151376f6283aa5af6fc890542333fcdd13a089",
+      "installMode": "copy",
+      "skillPath": "skills/pacman/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "page-cro": {
+      "commit": "8af464db1719d78007b18bb60079f805ab857739",
+      "computedHash": "175e79c1d5ebab7028304aae74fde4d785268976de70d064e59c482290ce56c7",
+      "installMode": "copy",
+      "skillPath": "business-growth/page-cro/SKILL.md",
+      "source": "borghei/Claude-Skills",
+      "sourceType": "github"
+    },
+    "paper": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "2e58d809f7382570e246cb067cd58047f1ef74c9bf828fd26b0aaec56cf9292a",
+      "installMode": "copy",
+      "skillPath": "skills/paper/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "paywall-upgrade-cro": {
+      "commit": "8af464db1719d78007b18bb60079f805ab857739",
+      "computedHash": "d99abb124d190ef981c63135528e091a2a6ba3b90fb8d84c6697ba39d71a359b",
+      "installMode": "copy",
+      "skillPath": "business-growth/paywall-upgrade-cro/SKILL.md",
+      "source": "borghei/Claude-Skills",
+      "sourceType": "github"
+    },
+    "paywalls": {
+      "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
+      "computedHash": "43b19f7b8ccc79b7566cebc75c96fbe8d74de5c1e183c9b6884e6e5741d2ef0e",
+      "installMode": "copy",
+      "skillPath": "skills/paywalls/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "performance": {
+      "commit": "d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6",
+      "computedHash": "da6f2e38413dc30ddf8fce3d51f61da99a8d074e3a11185e78e191a5ed885b09",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/performance/SKILL.md",
+      "source": "plugin87/ux-ui-agent-skills",
+      "sourceType": "github"
+    },
+    "perspective": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "f5515eb4fc2cdc1b89541fdd4064202638e0f156b186aa32460a743e7342e4e7",
+      "installMode": "copy",
+      "skillPath": "skills/perspective/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "pick-ui-library": {
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "computedHash": "088bfc6aea9057892a308b2a1d28daa91086afafbf59e60c73932c4bc6852d61",
+      "installMode": "copy",
+      "skillPath": "skills/pick-ui-library/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "pixijs-2d": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "42de8dbd49fa5a43377230ad2297f49947de390df54ee03dae389cc92ebafb1d",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/pixijs-2d/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "plan-design-review": {
+      "commit": "0a3182ef91d32190e0c46c144b0b7fdcf64fda20",
+      "computedHash": "208471587786f1927f68ed5079496f75c08be7cc6a433297ff14f2cdf8945530",
+      "installMode": "copy",
+      "skillPath": "plan-design-review/SKILL.md",
+      "source": "garrytan/gstack",
+      "sourceType": "github"
+    },
+    "playcanvas-engine": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "f7dfb20517fb388cccce8f9da36f8892fa9af7f235013ab572cc1fa59d58851b",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/playcanvas-engine/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "playwright-ci": {
+      "commit": "301af1e4f068147251832e9c8c85935c1a23d46a",
+      "computedHash": "1f597f020b342cdecb66a1da3363bd9252903e8c07746b58c09b256ac5fb2ee3",
+      "installMode": "copy",
+      "skillPath": "ci/SKILL.md",
+      "source": "testdino-hq/playwright-skill",
+      "sourceType": "github"
+    },
+    "playwright-cli": {
+      "commit": "301af1e4f068147251832e9c8c85935c1a23d46a",
+      "computedHash": "00ce6a10c3d9a5ba1e71ad07bd6c91764c8d68e0b5f7ed0a47cac0af9d3d7576",
+      "installMode": "copy",
+      "skillPath": "playwright-cli/SKILL.md",
+      "source": "testdino-hq/playwright-skill",
+      "sourceType": "github"
+    },
+    "playwright-core": {
+      "commit": "301af1e4f068147251832e9c8c85935c1a23d46a",
+      "computedHash": "17c4007a74bda7ff832bdfc267039091b46b3d0b0cdde79c4dc9fcacb94f6504",
+      "installMode": "copy",
+      "skillPath": "core/SKILL.md",
+      "source": "testdino-hq/playwright-skill",
+      "sourceType": "github"
+    },
+    "playwright-frontend": {
+      "commit": "301af1e4f068147251832e9c8c85935c1a23d46a",
+      "computedHash": "39e5648201b6a01a7aed10ae81c7db9a6e9f155a317b09c4e2707a16252f6c61",
+      "installMode": "copy",
+      "skillPath": "frontend/SKILL.md",
+      "source": "testdino-hq/playwright-skill",
+      "sourceType": "github"
+    },
+    "playwright-migration": {
+      "commit": "301af1e4f068147251832e9c8c85935c1a23d46a",
+      "computedHash": "e920d81d2fdcd546e130551d5a402d5fc669839dd27ef5853be6284fbf675a8d",
+      "installMode": "copy",
+      "skillPath": "migration/SKILL.md",
+      "source": "testdino-hq/playwright-skill",
+      "sourceType": "github"
+    },
+    "playwright-pom": {
+      "commit": "301af1e4f068147251832e9c8c85935c1a23d46a",
+      "computedHash": "b3596ff5b92f575700ed1e5747d9690b3ebf2422e6e53d69ea80f84a9692d43f",
+      "installMode": "copy",
+      "skillPath": "pom/SKILL.md",
+      "source": "testdino-hq/playwright-skill",
+      "sourceType": "github"
+    },
+    "playwright-qa": {
+      "commit": "301af1e4f068147251832e9c8c85935c1a23d46a",
+      "computedHash": "580fe7b066962479648fa40984b878b373d05a5190b5cc24fb7014a5b7bd5c59",
+      "installMode": "copy",
+      "skillPath": "qa/SKILL.md",
+      "source": "testdino-hq/playwright-skill",
+      "sourceType": "github"
+    },
+    "plugin87-design-review": {
+      "commit": "d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6",
+      "computedHash": "83cb97b4a9457e4ac4645385d03b2b90324b8f12fbb36984362317cbcfbbc7b6",
+      "installMode": "copy",
+      "skillName": "design-review",
+      "skillPath": ".claude/skills/design-review/SKILL.md",
+      "source": "plugin87/ux-ui-agent-skills",
+      "sourceType": "github"
+    },
+    "plugin87-prototype": {
+      "commit": "d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6",
+      "computedHash": "1e3c4f70ecd34b55075cc7b53f78111b8097b18127732f1f53b336abf19e34af",
+      "installMode": "copy",
+      "skillName": "prototype",
+      "skillPath": ".claude/skills/prototype/SKILL.md",
+      "source": "plugin87/ux-ui-agent-skills",
+      "sourceType": "github"
+    },
+    "popup-cro": {
+      "commit": "8af464db1719d78007b18bb60079f805ab857739",
+      "computedHash": "44833f8aeb2c3a1311d557964e999dc60e26e28d8eefe4ca6e4bcd54ab5d93e9",
+      "installMode": "copy",
+      "skillPath": "business-growth/popup-cro/SKILL.md",
+      "source": "borghei/Claude-Skills",
+      "sourceType": "github"
+    },
+    "popups": {
+      "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
+      "computedHash": "c279f5d46798ad27c5a9ae04925bc22e346b04f372ced1d80b2bc5eee4459b16",
+      "installMode": "copy",
+      "skillPath": "skills/popups/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "power": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "8326eb558fec12ca62b1a80f3acd98f061ae195d7e31a2e44d8b4fb70d030141",
+      "installMode": "copy",
+      "skillPath": "skills/power/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "premium": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "2cf0dd3c4fe971403393d835cf3fb96e4fc346370232b7d395c277b86c5c691d",
+      "installMode": "copy",
+      "skillPath": "skills/premium/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "premium-saas-web": {
+      "commit": "8712888fc2d7efa09e3949aa20a76bc6cf27c1d1",
+      "computedHash": "719e95c0a674353c659c1458de1fce06d7169f47a36ff1af774473eba2cb21b8",
+      "installMode": "copy",
+      "skillPath": "skills/premium-saas-web/SKILL.md",
+      "source": "MiddleSugar7000/premium-saas-web-skill",
+      "sourceType": "github"
+    },
+    "pricing": {
+      "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
+      "computedHash": "067870b996acc8f6d52b34c35e70e76c2ceb83dcdaad3ee1e1ef22910d2cd130",
+      "installMode": "copy",
+      "skillPath": "skills/pricing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "pricing-strategy": {
+      "commit": "8af464db1719d78007b18bb60079f805ab857739",
+      "computedHash": "cee76bbd492a8d211180aa19bbcaf066af34ae742fa0c4b296c8a4c9aeee46e7",
+      "installMode": "copy",
+      "skillPath": "business-growth/pricing-strategy/SKILL.md",
+      "source": "borghei/Claude-Skills",
+      "sourceType": "github"
+    },
+    "professional": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "f16dbe676074f07dc7b66b1ff0e5920e8943c309d114fe497fbd196045900330",
+      "installMode": "copy",
+      "skillPath": "skills/professional/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "prototype": {
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "computedHash": "00fb13a91dbb746e2be91ae4dd67c4cc1f9907351f2d404a0cc6c849be1ebd95",
+      "installMode": "copy",
+      "skillPath": "skills/prototype/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "pulse": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "cd461768d066be838c113e517558b7c9d2564cfddd5abc5110ad414cf2e37768",
+      "installMode": "copy",
+      "skillPath": "skills/pulse/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "rams": {
+      "commit": "1a3b94d0b44109c7e138f6724ccb6f23d5104f97",
+      "computedHash": "14535017d2733df9b7dda7aa2e17ddcf5ea60a21dbb80ee1fcb6b547de1d889c",
+      "installMode": "copy",
+      "skillPath": "skills/rams/SKILL.md",
+      "source": "rams-design/rams-plugin",
+      "sourceType": "github"
+    },
+    "react-components": {
+      "commit": "8ff612f36fe5166c87d40bbe7790ca34e8d319f5",
+      "computedHash": "f1cb3a949ecfdfb820e8b7c3cfb41d37a5665074a9ed6d25c8d0aa229bac1b99",
+      "installMode": "copy",
+      "skillPath": "catalog/react-components/SKILL.md",
+      "source": "Krishna-Modi12/frontend-design-pro",
+      "sourceType": "github"
+    },
+    "react-performance": {
+      "commit": "8ff612f36fe5166c87d40bbe7790ca34e8d319f5",
+      "computedHash": "55f653277927dd25d8ea7a1ccec75e79c1ad713b05d9532d597b2424d0474b89",
+      "installMode": "copy",
+      "skillPath": "catalog/react-performance/SKILL.md",
+      "source": "Krishna-Modi12/frontend-design-pro",
+      "sourceType": "github"
+    },
+    "react-spring-physics": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "62fefe6d8415029918493525a1ae26eefcb581a7e6a50a7d0cfc0049383f6f33",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/react-spring-physics/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "react-three-fiber": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "b459a2f891d1d93032e6c69a11f9bced82a27044ee89122f540fdb9de39d900e",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/react-three-fiber/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "react-vite-dashboard": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "929807e123655b31de392d6d11ba063247be3073983f889062b261ecdd70aa70",
+      "installMode": "copy",
+      "skillPath": "plugins/stitch-build/skills/react-vite-dashboard/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "redesign": {
+      "commit": "d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6",
+      "computedHash": "c2a1881c1c996b51b95157e05d1ab5d5456deaf225915a026380b4f65299e71b",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/redesign/SKILL.md",
+      "source": "plugin87/ux-ui-agent-skills",
+      "sourceType": "github"
+    },
+    "refined": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "be6f4a481e5399ef0db0a88f1e87f17586f1e661a788f87fc54c475842fed84a",
+      "installMode": "copy",
+      "skillPath": "skills/refined/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "remotion": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "e18c3513967393162ccfe762a2334f9261258275ab0ac5b2aecaa980b2e88e0c",
+      "installMode": "copy",
+      "skillPath": "plugins/stitch-build/skills/remotion/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "remove-animations": {
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "computedHash": "22491898575c9eed57fc1add66a072bfb5ed2cc946289c54f41c3d10b6be4204",
+      "installMode": "copy",
+      "skillPath": "skills/remove-animations/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "responsive-design": {
+      "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+      "computedHash": "3ff2c1acd7067b5fbd30dc370364054f7d470d26e288cf3d454fed457478cdc0",
+      "installMode": "copy",
+      "skillPath": "plugins/ui-design/skills/responsive-design/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "responsive-layout": {
+      "commit": "1af956f2009253b6453e0b67450edbb185cce29d",
+      "computedHash": "4add4f666ddfc4f7e685c02cd93e48783e2754c449cb142b30d6106a0378566d",
+      "installMode": "copy",
+      "skillPath": "skills/responsive-layout/SKILL.md",
+      "source": "KyaniteLabs/tastecheck",
+      "sourceType": "github"
+    },
+    "retro": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "a5405dfa056ab7b430c09e8e214388a27bcf82d56f1557bd327ff72c97f7968d",
+      "installMode": "copy",
+      "skillPath": "skills/retro/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "review-animations": {
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "computedHash": "50f1de2394b88bb3433eca1e30da6866a4e310963d872a66af20ca77fd77f07d",
+      "installMode": "copy",
+      "skillPath": "skills/review-animations/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "riso": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "b6ebe8be943174c9ea6694c67e3a1d9b90db1592d7fd5ed616c4783f09a14cdc",
+      "installMode": "copy",
+      "skillPath": "skills/riso/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "rive-interactive": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "209caf217ba29fc4dce30abdf1b71252ea4781040bdf17d9121923adf759eb2f",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/rive-interactive/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "roku": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "4d76753839eb96bed3b1dcfe29bd744f056ccb3b42af90321fbab259613707d3",
+      "installMode": "copy",
+      "skillPath": "skills/roku/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "scaffold-project": {
+      "commit": "d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6",
+      "computedHash": "13d82dc2f398df768c39c8537d383b59d1fcbe34ae27f3745a50383a76d1b303",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/scaffold-project/SKILL.md",
+      "source": "plugin87/ux-ui-agent-skills",
+      "sourceType": "github"
+    },
+    "schema": {
+      "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
+      "computedHash": "f8704ea70fc7d7ff985b9d902e52bac2d455baa6678b803b4306c8afb99997b1",
+      "installMode": "copy",
+      "skillPath": "skills/schema/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "scroll-reveal-libraries": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "8a4c8747b4b0181fff11c365150bdcb2ee68b68673761046b768e2f6877fec87",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/scroll-reveal-libraries/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "sega": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "522c8b31f46d17dcc86eb77ed2a002715358ffd6b7587b405cdca21834b44d7d",
+      "installMode": "copy",
+      "skillPath": "skills/sega/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "seo-audit": {
+      "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
+      "computedHash": "1fcd5ce59043593504eefc9c03033667891d663d8c7968fd5d7ced2d7f0d9e1b",
+      "installMode": "copy",
+      "skillPath": "skills/seo-audit/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "shadcn": {
+      "commit": "e4734c7c1a09272e5fad0713cee2b35979eedad4",
+      "computedHash": "4dee4ec2edcaf15a52f1a9288e35695376dfebc601a942277a96fa4eb40f1ef9",
+      "installMode": "copy",
+      "skillPath": "skills/shadcn/SKILL.md",
+      "source": "shadcn-ui/ui",
+      "sourceType": "github"
+    },
+    "shadcn-ui": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "d597f6e221bfc324a8d18068525b715139c16efc58298bb99f47dfc8748fcf0b",
+      "installMode": "copy",
+      "skillPath": "plugins/stitch-build/skills/shadcn-ui/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "ship": {
+      "commit": "d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6",
+      "computedHash": "95fd1c7b71e55e7753532e2ca7fab42ba97793fc118eafe933c261a3f5aa5d9d",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/ship/SKILL.md",
+      "source": "plugin87/ux-ui-agent-skills",
+      "sourceType": "github"
+    },
+    "signup": {
+      "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
+      "computedHash": "f6ee15c99bdc3a774f20f6d7a6ff8bf111a9a33431b6962ee34ce307762a3c14",
+      "installMode": "copy",
+      "skillPath": "skills/signup/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "signup-flow-cro": {
+      "commit": "8af464db1719d78007b18bb60079f805ab857739",
+      "computedHash": "7dd7546515bfcefd6254171a613146f96bed0df071b472bbe1172766b6926be9",
+      "installMode": "copy",
+      "skillPath": "business-growth/signup-flow-cro/SKILL.md",
+      "source": "borghei/Claude-Skills",
+      "sourceType": "github"
+    },
+    "site-architecture": {
+      "commit": "b985a4d730746020a35e0cc5b40b41ce09b296d4",
+      "computedHash": "b705d5e242192822cdb1aa2efb48f3efc1fe10cdb97f444066c37a5fd629db88",
+      "installMode": "copy",
+      "skillPath": "skills/site-architecture/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "site-md": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "6775063b4167ae332a77350ab08ce5909d041290135a0dc1304f526ab20fd585",
+      "installMode": "copy",
+      "skillPath": "plugins/stitch-utilities/skills/site-md/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "sketch": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "8defc465dd0c6a413ef974f9083c67ff8fb3f96e2536982f1eb104adeb43487f",
+      "installMode": "copy",
+      "skillPath": "skills/sketch/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "skeumorphism": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "d3cfabb59f72b0cc771a7c8540369dc7ace403a6d10272d0f36e51f8909b3cbf",
+      "installMode": "copy",
+      "skillPath": "skills/skeumorphism/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "skill-creator": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "2d7f889e6ae93c6c27d699856942c336b5b8644537496987d5571043d059b1dc",
+      "installMode": "copy",
+      "skillPath": "skills/skill-creator/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "slack-gif-creator": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "25581243f719e75121f9051ec671e810e53375fe648a6362d673d6bfbbe9d479",
+      "installMode": "copy",
+      "skillPath": "skills/slack-gif-creator/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "sleek": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "0a3ff10626b467e1ece47a5599db42d654c3b17e76536398abac14237fa3901c",
+      "installMode": "copy",
+      "skillPath": "skills/sleek/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "sleek-design-mobile-apps": {
+      "commit": "3da90b34c5d342a60a6e41e3ba931ddf9824fd27",
+      "computedHash": "b6c69a3bd17823969a31891b1427a4b90a5e07ae4632354f8945de3290a368e0",
+      "installMode": "copy",
+      "skillPath": "skills/sleek-design-mobile-apps/SKILL.md",
+      "source": "podo/design-agent-skills",
+      "sourceType": "github"
+    },
+    "spacing-system": {
+      "commit": "1af956f2009253b6453e0b67450edbb185cce29d",
+      "computedHash": "447b87be4eac0b53190965a3ce579b6e7e3a33c76711eebf9b1e25532a85414c",
+      "installMode": "copy",
+      "skillPath": "skills/spacing-system/SKILL.md",
+      "source": "KyaniteLabs/tastecheck",
+      "sourceType": "github"
+    },
+    "spacious": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "fa118c341abe5563befcda0c9140eae8c07cb14606a01d8133d9bd016d1f7c7c",
+      "installMode": "copy",
+      "skillPath": "skills/spacious/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "spline-interactive": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "3b76bd078d732b911e7bccfe96dd3f0a965440fab3cda5a14ce643b0f54d2f47",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/spline-interactive/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "square": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "3fcaa91dcc2ccb359aa6e1e28efb0e673d21b802ddbd4a60c47d820fdb907c5d",
+      "installMode": "copy",
+      "skillPath": "skills/square/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "state-machine": {
+      "commit": "0a657eaee0c43cbc6ec32ccb92abe9a946c972a6",
+      "computedHash": "36cc762e0b394918deb6785ece94a416996194f1c51df785ccea978fd6321625",
+      "installMode": "copy",
+      "skillPath": "skills/state-machine/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
+    "stitch": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "812b488a745f026e9c5298d3e606521c7bc87fb2797f58398c97f0dcac4e0cf7",
+      "installMode": "copy",
+      "skillPath": "skills/stitch/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "stitch-design-taste": {
+      "commit": "5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305",
+      "computedHash": "7277c70129e95a081ad726df4ddf1b8f1b8cca9c7fa68741e551e99f590dee93",
+      "installMode": "copy",
+      "skillPath": "skills/stitch-skill/SKILL.md",
+      "source": "Leonxlnx/taste-skill-classics",
+      "sourceType": "github"
+    },
+    "stitch-loop": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "b7c65b321c50459ca8e95946338f3f60e291b50f7c246bbef477dbe0cdd160b8",
+      "installMode": "copy",
+      "skillPath": "plugins/stitch-utilities/skills/stitch-loop/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "stitch::code-to-design": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "44ced1b1b865914b4a75ee2a8a6f8aa584cfa5fb76625f64c1ec4d333b7a0e26",
+      "installMode": "copy",
+      "skillPath": "plugins/stitch-design/skills/code-to-design/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "stitch::extract-design-md": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "5b43a637f993ecf4bbe0193f07b5bca2caa2432e7d2aab67f68e8128e7d5dc42",
+      "installMode": "copy",
+      "skillPath": "plugins/stitch-design/skills/extract-design-md/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "stitch::extract-static-html": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "99264c9c9d85aafb9639643dba68d370c9dc85edba1f3014df0667450e769645",
+      "installMode": "copy",
+      "skillPath": "plugins/stitch-design/skills/extract-static-html/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "stitch::generate-design": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "276b94eb5d7bc785bf1c171f8892f3ba8ef6fbcee7553096f0fbd53022049dd8",
+      "installMode": "copy",
+      "skillPath": "plugins/stitch-design/skills/generate-design/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "stitch::manage-design-system": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "729d8f4cdebbab38cdd78657cb5cca0a60b170bf46c879e079308fd8ff0cb95c",
+      "installMode": "copy",
+      "skillPath": "plugins/stitch-design/skills/manage-design-system/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "stitch::react-components": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "77d0631bd6ec2e352abacbc8e1cbab91eabf7d9b0d1898906f267f80a5a46367",
+      "installMode": "copy",
+      "skillPath": "plugins/stitch-build/skills/react-components/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "stitch::react-native": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "ad13e0ff7f6486b8099074c01bd578ff5869a442004b60f253434230f979e071",
+      "installMode": "copy",
+      "skillPath": "plugins/stitch-build/skills/react-native/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "storytelling": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "99f2ae0482e56a105beca1475273d97490066d684cded26a4a0de0a4585435e6",
+      "installMode": "copy",
+      "skillPath": "skills/storytelling/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "substance-3d-texturing": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "7d70efa36425994696221471aef2cfad0540d93bc6aa2bab7fa525715d27befe",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/substance-3d-texturing/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "tailwind-design-system": {
+      "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+      "computedHash": "c807f0c9619e8c389879f55846c2e395956f1073ab6d01a93fbb30b340015ab1",
+      "installMode": "copy",
+      "skillPath": "plugins/frontend-mobile-development/skills/tailwind-design-system/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "taste-design": {
+      "commit": "7a82e1be1659aa5c1f3d99fdb5b4b34f4664e71a",
+      "computedHash": "d101901322826f194c39909ebd8e6e1826ef454f0cbcd434578f03f32c71e5dd",
+      "installMode": "copy",
+      "skillPath": "plugins/stitch-utilities/skills/taste-design/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "tastecheck": {
+      "commit": "1af956f2009253b6453e0b67450edbb185cce29d",
+      "computedHash": "57e70389380abb52bd1b458d6e21c467ac14ba26387ab1891a22d303fb193be3",
+      "installMode": "copy",
+      "skillPath": "plugins/tastecheck-hermes/skills/tastecheck/SKILL.md",
+      "source": "KyaniteLabs/tastecheck",
+      "sourceType": "github"
+    },
+    "tastecheck-pass": {
+      "commit": "1af956f2009253b6453e0b67450edbb185cce29d",
+      "computedHash": "f8a3a0d0545f26553c36b9ef9f7e8f268fedc38c533d4b6c6acb9878f9bd429e",
+      "installMode": "copy",
+      "skillPath": "skills/tastecheck-pass/SKILL.md",
+      "source": "KyaniteLabs/tastecheck",
+      "sourceType": "github"
+    },
+    "tasteroll": {
+      "commit": "1af956f2009253b6453e0b67450edbb185cce29d",
+      "computedHash": "ec734f288f8f2e13b2b6dcb9acbbcefae14c7681b40d02e0791114a988cd5636",
+      "installMode": "copy",
+      "skillPath": "skills/tasteroll/SKILL.md",
+      "source": "KyaniteLabs/tastecheck",
+      "sourceType": "github"
+    },
+    "terracotta": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "aafc078771e2f38103d163381e1871871fdf8da679da08c508e4f6a1c1d7c423",
+      "installMode": "copy",
+      "skillPath": "skills/terracotta/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "testing": {
+      "commit": "8ff612f36fe5166c87d40bbe7790ca34e8d319f5",
+      "computedHash": "8704806d234085d9c979c3c9c88f1b3205198b0e3d591c53c500783baad8795b",
+      "installMode": "copy",
+      "skillPath": "catalog/testing/SKILL.md",
+      "source": "Krishna-Modi12/frontend-design-pro",
+      "sourceType": "github"
+    },
+    "tetris": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "b95d1c8c7bfda09e5667089f7006d2e311182174f95c051ec28c33551e976b17",
+      "installMode": "copy",
+      "skillPath": "skills/tetris/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "theme-factory": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "f426a07c06316201360be19324f2689c5bd3ab2d1669848c9383c321efa4386f",
+      "installMode": "copy",
+      "skillPath": "skills/theme-factory/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "theming": {
+      "commit": "1af956f2009253b6453e0b67450edbb185cce29d",
+      "computedHash": "adad01959f1e070f76d20b0e7c5ddfe1aee39be78f2f9c99cb3584af7f64696f",
+      "installMode": "copy",
+      "skillPath": "skills/theming/SKILL.md",
+      "source": "KyaniteLabs/tastecheck",
+      "sourceType": "github"
+    },
+    "threejs-3d": {
+      "commit": "8ff612f36fe5166c87d40bbe7790ca34e8d319f5",
+      "computedHash": "784574fa2c1821964e5a054045808a7ee78f17b9562586870201acaa33f3b01a",
+      "installMode": "copy",
+      "skillPath": "catalog/threejs-3d/SKILL.md",
+      "source": "Krishna-Modi12/frontend-design-pro",
+      "sourceType": "github"
+    },
+    "threejs-webgl": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "30fd8428b0c7eff6a725a42a9aee9c39e3c319cd95f2557a1bbbe8ade1baefb3",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/threejs-webgl/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "tldraw-offline": {
+      "commit": "fd383f0493972a9f63cadccc9ba7183aa2576e3f",
+      "computedHash": "2b58d37dfc4fb8baa3c0081a3b0f3cc7481cd77069cd3548fb724018729be617",
+      "installMode": "copy",
+      "skillPath": "optional-skills/creative/tldraw-offline/SKILL.md",
+      "source": "NousResearch/hermes-agent",
+      "sourceType": "github"
+    },
+    "token-build": {
+      "commit": "d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6",
+      "computedHash": "edc30df761fb5e9fe4be605fc93118c477b96ab46790a78373223a572830c1fd",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/token-build/SKILL.md",
+      "source": "plugin87/ux-ui-agent-skills",
+      "sourceType": "github"
+    },
+    "tufte-data-viz": {
+      "commit": "080e2fabec52346b8d7aaa47723a55daa0738447",
+      "computedHash": "2a01bd7c2871de600ea1b43fda92c904eb7632c8a66a1aaac7f54847ab0ecb46",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "caylent/tufte-data-viz",
+      "sourceType": "github"
+    },
+    "tui-design": {
+      "commit": "8fe9ceb124c3aeaf5050b9ddcc5cd14f8795151b",
+      "computedHash": "7702f49b41e45560319cdb17d803e0127e6113333434b00f3238633e0ffa63a9",
+      "installMode": "copy",
+      "skillPath": "skills/tui-design/SKILL.md",
+      "source": "hyperb1iss/hyperskills",
+      "sourceType": "github"
+    },
+    "typeui-impeccable": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "189d50f0a4d4967a6becceeabeccf489d9a4bc9ba3fc0788a23d5ae216b73000",
+      "installMode": "copy",
+      "skillName": "impeccable",
+      "skillPath": "skills/impeccable/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "typeui-shadcn": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "5b2d7f42acad881751962fc13ff6d6f8187d93084e8764ee8212034e6918abb9",
+      "installMode": "copy",
+      "skillName": "shadcn",
+      "skillPath": "skills/shadcn/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "ui-design-brain": {
+      "commit": "38f04c5a1dee55d99c686a16643cef4e2ce0f7a2",
+      "computedHash": "f18567ec49842be4f1a1465ec1cb3f20d51e65a8cbf749855016394297b4c393",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "carmahhawwari/ui-design-brain",
+      "sourceType": "github"
+    },
+    "ui-design-system": {
+      "commit": "40b19f35dbeb989f87fae219f700cbc7af635a61",
+      "computedHash": "3582959623ab52d50df05b3f6ded1ee81a3734ca94a4e37a262bc641432fdb57",
+      "installMode": "copy",
+      "skillPath": "product-team/skills/ui-design-system/SKILL.md",
+      "source": "alirezarezvani/claude-skills",
+      "sourceType": "github"
+    },
+    "ui-styling": {
+      "commit": "ad81b313fe9708039bde40a286605540bab736e9",
+      "computedHash": "350af38fe20aa46c8730831aade285b7e8061c949747bc1b9ee64d6e2162e611",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/ui-styling/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "ui-ux-pro-max": {
+      "commit": "ad81b313fe9708039bde40a286605540bab736e9",
+      "computedHash": "608f852279c8d796c1e59ddb5a020c1d4f50918d4fea47fe0a8bc6571729cf59",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "unslop": {
+      "commit": "8091f22aaf303843caf45528541f746b4767e3de",
+      "computedHash": "304629915f4c8a94e67a467c3b4d2bfe25d092de900a08441aacf0737b7db604",
+      "installMode": "copy",
+      "skillPath": "skills/unslop/SKILL.md",
+      "source": "heydamir/unslop",
+      "sourceType": "github"
+    },
+    "upskill": {
+      "commit": "0a657eaee0c43cbc6ec32ccb92abe9a946c972a6",
+      "computedHash": "4fbebf3823e52e1515645f560cad8ed16e3ad63fd8c741d771f1c5851f497cf7",
+      "installMode": "copy",
+      "skillPath": "skills/upskill/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
+    "ux-onboarding": {
+      "commit": "b1f22ae9b5d1b5f244945c9b0018e8669a374991",
+      "computedHash": "976d55dcf2fe40b33b5bf1e7b5c3c5ade51fde34cb97fa4dbdd3f746367fa3f8",
+      "installMode": "copy",
+      "skillPath": "plugin/ux-design/skills/ux-onboarding/SKILL.md",
+      "source": "TimboGP/timbogp-marketplace",
+      "sourceType": "github"
+    },
+    "ux-writing": {
+      "commit": "d0ee2fa38edea5eba0b3d3a4a43f6b7e9ab923a6",
+      "computedHash": "01fc560c6118c5622e7efda9287c2db5835c483939bba3fe4dc5c3884aff4d9a",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/ux-writing/SKILL.md",
+      "source": "plugin87/ux-ui-agent-skills",
+      "sourceType": "github"
+    },
+    "variant": {
+      "commit": "0a657eaee0c43cbc6ec32ccb92abe9a946c972a6",
+      "computedHash": "9e37b7199cbb585cf6019cd66ee4dfa4abcf5ce27948fe0ccdcc98ca3705fa38",
+      "installMode": "copy",
+      "skillPath": "skills/variant/SKILL.md",
+      "source": "jakubkrehel/skills",
+      "sourceType": "github"
+    },
+    "vercel-composition-patterns": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "f711ed8b16162eaa712abbcdbbae6c926f86c57e60127735fecc3ad0dd85b3fa",
+      "installMode": "copy",
+      "skillPath": "skills/composition-patterns/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "vercel-react-best-practices": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "7991ed4fbecdac23f47c1a40c243e00a212a9e7f3604db93959b3ae11dffe299",
+      "installMode": "copy",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "vercel-react-native-skills": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "4c160f1f4e623b989cadb71f42a0813be574d172acf5e32a6411c87f3e28c05a",
+      "installMode": "copy",
+      "skillPath": "skills/react-native-skills/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "vercel-react-view-transitions": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "d5bdffc1f132ae0d6d9260c260ae206d48cd83cb148e3e3b75fc1a3b94b249fa",
+      "installMode": "copy",
+      "skillPath": "skills/react-view-transitions/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "vibrant": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "fcb87f336ac18221ded681b3e3ab834b4fcefce6748366e099f38a9baa81463d",
+      "installMode": "copy",
+      "skillPath": "skills/vibrant/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "vintage": {
+      "commit": "f631a09b4fcc0166f2e2c1a8c81906ef680c57e8",
+      "computedHash": "e9c29a6cfb51a2400f7f9d9295085755edc0bd940e1ba848924886a21e9b3bd0",
+      "installMode": "copy",
+      "skillPath": "skills/vintage/SKILL.md",
+      "source": "bergside/awesome-design-skills",
+      "sourceType": "github"
+    },
+    "visual-design-foundations": {
+      "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+      "computedHash": "ca2bebbf7c248e5e32356bc074bc899285243c5a169782f4e163346b758fa1c9",
+      "installMode": "copy",
+      "skillPath": "plugins/ui-design/skills/visual-design-foundations/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "visualization": {
+      "commit": "d8afff42a2104ae112b05701ed8915522d11be72",
+      "computedHash": "7dc51b4ed636bafe51fdab7f90424461959059296d61237ef78472e8fce2efea",
+      "installMode": "copy",
+      "skillPath": "skills/visualization/SKILL.md",
+      "source": "atlassian-labs/data-visualization-skill",
+      "sourceType": "github"
+    },
+    "wcag-audit-patterns": {
+      "commit": "e66c24f24d475dff3d34cc3042038b4003ced44e",
+      "computedHash": "66fe98ef98ec39d6ecf5920d02b9ed01b0e3c3be9e0eb0bfcfdae9ee220e0cb1",
+      "installMode": "copy",
+      "skillPath": "plugins/accessibility-compliance/skills/wcag-audit-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "web-artifacts-builder": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "7a081b86fd5068d3ca2c4d9c059956634feff65ccbf1c39c3d34a6e5d0971139",
+      "installMode": "copy",
+      "skillPath": "skills/web-artifacts-builder/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "installMode": "copy",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "web-design-reviewer": {
+      "commit": "8d5f0a6ce22af2bf95525d1a547fc59793f5cf9e",
+      "computedHash": "73ae10d780502c1e9269ca461622362839a855fcd4ec0d3091fed4b506110b3b",
+      "installMode": "copy",
+      "skillPath": "skills/web-design-reviewer/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "web-interface": {
+      "commit": "8ff612f36fe5166c87d40bbe7790ca34e8d319f5",
+      "computedHash": "16d4cc3a7b824e906393236b3c9f372c10a08abad6ef5ca8ff60d0a5cac7b919",
+      "installMode": "copy",
+      "skillPath": "catalog/web-interface/SKILL.md",
+      "source": "Krishna-Modi12/frontend-design-pro",
+      "sourceType": "github"
+    },
+    "web-typography": {
+      "commit": "1af956f2009253b6453e0b67450edbb185cce29d",
+      "computedHash": "3dac05ec27c74a4878904420e03ed9cf88d4832d07686b239c8c533bb907c74e",
+      "installMode": "copy",
+      "skillPath": "skills/web-typography/SKILL.md",
+      "source": "KyaniteLabs/tastecheck",
+      "sourceType": "github"
+    },
+    "web3d-integration-patterns": {
+      "commit": "1da73febff0c3e1dfefc07f8a5ef8f7d1dfdb6cd",
+      "computedHash": "7955433c872ee18a3deebec879aa79d1057a660fc2f9a78fa9ca0f6e002cbef7",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/web3d-integration-patterns/SKILL.md",
+      "source": "freshtechbro/claudedesignskills",
+      "sourceType": "github"
+    },
+    "webapp-testing": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "48cd9a742a59250edec6db89cf081ef5465f365e2133f6d6c5e29c380b754b7d",
+      "installMode": "copy",
+      "skillPath": "skills/webapp-testing/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "write-swift": {
+      "commit": "f2a50de0df80919bea4a498af1c7d2b38bce5ebf",
+      "computedHash": "8e4baab8638930f60e44545f9cc2ec61b0ee18b1b9b18aafe29ebc0bdd6972b8",
+      "installMode": "copy",
+      "skillPath": "skills/write-swift/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "writing-guidelines": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "fe1390adbe2f7ba68d5fb85d3b14a1d55e71ce04cff5c175245c550d1c3a6f7e",
+      "installMode": "copy",
+      "skillPath": "skills/writing-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "x-fri-frontend-design": {
+      "commit": "0f3ca8974d4af46085d745443a3dbc24ac36fd6c",
+      "computedHash": "4739ff8bfe4ca7f7a5b1c6edc48d9d3470e3ee81abc42026a8591cf539bb8f39",
+      "installMode": "copy",
+      "skillName": "frontend-design",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "X-FRI/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

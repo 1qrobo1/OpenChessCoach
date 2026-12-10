@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "sample-user-vs-relaxps",
+      "pgnPath": "MISSING",
+      "source": "chess.com",
+      "sides": {
+        "w": {
+          "player": "sample-user",
+          "playerRating": 1210,
+          "accuracy": 87.7,
+          "estimatedGameRating": 1850,
+          "counts": {
+            "brilliant": 1,
+            "great": 0,
+            "book": 4,
+            "best": 11,
+            "excellent": 4,
+            "good": 1,
+            "inaccuracy": 1,
+            "mistake": 0,
+            "miss": 0,
+            "blunder": 1
+          }
+        },
+        "b": {
+          "player": "RelaxPs",
+          "playerRating": 1129,
+          "accuracy": 69.3,
+          "estimatedGameRating": 1100,
+          "counts": {
+            "brilliant": 0,
+            "great": 0,
+            "book": 3,
+            "best": 5,
+            "excellent": 1,
+            "good": 6,
+            "inaccuracy": 2,
+            "mistake": 3,
+            "miss": 2,
+            "blunder": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "chesssknock-vs-jumpingknight20",
+      "pgnPath": "packages/chess-core/test/fixtures/pgn/ref-lichess-1.pgn",
+      "source": "lichess",
+      "sides": {
+        "w": {
+          "player": "Chesssknock",
+          "playerRating": 2653,
+          "accuracy": null,
+          "estimatedGameRating": null,
+          "counts": {},
+          "lichess": {
+            "inaccuracies": 4,
+            "mistakes": 2,
+            "blunders": 0,
+            "acpl": 29,
+            "accuracy": 90,
+            "openingAccuracy": 91,
+            "middlegameAccuracy": 86,
+            "endgameAccuracy": 95
+          }
+        },
+        "b": {
+          "player": "jumpingknight20",
+          "playerRating": 2665,
+          "accuracy": null,
+          "estimatedGameRating": null,
+          "counts": {},
+          "lichess": {
+            "inaccuracies": 3,
+            "mistakes": 1,
+            "blunders": 0,
+            "acpl": 18,
+            "accuracy": 94,
+            "openingAccuracy": 91,
+            "middlegameAccuracy": 93,
+            "endgameAccuracy": 99
+          }
+        }
+      }
+    }
+  ]
+}

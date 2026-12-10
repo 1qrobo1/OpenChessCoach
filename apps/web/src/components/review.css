@@ -1,0 +1,158 @@
+/*
+ * review.css — styles owned by the review summary's experimental metrics:
+ * the phase-grade cells and the Key moments list. Imported only from
+ * components/review.jsx; the shared styles.css stays untouched. Colors,
+ * radii, and fonts reuse the app's existing design tokens.
+ */
+
+/* Experimental phase-grade cells in the summary's ratings row. The icon
+ * color comes from the existing .move-quality-glyph.<type> rules. */
+.summary-phase-grade.graded { display: inline-grid; place-items: center; min-width: 18px; color: var(--text-hi); }
+.summary-phase-grade.graded .quality-notation { width: 14px; height: 14px; }
+.summary-phase-grade.graded .quality-notation svg { width: 9px; height: 9px; }
+
+/* Key moments: the review's largest win-chance swings (capped at 6), one row
+ * per moment; clicking a row opens the move-by-move review at that ply. */
+.review-summary-key-moments { display: flex; flex-direction: column; gap: 4px; margin-top: 16px; padding: 8px 10px; border: 1px solid var(--stroke); border-radius: var(--radius-lg); background: var(--bg-deep); }
+.summary-key-moments-title { display: flex; align-items: center; gap: 7px; padding: 3px 4px; color: var(--text-soft); font-size: 12px; font-weight: 600; }
+.summary-key-moments-title small { margin-left: auto; color: var(--text-dim); font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.summary-key-moment { display: grid; grid-template-columns: auto auto 1fr auto; gap: 9px; align-items: center; padding: 7px 9px; border: 1px solid transparent; border-radius: var(--radius-md); background: var(--bg-raise); color: var(--text-muted); font: 12px var(--font-mono); cursor: pointer; text-align: left; }
+.summary-key-moment:hover { border-color: var(--stroke-strong); color: var(--text-hi); }
+.summary-key-moment strong { color: var(--text-hi); font-weight: 700; white-space: nowrap; }
+.summary-key-moment span { color: var(--text-soft); font-size: 11px; font-weight: 600; }
+.summary-key-moment small { color: var(--text-muted); font-size: 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.review-summary-key-moments .empty-state { margin: 4px; }
+
+/* --- Accessibility refinements (verified by scripts/probe-a11y.mjs). --- */
+
+/* Text controls in the review screens keep a visible keyboard-focus ring:
+   some shared input styles remove the outline and only recolor the border. */
+.review-screen input:focus-visible,
+.review-screen select:focus-visible,
+.review-screen textarea:focus-visible { outline: 2px solid var(--accent-hi); outline-offset: 2px; }
+
+/* Placeholder text in review-screen forms meets 4.5:1 instead of the
+ * browser's dim default. */
+.review-screen input::placeholder,
+.review-screen select::placeholder,
+.review-screen textarea::placeholder { color: var(--text-muted); opacity: 1; }
+
+/* Summary metric contrast: swing labels and phase dashes sit on raised row
+ * backgrounds where --text-dim is ~4.2:1; --text-muted passes 4.5:1. */
+.review-summary .summary-phase-grade { color: var(--text-muted); }
+
+/* Reduced motion: the evaluation bar and graph stop animating. */
+@media (prefers-reduced-motion: reduce) {
+  .review-screen .eval-bar-white,
+  .review-screen .eval-bar-label,
+  .review-screen .eval-graph,
+  .review-screen .eval-graph * { transition: none !important; animation: none !important; }
+  .review-screen .review-progress-dot { transition: none !important; animation: none !important; }
+}
+
+/* Mobile touch targets (review screens only): every control reaches 44px.
+ * The board's own squares and appearance trigger are owned by Board.jsx
+ * (see TRACK_LOG requests) and keep their layout sizes. */
+@media (max-width: 700px) {
+  .review-screen button:not(.square):not(.board-appearance-trigger) { min-height: 44px; min-width: 44px; }
+  .review-screen .strip-control { min-width: 44px; }
+  .review-screen input, .review-screen select, .review-screen textarea { min-height: 44px; }
+}
+
+/* Contrast fixes for elements rendered by the review screens. Equal-
+ * specificity rules in styles.css win there (main.jsx imports styles.css
+ * after review.jsx loads review.css), so these selectors deliberately
+ * out-specify them. */
+/* Summary player/accuracy captions and phase dashes: --text-dim is ~4.2:1
+ * on the raised row backgrounds; --text-muted passes 4.5:1. */
+.review-summary .review-summary-player small,
+.review-summary .review-summary-accuracy-box small { color: var(--text-muted); }
+.review-summary .summary-level-row .summary-phase-grade { color: var(--text-muted); }
+/* Game-stats classification symbols: official Chess.com fills paired with
+ * pure black (#000000) or pure white (#FFFFFF) glyphs for WCAG AA+ contrast. */
+.review-screen .rating-brilliant .stats-row-icon { color: var(--clr-brilliant-ink, #000000); background: var(--clr-brilliant); }
+.review-screen .rating-great .stats-row-icon { color: var(--clr-great-ink, #000000); background: var(--clr-great); }
+.review-screen .rating-only-move .stats-row-icon { color: var(--clr-only-move-ink, #000000); background: var(--clr-only-move); }
+.review-screen .rating-best .stats-row-icon { color: var(--clr-best-ink, #000000); background: var(--clr-best); }
+.review-screen .rating-excellent .stats-row-icon { color: var(--clr-excellent-ink, #000000); background: var(--clr-excellent); }
+.review-screen .rating-good .stats-row-icon { color: var(--clr-good-ink, #000000); background: var(--clr-good); }
+.review-screen .rating-book .stats-row-icon { color: var(--clr-book-ink, #000000); background: var(--clr-book); }
+.review-screen .rating-inaccuracy .stats-row-icon { color: var(--clr-inaccuracy-ink, #000000); background: var(--clr-inaccuracy); }
+.review-screen .rating-mistake .stats-row-icon { color: var(--clr-mistake-ink, #000000); background: var(--clr-mistake); }
+.review-screen .rating-miss .stats-row-icon { color: var(--clr-miss-ink, #000000); background: var(--clr-miss); }
+.review-screen .rating-blunder .stats-row-icon { color: var(--clr-blunder-ink, #FFFFFF); background: var(--clr-blunder); }
+/* Colored count numbers do not reliably reach 4.5:1; the icon and label
+ * still carry the classification color. */
+.review-screen .stats-table .stats-count { color: var(--text-hi); }
+/* Primary buttons in the review screens use solid Brand Mint fill with dark ink (no double-hatting). */
+.review-screen button.primary {
+  background: var(--occ-mint, #7EE3B0);
+  color: var(--occ-mint-ink, #090A0B);
+  border-color: transparent;
+}
+.review-screen button.primary:not(:disabled):hover {
+  background: var(--occ-mint, #7EE3B0);
+  filter: brightness(1.06);
+}
+.summary-zero-toggle {
+  display: none;
+}
+
+/* --- Review request states (progress, cancel, notices). ------------------ */
+
+/* Status row under the draft header: analysis progress and/or the latest
+ * review message, never both hidden behind the modal. */
+.review-status-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+.review-progress { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 8px 12px; border: 1px solid var(--stroke); border-radius: var(--radius-lg); background: var(--bg-deep); color: var(--text-soft); font-size: 12px; font-weight: 600; }
+.review-progress-dot { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 50%; background: var(--accent-hi); animation: review-progress-pulse 1s cubic-bezier(.23, 1, .32, 1) infinite; }
+.review-progress .secondary.compact { margin-left: auto; }
+.review-progress strong { color: var(--text-hi); font-variant-numeric: tabular-nums; }
+@keyframes review-progress-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+/* Info-tone messages (e.g. "Review cancelled.") are neutral notices, not
+ * errors: same surface, muted colors, announced as status not alert. */
+.review-notice { color: var(--text-muted); border: 1px solid var(--stroke); background: var(--bg-deep); border-radius: var(--radius-lg); padding: 10px 12px; font-size: 13px; }
+.draft-review-notice { margin-top: 10px; }
+
+.review-syzygy-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 5px 9px;
+  border: 1px solid var(--stroke);
+  border-radius: var(--occ-radius-control, 8px);
+  background: var(--bg-inset);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+.review-syzygy-status.is-verified svg {
+  color: var(--clr-best, #7EE3B0);
+  flex: none;
+}
+.review-syzygy-status.is-probing svg {
+  color: var(--text-muted);
+  flex: none;
+}
+
+.review-rereview-standard {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.review-rereview-tag {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted, var(--occ-muted));
+  letter-spacing: 0.01em;
+}
+

@@ -56,6 +56,29 @@ test('streams iterative score and best-move updates in White perspective', async
   assert.equal(final.bestMoveUci, 'd7d5');
 });
 
+test('reports a checkmated position as a mate-0 evaluation instead of 0.0', async () => {
+  const worker = new UciWorker('stockfish');
+  let complete;
+  const result = new Promise((resolve) => { complete = resolve; });
+  worker.runNext = () => {};
+  worker.active = {
+    phase: 'searching',
+    turn: 'b',
+    sideCp: 0,
+    reachedDepth: 0,
+    resolve: complete,
+    onUpdate: () => {},
+    timeout: setTimeout(() => {}, 10000)
+  };
+
+  worker.consume('info depth 0 score mate 0\nbestmove (none)\n');
+  const final = await result;
+
+  // Black is to move and mated, so White has the forced win.
+  assert.equal(final.rawCp, 10000);
+  assert.equal(final.score, '#M0');
+});
+
 test('returns MultiPV alternatives in White perspective without streaming secondary lines as top moves', async () => {
   const worker = new UciWorker('stockfish');
   const updates = [];
@@ -233,6 +256,97 @@ test('new demand cancels a pending idle-retirement timer', async () => {
   pool.shutdown();
 });
 
+test('queued analysis fails after the start deadline instead of waiting for a stuck worker', async () => {
+  const pool = new EnginePool('unused', 1, () => ({
+    analyze: () => new Promise(() => {}),
+    fail: () => {},
+    isReady: () => false
+  }), { startTimeoutMs: 40 });
+  const first = pool.analyze('first');
+  const second = pool.analyze('second');
+  await assert.rejects(second, /did not start analysis/i);
+  assert.equal(pool.interactiveQueue.length, 0);
+  pool.shutdown();
+  void first;
+});
+
+test('a second analysis queues behind one busy worker and reports its position', async () => {
+  const started = [];
+  const queueEvents = [];
+  const pool = new EnginePool('unused', 1, controlledWorkerFactory(started, []));
+  const first = pool.analyze('first');
+  const second = pool.analyze('second', 10, undefined, undefined, 'interactive', 1, (event) => queueEvents.push(event));
+
+  assert.equal(pool.busyWorkers.size, 1);
+  assert.equal(pool.interactiveQueue.length, 1);
+  assert.equal(queueEvents.at(-1).message, "You're next in line.");
+  assert.equal(queueEvents.at(-1).ahead, 0);
+
+  started[0].resolve('done');
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(started[1].fen, 'second');
+  assert.equal(queueEvents.at(-1).message, 'Starting analysis now.');
+  started[1].resolve('done');
+  assert.deepEqual(await Promise.all([first, second]), ['done', 'done']);
+  pool.shutdown();
+});
+
+test('one real Stockfish worker queues a second analysis and completes both', { skip: !engineStatus().binaryExists, timeout: 60000 }, async () => {
+  const pool = new EnginePool(engineStatus().path, 1);
+  const queueEvents = [];
+  try {
+    const first = pool.analyze('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', 18);
+    const second = pool.analyze('rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1', 2, undefined, undefined, 'interactive', 1, (event) => queueEvents.push(event));
+    assert.equal(pool.busyWorkers.size, 1);
+    assert.equal(pool.interactiveQueue.length, 1);
+    assert.equal(queueEvents[0].message, "You're next in line.");
+    const [firstResult, secondResult] = await Promise.all([first, second]);
+    assert.match(firstResult.bestMoveUci, /^[a-h][1-8][a-h][1-8][qrbn]?$/);
+    assert.match(secondResult.bestMoveUci, /^[a-h][1-8][a-h][1-8][qrbn]?$/);
+    assert.equal(pool.interactiveQueue.length, 0);
+  } finally { pool.shutdown(); }
+});
+
+test('a timed probe skips busy work and never respawns an idle-retired worker', { skip: !engineStatus().binaryExists, timeout: 30000 }, async () => {
+  const started = [];
+  const timers = createManualTimers();
+  const pool = new EnginePool(engineStatus().path, 2, controlledWorkerFactory(started, []), {
+    scaleDownDelayMs: 1000,
+    setTimeoutFn: timers.setTimeoutFn,
+    clearTimeoutFn: timers.clearTimeoutFn
+  });
+  const busy = pool.analyze('busy');
+  await pool.probe();
+  assert.equal(started.length, 1, 'a probe must not start another search while a worker is busy');
+
+  started[0].resolve('done');
+  await busy;
+  await new Promise((resolve) => setImmediate(resolve));
+  timers.runNext();
+  assert.equal(pool.workers.length, 0);
+  assert.equal(pool.status().lazyStart, true);
+
+  await pool.probe();
+  assert.equal(pool.workers.length, 0, 'the timed probe must not resurrect an idle-retired worker');
+  const lazy = pool.analyze('lazy-start');
+  assert.equal(started.length, 2, 'demand must still spawn a worker lazily');
+  started[1].resolve('done');
+  await lazy;
+  pool.shutdown();
+});
+
+test('a missing binary reports the exact path and the fix', () => {
+  const missing = 'C:/definitely-not-here/stockfish.exe';
+  const pool = new EnginePool(missing, 1);
+  const status = pool.status();
+  assert.equal(status.available, false);
+  assert.equal(status.binaryExists, false);
+  assert.equal(status.path, missing);
+  assert.match(status.hint, /definitely-not-here/);
+  assert.match(status.hint, /STOCKFISH_PATH/);
+  pool.shutdown();
+});
+
 test('scale-down retires idle workers but lets active work finish', async () => {
   const started = [];
   const retired = [];
@@ -255,7 +369,7 @@ test('scale-down retires idle workers but lets active work finish', async () => 
   pool.shutdown();
 });
 
-test('independent Stockfish workers analyze positions concurrently', { skip: !engineStatus().available, timeout: 30000 }, async () => {
+test('independent Stockfish workers analyze positions concurrently', { skip: !engineStatus().binaryExists, timeout: 30000 }, async () => {
   const pool = new EnginePool(engineStatus().path, 2);
   try {
     const first = pool.analyze('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1', 5, undefined, undefined, 'interactive', 3);
@@ -347,4 +461,23 @@ test('stops Stockfish when a streaming analysis client disconnects', async () =>
   assert.equal(commands.includes('stop\n'), true);
   worker.consume('bestmove h1h2\n');
   await assert.rejects(analysis, /Analysis cancelled/);
+});
+
+test('reports a cold pool as warming up before the first successful probe', () => {
+  const pool = new EnginePool(process.execPath, 1);
+  const status = pool.status();
+  assert.equal(status.available, false);
+  assert.equal(status.warmingUp, true);
+  pool.shutdown();
+});
+
+test('reports an on-demand wake after idle retirement as warming, not offline', () => {
+  const pool = new EnginePool(process.execPath, 1);
+  pool.health.lastSuccessAt = new Date().toISOString();
+  pool.health.waking = true;
+  const status = pool.status();
+  assert.equal(status.available, false);
+  assert.equal(status.warmingUp, true, 'a starting worker must not read as a dead engine');
+  assert.equal(status.lazyStart, false);
+  pool.shutdown();
 });

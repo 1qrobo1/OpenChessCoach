@@ -8,3 +8,14 @@ stockfish-windows.zip
 stockfish.exe
 *.tgz
 packages/chess-core/data/
+apps/web/screenshots/
+shots-nav/
+.occ/
+dev.log
+chessigma-analysis/dataset.json
+chessigma-analysis/brilliant-cache.json
+chessigma-analysis/*.tmp
+chessigma-analysis/*.log
+
+# Local screenshot audit
+/audit/
