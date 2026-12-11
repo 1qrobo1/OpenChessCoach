@@ -10,7 +10,7 @@ const {
 
 const BENCHMARK_PATH = path.resolve(
   __dirname,
-  '../../../public/assets/aistudio/chessigma-brilliant-benchmark_1fa9f85e.json'
+  '../../../OpenChessCoach/classifier-sync/chessigma-benchmark/chessigma_benchmark.json'
 );
 
 function recordAtPly(pgn, ply) {
@@ -556,6 +556,3 @@ test('Chessigma V3 FP guards: rejects repetitions, check-capture equal trades, R
     assert.notEqual(res.type, 'brilliant');
   }
 });
-
-
-
